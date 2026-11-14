@@ -1,0 +1,4 @@
+D_walls_8_16_drive            232.8s K=60.39 N/mm
+D_walls_8_16_regen            222.7s K=54.00 N/mm
+D_walls_10_14_drive           230.6s K=58.96 N/mm
+D_walls_10_14_regen           240.8s K=55.67 N/mm

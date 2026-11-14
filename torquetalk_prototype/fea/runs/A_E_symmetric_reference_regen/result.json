@@ -1,0 +1,41 @@
+{
+ "case": {
+  "name": "A_E_symmetric_reference_regen",
+  "tread_new": 5.5,
+  "wear_mm": 0.0,
+  "base_t": 2.0,
+  "block_len": 12.0,
+  "groove": 4.0,
+  "half_width": 10.0,
+  "n_blocks": 3,
+  "wall_left_deg": 12.5,
+  "wall_right_deg": 12.5,
+  "chamfer_left": 0.8,
+  "chamfer_right": 0.8,
+  "tiebar_h": 1.5,
+  "tiebar_half_w": 2.0,
+  "sipe_depth": 2.75,
+  "mu_road": 1.0,
+  "mu_sipe": 0.8,
+  "pressure": 0.3,
+  "shear": -0.3,
+  "cap": [
+   0.55,
+   0.1
+  ],
+  "base": [
+   0.42,
+   0.08
+  ]
+ },
+ "nodes": 23968,
+ "elements": 19752,
+ "top_area": 330.0,
+ "solve_s": 209.3,
+ "ok": true,
+ "fx": -17.2529911,
+ "ux": -0.3,
+ "uz_press": -0.2921626303,
+ "uz_shear": -0.2900033917,
+ "k": 57.509970333333335
+}

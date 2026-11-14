@@ -1,0 +1,41 @@
+{
+ "case": {
+  "name": "B_coded_w2p00",
+  "tread_new": 5.5,
+  "wear_mm": 2.0,
+  "base_t": 2.0,
+  "block_len": 12.0,
+  "groove": 4.0,
+  "half_width": 10.0,
+  "n_blocks": 3,
+  "wall_left_deg": 5.0,
+  "wall_right_deg": 20.0,
+  "chamfer_left": 0.8,
+  "chamfer_right": 0.8,
+  "tiebar_h": 1.5,
+  "tiebar_half_w": 2.0,
+  "sipe_depth": 2.75,
+  "mu_road": 1.0,
+  "mu_sipe": 0.8,
+  "pressure": 0.3,
+  "shear": 0.3,
+  "cap": [
+   0.55,
+   0.1
+  ],
+  "base": [
+   0.42,
+   0.08
+  ]
+ },
+ "nodes": 17236,
+ "elements": 14112,
+ "top_area": 387.0875338675231,
+ "solve_s": 132.8,
+ "ok": true,
+ "fx": 26.74671616,
+ "ux": 0.3,
+ "uz_press": -0.1476789704,
+ "uz_shear": -0.1421607245,
+ "k": 89.15572053333334
+}

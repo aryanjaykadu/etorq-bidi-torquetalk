@@ -1,0 +1,4 @@
+E_emerging_w0p00          208.5s K=59.31 N/mm
+E_emerging_w2p50          159.8s K=86.98 N/mm
+E_emerging_w3p00          154.1s K=97.43 N/mm
+E_emerging_w3p50          135.8s K=111.39 N/mm

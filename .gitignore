@@ -1,0 +1,30 @@
+# competition brief (third-party document, not ours to redistribute)
+Case Studies/
+
+# environments / dependencies
+**/.venv/
+**/node_modules/
+__pycache__/
+*.pyc
+
+# ANSYS scratch (≈12 GB) — keep only the per-case result summaries
+torquetalk_prototype/fea/runs/**
+!torquetalk_prototype/fea/runs/*/
+!torquetalk_prototype/fea/runs/*/result.json
+torquetalk_prototype/fea/_smoke/
+torquetalk_prototype/fea/study_done.flag
+
+# build outputs (all regenerable)
+torquetalk_prototype/firmware_rs/target/
+torquetalk_prototype/hardware/firmware_esp32/build_vehicle/
+torquetalk_prototype/hardware/firmware_esp32/TorqueTalk/build/
+torquetalk_prototype/hardware/pc_check/*.exe
+torquetalk_prototype/hardware/pc_check/*.obj
+torquetalk_prototype/results/rust_check/
+torquetalk_prototype/cad/out/turntable/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

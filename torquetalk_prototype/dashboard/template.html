@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TorqueTalk Live</title>
+<style>
+:root{
+  --bg:#0E1013; --card:#171B21; --raised:#242A32; --line:#2A3038;
+  --txt:#F1F3F6; --muted:#A3ACB8; --steel:#7A8491;
+  --yel:#FFC20E; --cyn:#22C7E8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Calibri,system-ui,sans-serif}
+body{background:radial-gradient(1200px 700px at 0% -10%,#1e232a 0%,var(--bg) 60%) fixed,var(--bg)}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.eyebrow{color:var(--yel);font-weight:700;letter-spacing:.18em;font-size:12px}
+h1{margin:4px 0 2px;font:800 26px/1.15 Arial,sans-serif;letter-spacing:.01em}
+h1 .y{color:var(--yel)} h1 .c{color:var(--cyn)} h1 .m{color:var(--muted);font-weight:400}
+.sub{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:12px}
+.chip b{color:var(--txt);font-weight:600}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--raised);border-radius:12px;padding:14px;min-width:0}
+.card h2{margin:0 0 10px;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 .tag{letter-spacing:.04em;text-transform:none;font-weight:600}
+canvas{display:block;width:100%}
+.road canvas{height:230px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--raised);border-radius:10px;padding:10px 12px}
+.stat .v{font:800 30px/1 Arial,sans-serif;color:var(--yel);font-variant-numeric:tabular-nums}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:4px}
+.stat .l{color:var(--muted);font-size:12px;margin-top:5px}
+.stat.cy .v{color:var(--cyn)}
+.banner{margin-top:10px;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px;border:1px solid var(--line);background:#11151a;color:var(--muted);min-height:44px;display:flex;align-items:center;gap:10px}
+.banner.warn{border-color:var(--yel);color:var(--yel)}
+.banner.ok{border-color:var(--cyn);color:var(--cyn)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--steel);flex:none}
+.banner.warn .dot{background:var(--yel)} .banner.ok .dot{background:var(--cyn)}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.ctl{background:var(--card);border:1px solid var(--raised);border-radius:12px;padding:12px}
+.ctl .t{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:8px}
+button{font:600 13px "Segoe UI",Calibri,sans-serif;color:var(--txt);background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+button:hover{border-color:var(--steel)}
+button.on{background:var(--yel);color:#0E1013;border-color:var(--yel)}
+button.cyon{background:var(--cyn);color:#0E1013;border-color:var(--cyn)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg button{flex:1}
+#throttle{width:100%;padding:14px;font-size:14px;user-select:none;touch-action:none}
+#throttle.on{background:var(--yel);color:#0E1013}
+input[type=range]{width:100%;accent-color:var(--yel)}
+.rl{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:6px 0 2px}
+.rl b{color:var(--txt);font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:14px}
+.chart canvas{height:220px}
+.alert{background:var(--raised);border-radius:10px;padding:10px 12px;margin-bottom:8px;border:1px solid transparent}
+.alert .h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:700;text-transform:uppercase}
+.alert .big{font:800 22px/1.1 Arial,sans-serif;margin-top:6px}
+.alert .s{color:var(--muted);font-size:12px;margin-top:4px}
+.alert.y{border-color:var(--yel)} .alert.y .big{color:var(--yel)}
+.alert.c{border-color:var(--cyn)} .alert.c .big{color:var(--cyn)}
+.codebar{display:flex;gap:4px;margin-top:8px}
+.codebar span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.codebar span.lit{background:var(--yel)}
+.grid3{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px}
+.life canvas{height:240px}
+#log{font:12.5px/1.5 Consolas,"Cascadia Mono",monospace;color:var(--muted);height:240px;overflow:auto;margin:0;padding:0;list-style:none}
+#log li{padding:3px 0;border-bottom:1px solid var(--line)}
+#log li b{color:var(--txt)} #log li .y{color:var(--yel)} #log li .c{color:var(--cyn)}
+.kbd{font:600 11px Consolas,monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--muted)}
+.foot{color:var(--steel);font-size:12px;margin-top:14px;line-height:1.5}
+@media (max-width:1000px){.grid,.grid2,.grid3{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="eyebrow">WORKING PROTOTYPE · RUNS OFFLINE ON THIS DEVICE</div>
+    <h1>EUROGRIP E-TORQ <span class="y">BiDi™</span> <span class="m">+</span> <span class="c">TorqueTalk™</span> <span class="m">Live</span></h1>
+    <div class="sub">A scooter's motor reading the tyre in real time: grip, wear code and pressure, with zero sensors in the tyre.</div>
+  </div>
+  <div class="chips">
+    <span class="chip">Firmware <b>TorqueTalk core 0.1</b> · same logic as the Rust no_std build</span>
+    <span class="chip">Sim time <b id="simt">0.0 s</b></span>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="card road">
+    <h2>Rear tyre on the road <span class="tag" id="surfTag" style="color:var(--muted)">Dry asphalt · μ 0.90</span></h2>
+    <canvas id="road"></canvas>
+  </div>
+  <div class="card">
+    <h2>Motor controller view</h2>
+    <div class="stats">
+      <div class="stat"><div class="v" id="spd">0<small>km/h</small></div><div class="l">vehicle speed</div></div>
+      <div class="stat"><div class="v" id="slip">0.0<small>%</small></div><div class="l">rear slip (measured)</div></div>
+      <div class="stat cy"><div class="v" id="regen">0<small>N·m</small></div><div class="l">regen torque applied</div></div>
+      <div class="stat cy"><div class="v" id="scale">100<small>%</small></div><div class="l">Grip-Aware Regen scale</div></div>
+    </div>
+    <div class="banner" id="banner"><span class="dot"></span><span id="bannerTxt">Hold THROTTLE (or press Auto ride), then add a wet marking ahead.</span></div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="ctl">
+    <div class="t">Ride</div>
+    <button id="throttle">HOLD THROTTLE <span class="kbd">↑</span></button>
+    <div class="row" style="margin-top:8px"><button id="auto" style="flex:1">Auto ride <span class="kbd">A</span></button><button id="reset">Reset</button></div>
+  </div>
+  <div class="ctl">
+    <div class="t">Road</div>
+    <div class="row"><button id="patch" style="flex:1">Wet painted marking ahead <span class="kbd">W</span></button></div>
+    <div class="row seg" style="margin-top:8px">
+      <button data-mu="0.25" class="mu">μ 0.25</button><button data-mu="0.15" class="mu">μ 0.15 oil</button><button data-mu="0.55" class="mu">μ 0.55 wet</button>
+    </div>
+  </div>
+  <div class="ctl">
+    <div class="t">Regen mode · TorqueTalk</div>
+    <div class="row seg">
+      <button data-g="0.10" class="rg">Eco</button><button data-g="0.15" class="rg">Normal</button><button data-g="0.20" class="rg on">Sport</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button id="tt" class="cyon" style="flex:1">TorqueTalk ON <span class="kbd">T</span></button></div>
+  </div>
+  <div class="ctl">
+    <div class="t">Tyre state (the truth the motor can't see)</div>
+    <div class="rl"><span>Tread wear</span><b id="wearv">30%</b></div>
+    <input type="range" id="wear" min="0" max="100" value="30">
+    <div class="rl"><span>Tyre pressure</span><b id="presv">100%</b></div>
+    <input type="range" id="pres" min="60" max="100" value="100">
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card chart"><h2>Last 8 seconds <span class="tag"><span style="color:var(--steel)">■</span> vehicle <span style="color:var(--yel)">■</span> rear wheel <span style="color:var(--cyn)">■</span> regen</span></h2><canvas id="live"></canvas></div>
+  <div class="card chart"><h2>Slip-stiffness signature <span class="tag" style="color:var(--cyn)" id="cxTag">estimating…</span></h2><canvas id="sig"></canvas></div>
+  <div class="card">
+    <h2>TorqueTalk outputs</h2>
+    <div class="alert" id="aWear"><div class="h"><span>Wear stage</span><span id="wearSrc">live reading</span></div><div class="big" id="codeTxt">—</div><div class="s" id="codeSub">Needs a few launches and regen stops to read.</div><div class="codebar"><span id="cb0"></span><span id="cb1"></span><span id="cb2"></span></div></div>
+    <div class="alert" id="aPres"><div class="h"><span>Pressure</span><span>no TPMS hardware</span></div><div class="big" id="presTxt">OK</div><div class="s" id="presSub">Rolling-radius offset vs learnt reference.</div></div>
+    <div class="alert" id="aGrip"><div class="h"><span>Grip</span><span>1 kHz loop</span></div><div class="big" id="gripTxt">Normal</div><div class="s" id="gripSub">Slip matches the tyre's passport envelope.</div></div>
+  </div>
+</div>
+
+<div class="grid3">
+  <div class="card life">
+    <h2>Validated: full tyre life replay (500 rides) <span class="row"><button id="play">▶ Replay</button></span></h2>
+    <canvas id="lifec"></canvas>
+  </div>
+  <div class="card">
+    <h2>Event log</h2>
+    <ul id="log"></ul>
+  </div>
+</div>
+
+<div class="foot">
+  Physics: rear tyre whose slip stiffness follows the ANSYS-measured wear signature (tread blocks stiffen ~2.6× as they wear; tyre slip stiffness ~1.5×), 200 kg scooter, rear hub motor, load transfer; integrated at 5 kHz.
+  Firmware: TorqueTalk core runs on noisy sensor signals only (motor torque, rear encoder, front ABS speed): 50 Hz slip-signature estimator, 1 kHz Grip-Aware Regen.
+  Live wear/pressure readings use a shortened memory so they react within seconds (vehicle firmware: per-ride estimates + 30 s alert persistence).
+  The life replay is real output of <span class="kbd">run_validation.py</span>.
+</div>
+</div>
+
+<script id="passport" type="application/json">__PASSPORT__</script>
+<script id="lifedata" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const PP = JSON.parse(document.getElementById("passport").textContent);
+const LIFE = JSON.parse(document.getElementById("lifedata").textContent);
+const C = {bg:"#0E1013",card:"#171B21",raised:"#242A32",line:"#2A3038",txt:"#F1F3F6",muted:"#A3ACB8",steel:"#7A8491",yel:"#FFC20E",cyn:"#22C7E8"};
+
+// ============================================================ physics (plant)
+const G = 9.81, CSH = 1.65;
+const VEH = {m:200, share:0.62, h:0.55, L:1.30, J:0.50, crr:0.0094, cda:0.60, rho:1.2};
+const R0 = PP.rolling_radius_m, TREAD = PP.tread_depth_mm*1e-3, RF = R0*1.002;
+function logistic(x){return 1/(1+Math.exp(-x));}
+function interpCurve(c,w){if(w<=c[0][0])return c[0][1];for(let i=0;i<c.length-1;i++)if(w<=c[i+1][0])return c[i][1]+(c[i+1][1]-c[i][1])*(w-c[i][0])/(c[i+1][0]-c[i][0]);return c[c.length-1][1];}
+// ANSYS-measured slip-stiffness signature from the passport (falls back to the parametric model)
+function stiffRatio(w){if(PP.stiffness_curve)return interpCurve(PP.stiffness_curve,w);let r=1+PP.gradual_stiffening_per_life*w;for(const s of PP.wear_code_steps)r+=s.step*logistic((w-s.wear)/0.012);return r;}
+function cxNorm(w,p,mu){return PP.slip_stiffness_norm_new*stiffRatio(w)*(1+0.15*(1-p))*(0.8+0.2*Math.min(mu/0.9,1));}
+function rollR(w,p){return R0-TREAD*w-PP.radius_loss_per_unit_pressure_loss*R0*(1-p);}
+function tyreForce(k,fz,w,p,mu){const D=mu*fz,B=cxNorm(w,p,mu)*fz/(CSH*D);return D*Math.sin(CSH*Math.atan(B*k));}
+function resist(v){return v>0.05?VEH.crr*VEH.m*G+0.5*VEH.rho*VEH.cda*v*v:0;}
+function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+
+// ============================================================ firmware (TorqueTalk core, JS port)
+class TorqueTalk{
+  constructor(){this.reset();}
+  reset(){
+    this.a=1/PP.slip_stiffness_norm_new;this.d=0.002;this.p11=0.5;this.p12=0;this.p22=1e-4;this.n=0;
+    this.prevV=null;this.prevW=null;this.acc=0;this.alpha=0;
+    this.dFast=0.002;this.presTimer=0;this.presAlert=false;this.presLoss=0;
+    this.scale=1;this.lowGrip=false;this.hold=0;this.kf=0;this.wearEst=0;
+  }
+  rearLoad(acc){return VEH.m*G*VEH.share+VEH.m*acc*VEH.h/VEH.L;}
+  // 50 Hz: slip-signature estimator (live mode: forgetting factor so it follows the sliders)
+  slow(T,wr,wf,dt){
+    const LAM=0.998, v=wf*R0, kk=dt/(0.10+dt);
+    if(this.prevV!==null){this.acc+=kk*((v-this.prevV)/dt-this.acc);this.alpha+=kk*((wr-this.prevW)/dt-this.alpha);}
+    this.prevV=v;this.prevW=wr;
+    if(v<4||Math.abs(this.acc)>2.5||this.lowGrip)return;
+    const fz=this.rearLoad(this.acc), rEff=R0-TREAD*this.wearEst;
+    const f=((T-VEH.J*this.alpha)/rEff)/fz;
+    if(Math.abs(f)>0.22)return;
+    const k=wr/wf-1;
+    if(Math.abs(k-this.d)>0.05)return;   // wheel spin / lock is not the linear tyre region
+    const px1=this.p11*f+this.p12, px2=this.p12*f+this.p22, den=LAM+f*px1+px2;
+    const g1=px1/den, g2=px2/den, err=k-(this.a*f+this.d);
+    this.a+=g1*err;this.d+=g2*err;
+    this.p11=(this.p11-g1*px1)/LAM;this.p12=(this.p12-g1*px2)/LAM;this.p22=(this.p22-g2*px2)/LAM;
+    // anti-wind-up: bound each variance with a diagonal congruence D·P·D (stays positive-definite)
+    const s1=Math.sqrt(Math.min(1,2.0/this.p11)), s2=Math.sqrt(Math.min(1,0.01/this.p22));
+    this.p11*=s1*s1;this.p12*=s1*s2;this.p22*=s2*s2;
+    this.n++;
+    this.dFast+=(1/400)*((k-this.a*f)-this.dFast);
+  }
+  // 1 kHz: Grip-Aware Regen
+  fast(applied,wr,wf,request,dt){
+    const env=PP.grip_envelope, lim=PP.regen_limiter, v=wf*R0;
+    if(v<1||request>=0){this.scale=Math.min(1,this.scale+lim.release_rate_per_s*dt);this.lowGrip=false;return this.scale;}
+    const k=wr/wf-1-this.d;
+    this.kf+=(dt/(0.005+dt))*(k-this.kf);
+    const fz=this.rearLoad(-Math.abs(applied)/R0/VEH.m), f=(applied/R0)/fz, kexp=this.a*f;
+    const excess=Math.abs(this.kf)/Math.max(Math.abs(kexp),0.004);
+    let fired=false;
+    if(Math.abs(f)>env.min_force_ratio_for_check&&(excess>env.slip_excess_ratio_alarm||Math.abs(this.kf)>env.absolute_slip_alarm)){
+      if(!this.lowGrip){this.scale=Math.min(this.scale,lim.initial_cut_scale);fired=true;}
+      this.lowGrip=true;this.hold=lim.hold_time_s;
+    }
+    const tgt=lim.target_slip;
+    if(this.lowGrip){
+      if(Math.abs(this.kf)>1.4*tgt)this.scale=Math.max(0,this.scale-4*dt);
+      else if(Math.abs(this.kf)<0.8*tgt)this.scale=Math.min(1,this.scale+lim.release_rate_per_s*dt);
+      if(Math.abs(this.kf)<tgt){this.hold-=dt;if(this.hold<=0)this.lowGrip=false;}
+    }else this.scale=Math.min(1,this.scale+lim.release_rate_per_s*dt);
+    if(fired)onLowGrip();
+    return this.scale;
+  }
+}
+
+// live code classification from the passport signature (vehicle firmware: change-point over rides)
+const STEPS=PP.wear_code_steps;
+function refRatio(w){if(PP.stiffness_curve)return interpCurve(PP.stiffness_curve,w);let r=1+PP.gradual_stiffening_per_life*w;for(const s of STEPS)if(w>=s.wear)r+=s.step;return r;}
+let CX_NEW = (LIFE.summary && LIFE.summary.learnt_code0_baseline_cx) || PP.slip_stiffness_norm_new;  // replaced by self-calibration below
+// stage thresholds = the passport curve's ratio at 50 % and 75 % wear
+const TH1=refRatio(STEPS[0].wear), TH2=refRatio(STEPS[1].wear);
+function liveCode(ratio){return ratio>=TH2?2:ratio>=TH1?1:0;}
+function invertWear(ratio,code){
+  let lo=code===0?0:STEPS[code-1].wear, hi=code<STEPS.length?STEPS[code].wear:1;
+  if(PP.stiffness_curve){lo=0;hi=1;}
+  let best=lo,be=1e9;for(let i=0;i<=40;i++){const w=lo+(hi-lo)*i/40,e=Math.abs(refRatio(w)-ratio);if(e<be){be=e;best=w;}}return best;
+}
+
+// ============================================================ simulation state
+const S={};
+const fw=new TorqueTalk();
+function resetSim(){
+  Object.assign(S,{t:0,x:0,v:0,w:0,acc:0,applied:0,request:0,throttle:0,hold:false,auto:false,autoPhase:"go",
+    regenG:S.regenG||0.20,tt:S.tt===undefined?true:S.tt,patches:[],patchMu:S.patchMu||0.25,
+    wear:S.wear===undefined?0.30:S.wear,pres:S.pres===undefined?1.0:S.pres,
+    rearRot:0,frontRot:0,locked:false,lockLogged:false,patchEntryT:null,hist:[],sub:0,cxEma:null,codeShown:-1,presShown:false,
+    lastCode:null,code:undefined,firstCand:undefined,candT:0,cycle:0,presT:0,presHoldT:0});
+  fw.reset();
+  // the vehicle firmware starts each ride from the radius offset learnt on earlier rides
+  fw.d=fw.dFast=RF/rollR(S.wear,1)-1;
+}
+S.regenG=0.20;S.tt=true;S.wear=0.30;S.pres=1.0;S.patchMu=0.25;
+resetSim();
+
+function muAt(x){for(const p of S.patches)if(x>=p.from&&x<=p.to)return p.mu;return 0.9;}
+function addPatch(){const from=S.x+Math.max(10,S.v*1.1),len=28;S.patches.push({from,to:from+len,mu:S.patchMu});
+  log(`<span class="c">Road</span> wet painted marking (μ ${S.patchMu.toFixed(2)}) placed ${Math.round(from-S.x)} m ahead`);}
+
+const DT=0.0002, TMAX=0.35*VEH.m*G*R0;
+function driver(){
+  S.regenOverride=null;
+  if(S.auto){
+    const vt=50/3.6;
+    // brisk-but-smooth launch (~0.8 m/s^2) so the motor sees mid-range forces it can learn from
+    const launch=Math.min(1,Math.max(0,(VEH.m*0.9+resist(S.v))*R0/TMAX));
+    if(S.autoPhase==="go"){S.throttle=S.v<4?0.6:launch;if(S.v>=vt-0.3){S.autoPhase="cruise";S.phaseT=S.t;}}
+    else if(S.autoPhase==="cruise"){S.throttle=Math.min(1,Math.max(0,0.13+0.4*(vt-S.v)));
+      if(S.t-S.phaseT>2.0){S.cycle=(S.cycle||0)+1;
+        if(S.cycle%2===0){S.autoPhase="regen";addPatch();}else S.autoPhase="ease";}}
+    else if(S.autoPhase==="ease"){S.throttle=0;S.regenOverride=0.07;if(S.v<38/3.6)S.autoPhase="go";}   // light lift-off regen
+    else if(S.autoPhase==="regen"){S.throttle=0;if(S.v<4){S.autoPhase="go";}}                      // full regen stop over the marking
+  }else S.throttle=S.hold?1:0;
+}
+function step(){
+  const mu=muAt(S.x), r=rollR(S.wear,S.pres);
+  // request: throttle -> drive torque; released -> regen (rate-limited ramp, 150 ms)
+  let target=S.throttle>0?S.throttle*TMAX:(S.v>1?-(S.regenOverride||S.regenG)*VEH.m*G*R0:0);
+  const maxd=(Math.abs(TMAX)/0.15)*DT;
+  S.request+=Math.max(-maxd,Math.min(maxd,target-S.request));
+  // firmware fast loop at 1 kHz
+  if(S.sub%5===0){
+    const wr=S.w*(1+0.0015*randn()), wf=(S.v/RF)*(1+0.0015*randn());
+    S.scale=(S.tt&&S.request<0)?fw.fast(S.applied*(1+0.01*randn()),wr,wf,S.request,0.001):(S.tt?fw.fast(S.applied,wr,Math.max(wf,1e-6),S.request,0.001):1);
+    if(!S.tt)S.scale=1;
+  }
+  if(S.sub%100===0){
+    const wr=S.w*(1+0.0015*randn()), wf=(S.v/RF)*(1+0.0015*randn());
+    if(wf>0.01)fw.slow(S.applied*(1+0.02*randn()),wr,wf,0.02);
+  }
+  S.sub++;
+  S.applied=S.request<0?S.request*S.scale:S.request;
+  const fz=VEH.m*G*VEH.share+VEH.m*S.acc*VEH.h/VEH.L;
+  const k=(S.w*r-S.v)/Math.max(S.v,0.5);
+  const fx=tyreForce(k,fz,S.wear,S.pres,mu);
+  S.w=Math.max(0,S.w+(S.applied-fx*r)/VEH.J*DT);
+  S.acc=(fx-resist(S.v))/VEH.m;
+  S.v=Math.max(0,S.v+S.acc*DT);
+  S.x+=S.v*DT;S.t+=DT;
+  S.kappa=k;S.mu=mu;S.fx=fx;
+  if(mu<0.9&&S.patchEntryT===null)S.patchEntryT=S.t;
+  if(mu>=0.9)S.patchEntryT=null;
+}
+
+// ============================================================ UI wiring
+const $=id=>document.getElementById(id);
+function log(html){const li=document.createElement("li");li.innerHTML=`<b>${S.t.toFixed(1).padStart(6)} s</b>  ${html}`;$("log").prepend(li);while($("log").children.length>60)$("log").lastChild.remove();}
+function onLowGrip(){const ms=S.patchEntryT!==null?Math.round((S.t-S.patchEntryT)*1000):null;
+  log(`<span class="c">Grip-Aware Regen</span> low grip detected${ms!==null?` <b>${ms} ms</b> after the tyre hit the marking`:""} → regen cut to 50 %`);}
+const th=$("throttle");
+const press=v=>{S.hold=v;S.auto=false;$("auto").classList.remove("on");th.classList.toggle("on",v);};
+th.addEventListener("pointerdown",e=>{e.preventDefault();press(true);});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>th.addEventListener(ev,()=>press(false)));
+document.addEventListener("keydown",e=>{if(e.repeat)return;
+  if(e.key==="ArrowUp"||e.key===" "){e.preventDefault();press(true);}
+  if(e.key==="a"||e.key==="A")$("auto").click();
+  if(e.key==="w"||e.key==="W")$("patch").click();
+  if(e.key==="t"||e.key==="T")$("tt").click();});
+document.addEventListener("keyup",e=>{if(e.key==="ArrowUp"||e.key===" ")press(false);});
+$("auto").onclick=()=>{S.auto=!S.auto;S.hold=false;th.classList.remove("on");$("auto").classList.toggle("on",S.auto);if(S.auto){S.autoPhase="go";log("<span class='y'>Auto ride</span> on: launch → cruise → regen stop, wet markings appear ahead");}};
+$("reset").onclick=()=>{resetSim();$("log").innerHTML="";log("Reset");$("auto").classList.remove("on");};
+$("patch").onclick=addPatch;
+document.querySelectorAll(".mu").forEach(b=>{b.onclick=()=>{S.patchMu=+b.dataset.mu;document.querySelectorAll(".mu").forEach(x=>x.classList.toggle("on",x===b));};if(+b.dataset.mu===S.patchMu)b.classList.add("on");});
+document.querySelectorAll(".rg").forEach(b=>b.onclick=()=>{S.regenG=+b.dataset.g;document.querySelectorAll(".rg").forEach(x=>x.classList.toggle("on",x===b));});
+$("tt").onclick=()=>{S.tt=!S.tt;$("tt").classList.toggle("cyon",S.tt);$("tt").innerHTML=`TorqueTalk ${S.tt?"ON":"OFF"} <span class="kbd">T</span>`;
+  if(!S.tt){fw.scale=1;fw.lowGrip=false;}log(`TorqueTalk <b>${S.tt?"ON":"OFF"}</b>`);};
+$("wear").oninput=e=>{
+  // the slider fast-forwards thousands of km: carry the learnt radius offset along, as the
+  // vehicle's slow per-ride reference update would have done over that distance
+  const before=RF/rollR(S.wear,1)-1;S.wear=e.target.value/100;const shift=(RF/rollR(S.wear,1)-1)-before;
+  fw.d+=shift;fw.dFast+=shift;$("wearv").textContent=e.target.value+"%";};
+$("pres").oninput=e=>{S.pres=e.target.value/100;$("presv").textContent=e.target.value+"%";};
+
+// ============================================================ drawing helpers
+function fit(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);return [g,r.width,r.height];}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+
+function wheel(g,cx,cy,R,rot,rimCol){
+  g.save();g.translate(cx,cy);
+  g.fillStyle="#0b0d10";g.beginPath();g.arc(0,0,R,0,7);g.fill();
+  // tread blocks
+  g.fillStyle="#2b3038";for(let i=0;i<28;i++){const a=rot+i*Math.PI*2/28;g.save();g.rotate(a);g.fillRect(R-6,-3,6,6);g.restore();}
+  g.strokeStyle=rimCol;g.lineWidth=2;g.beginPath();g.arc(0,0,R*0.62,0,7);g.stroke();
+  g.strokeStyle=C.steel;g.lineWidth=1.5;for(let i=0;i<5;i++){const a=rot+i*Math.PI*2/5;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*R*0.6,Math.sin(a)*R*0.6);g.stroke();}
+  g.fillStyle=rimCol;g.beginPath();g.arc(0,0,R*0.16,0,7);g.fill();
+  g.restore();
+}
+function drawRoad(){
+  const [g,W,H]=fit($("road"));g.clearRect(0,0,W,H);
+  const ground=H-46, px=Math.min(W/38,22), sx=W*0.36;
+  // sky gradient & horizon
+  const gr=g.createLinearGradient(0,0,0,ground);gr.addColorStop(0,"#13171c");gr.addColorStop(1,"#1a1f26");g.fillStyle=gr;g.fillRect(0,0,W,ground);
+  g.fillStyle="#1e2329";g.fillRect(0,ground,W,H-ground);
+  // patches
+  for(const p of S.patches){const x0=sx+(p.from-S.x)*px,x1=sx+(p.to-S.x)*px;if(x1<0||x0>W)continue;
+    g.fillStyle="rgba(34,199,232,0.20)";g.fillRect(x0,ground,x1-x0,H-ground);
+    g.fillStyle="rgba(241,243,246,0.55)";g.fillRect(x0,ground+16,x1-x0,6);
+    g.fillStyle=C.cyn;g.font="600 12px Segoe UI";g.fillText(`wet marking μ ${p.mu.toFixed(2)}`,Math.max(4,x0+4),H-8);}
+  // lane dashes
+  g.fillStyle="#3a414b";{const period=6;const first=-Math.ceil(sx/px/period)*period-(S.x%period);
+    for(let m=first;sx+m*px<W;m+=period)g.fillRect(sx+m*px,ground+30,period*px*0.5,3);}
+  g.strokeStyle=C.line;g.beginPath();g.moveTo(0,ground+.5);g.lineTo(W,ground+.5);g.stroke();
+  // scooter
+  const R=34, rx=sx, fx=sx+R*3.6, wy=ground-R;
+  g.fillStyle="#2a3038";rr(g,rx-8,wy-58,R*3.6+16,30,10);g.fill();        // floorboard/battery
+  g.fillStyle=C.raised;rr(g,rx-14,wy-82,74,26,8);g.fill();              // seat
+  g.strokeStyle="#3a414b";g.lineWidth=7;g.lineCap="round";g.beginPath();g.moveTo(fx,wy);g.lineTo(fx-18,wy-92);g.stroke(); // fork
+  g.lineWidth=5;g.beginPath();g.moveTo(fx-30,wy-96);g.lineTo(fx-4,wy-92);g.stroke(); // bar
+  g.fillStyle=C.yel;g.font="800 11px Arial";g.fillText("BATTERY",rx+40,wy-39);
+  wheel(g,fx,wy,R,S.frontRot,C.steel);
+  wheel(g,rx,wy,R,S.rearRot,S.locked?C.yel:C.cyn);
+  // force arrow at rear contact
+  const F=S.fx||0,len=Math.max(-90,Math.min(90,F/6));
+  if(Math.abs(len)>4){g.strokeStyle=g.fillStyle=F>0?C.yel:C.cyn;g.lineWidth=4;g.beginPath();g.moveTo(rx,ground+8);g.lineTo(rx+len,ground+8);g.stroke();
+    g.beginPath();const d=Math.sign(len);g.moveTo(rx+len+d*8,ground+8);g.lineTo(rx+len-d*2,ground+2);g.lineTo(rx+len-d*2,ground+14);g.fill();
+    g.font="600 11px Segoe UI";g.fillText(F>0?"drive":"regen",rx+len+(F>0?10:-46),ground+24);}
+  if(S.locked){g.fillStyle=C.yel;g.font="800 15px Arial";g.fillText("REAR WHEEL LOCKED",rx-70,wy-R-74);}
+  // hub-motor label
+  g.fillStyle=C.muted;g.font="600 11px Segoe UI";g.textAlign="right";g.fillText("hub motor = the sensor",rx-R-10,wy+4);g.textAlign="left";
+}
+
+const LIVE_N=400;
+function drawLive(){
+  const [g,W,H]=fit($("live"));g.clearRect(0,0,W,H);
+  const L=34,Rp=10,T=8,B=22,w=W-L-Rp,h=H-T-B,hs=S.hist;
+  g.strokeStyle=C.line;g.lineWidth=1;g.font="11px Segoe UI";g.fillStyle=C.muted;
+  for(let i=0;i<=4;i++){const y=T+h*i/4;g.beginPath();g.moveTo(L,y);g.lineTo(L+w,y);g.stroke();g.fillText(String(60-15*i),6,y+4);}
+  g.fillText("km/h",6,H-6);g.fillText("−8 s",L,H-6);g.fillText("now",L+w-20,H-6);
+  if(hs.length<2)return;
+  const X=i=>L+w*(i/(LIVE_N-1)), Y=v=>T+h*(1-v/60);
+  // patch shading
+  g.fillStyle="rgba(34,199,232,0.10)";hs.forEach((p,i)=>{if(p.mu<0.9)g.fillRect(X(i),T,w/LIVE_N+1,h);});
+  const line=(fn,col,lw,dash)=>{g.strokeStyle=col;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();hs.forEach((p,i)=>{const y=fn(p);i?g.lineTo(X(i),y):g.moveTo(X(i),y);});g.stroke();g.setLineDash([]);};
+  line(p=>Y(p.v*3.6),C.steel,1.6);
+  line(p=>Y(p.wv*3.6),C.yel,2.2);
+  line(p=>T+h*(1-Math.min(1,Math.max(0,-p.tq/90))),C.cyn,1.8,[5,3]);
+}
+
+function drawSig(){
+  const [g,W,H]=fit($("sig"));g.clearRect(0,0,W,H);
+  const L=38,Rp=10,T=10,B=24,w=W-L-Rp,h=H-T-B;
+  const ymin=12.5,ymax=21.8,X=x=>L+w*x,Y=y=>T+h*(1-(y-ymin)/(ymax-ymin));
+  g.strokeStyle=C.line;g.lineWidth=1;g.fillStyle=C.muted;g.font="11px Segoe UI";
+  for(let v=13;v<=21;v+=1){g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+w,Y(v));g.stroke();if(v%2===0)g.fillText(v,8,Y(v)+4);}
+  for(const q of [0,0.5,0.75,1]){g.fillText(Math.round(q*100)+"%",X(q)-10,H-6);}
+  for(const s of STEPS){g.fillStyle="rgba(255,194,14,0.07)";g.fillRect(X(s.wear)-6,T,12,h);}
+  // passport curve (as the motor sees it: learnt Code-0 baseline)
+  g.strokeStyle=C.yel;g.lineWidth=2.4;g.beginPath();for(let i=0;i<=200;i++){const wv=i/200,y=CX_NEW*stiffRatio(wv);i?g.lineTo(X(wv),Y(y)):g.moveTo(X(wv),Y(y));}g.stroke();
+  // true wear marker
+  g.strokeStyle=C.steel;g.setLineDash([4,4]);g.beginPath();g.moveTo(X(S.wear),T);g.lineTo(X(S.wear),T+h);g.stroke();g.setLineDash([]);
+  g.fillStyle=C.steel;g.fillText("true wear",Math.min(X(S.wear)+4,W-60),T+12);
+  // live estimate
+  if(S.cxEma){const y=Y(S.cxEma);g.strokeStyle=C.cyn;g.lineWidth=1.5;g.setLineDash([2,3]);g.beginPath();g.moveTo(L,y);g.lineTo(L+w,y);g.stroke();g.setLineDash([]);
+    g.fillStyle=C.cyn;g.beginPath();g.arc(X(S.wearRead||0),y,6,0,7);g.fill();}
+}
+
+// life replay
+let lifeIdx=LIFE.life.length, lifePlaying=false;
+$("play").onclick=()=>{lifeIdx=0;lifePlaying=true;};
+function drawLife(){
+  const [g,W,H]=fit($("lifec"));g.clearRect(0,0,W,H);
+  const L=38,Rp=12,T=12,B=24,w=W-L-Rp,h=H-T-B,ymin=13,ymax=21.8;
+  const X=x=>L+w*x,Y=y=>T+h*(1-(y-ymin)/(ymax-ymin));
+  g.strokeStyle=C.line;g.fillStyle=C.muted;g.font="11px Segoe UI";
+  for(let v=14;v<=21;v+=2){g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+w,Y(v));g.stroke();g.fillText(v,10,Y(v)+4);}
+  for(const q of [0,0.25,0.5,0.75,1])g.fillText(Math.round(q*100)+"% wear",Math.min(X(q)-14,W-60),H-6);
+  const N=Math.min(lifeIdx,LIFE.life.length);
+  g.strokeStyle=C.yel;g.lineWidth=2;g.beginPath();LIFE.life.forEach((p,i)=>{i?g.lineTo(X(p.w),Y(p.ref)):g.moveTo(X(p.w),Y(p.ref));});g.stroke();
+  g.fillStyle="rgba(34,199,232,0.7)";for(let i=0;i<N;i++){const p=LIFE.life[i];if(p.cx)g.fillRect(X(p.w)-1.5,Y(p.cx)-1.5,3,3);}
+  let code=0;for(let i=0;i<N;i++)code=LIFE.life[i].code;
+  for(const e of LIFE.events){const wv=e.detected_at_wear_pct/100;if(N>0&&LIFE.life[N-1].w>=wv){g.strokeStyle=C.cyn;g.setLineDash([3,3]);g.beginPath();g.moveTo(X(wv),T);g.lineTo(X(wv),T+h);g.stroke();g.setLineDash([]);
+    g.fillStyle=C.cyn;g.font="700 12px Segoe UI";g.fillText(`STAGE ${e.code} read at ${e.detected_at_wear_pct}%`,Math.min(X(wv)+5,W-150),T+h-8);}}
+  if(N>0&&N<LIFE.life.length){const p=LIFE.life[N-1];g.fillStyle=C.txt;g.font="700 13px Segoe UI";g.fillText(`ride ${N} · true wear ${Math.round(p.w*100)}% · motor reads ${Math.round(p.west*100)}% · Stage ${code}`,L+8,T+14);}
+}
+
+// ============================================================ main loop
+let last=performance.now(), slowAcc=0;
+function frame(now){
+  const dtw=Math.min(0.05,(now-last)/1000);last=now;
+  const n=Math.round(dtw/DT);
+  for(let i=0;i<n;i++){driver();step();}
+  const r=rollR(S.wear,S.pres);
+  S.rearRot+=S.w*dtw;S.frontRot+=(S.v/RF)*dtw;
+  const lockedNow=S.v>1&&S.w*r<0.2*S.v;
+  if(lockedNow&&!S.locked){log(`<span class="y">REAR WHEEL LOCKED</span> under regen on μ ${S.mu.toFixed(2)}: skid risk${S.tt?"":" (TorqueTalk OFF)"}`);}
+  S.locked=lockedNow;
+  slowAcc+=dtw;
+  while(slowAcc>=0.02){slowAcc-=0.02;S.hist.push({v:S.v,wv:S.w*r,tq:S.applied,mu:S.mu});if(S.hist.length>LIVE_N)S.hist.shift();}
+  // live readouts
+  if(fw.n>400){const cx=1/fw.a;S.cxEma=S.cxEma===null?cx:S.cxEma+0.02*(cx-S.cxEma);}
+  if(S.cxEma){const ratio=S.cxEma/CX_NEW,cand=liveCode(ratio);
+    // hysteresis: a new code must hold for 4 s of riding before it is shown
+    // wear reading is frozen while the rolling radius says pressure is abnormal (radius change
+    // would otherwise leak into the stiffness estimate) — same rule as the vehicle firmware
+    const dR=RF/rollR(S.wear,1)-1, presAbn=Math.max(Math.abs(fw.d-dR),Math.abs(fw.dFast-dR))>0.0015;
+    S.presHoldT=presAbn?20:Math.max(0,(S.presHoldT||0)-dtw);
+    $("wearSrc").textContent=S.presHoldT>0?"paused: pressure abnormal":"live reading";
+    if(S.code===undefined){ // first reading must also be stable for 4 s
+      if(cand===S.firstCand)S.candT=(S.candT||0)+dtw;else{S.firstCand=cand;S.candT=0;}
+      if(S.candT>4){S.code=cand;S.candT=0;}
+    }
+    else if(S.presHoldT>0)S.candT=0;
+    else if(cand!==S.code){S.candT=(S.candT||0)+dtw;if(S.candT>4){S.code=cand;S.candT=0;}}else S.candT=0;
+    const code=S.code===undefined?S.firstCand:S.code;S.wearRead=invertWear(ratio,code);fw.wearEst=S.wearRead;
+    $("cxTag").textContent=`live Cx/Fz ${S.cxEma.toFixed(2)}`;
+    if(S.code===undefined){$("codeTxt").textContent="reading…";S.lastCode=null;}
+    else{
+    $("codeTxt").textContent=`Stage ${code} · ${["tread 0–50 % worn","tread 50–75 % worn","tread >75 % worn"][code]}`;
+    $("codeSub").textContent=(code===0?"Tread healthy (stage 0).":code===1?"Past half life (stage 1): plan replacement.":"Stage 2: replace within ~1,000 km.")+` Reading ~${Math.round(S.wearRead*100)} % from the ANSYS stiffness curve.`;
+    ["cb0","cb1","cb2"].forEach((id,i)=>$(id).classList.toggle("lit",i<=code));
+    $("aWear").className="alert "+(code===2?"y":code===1?"c":"");
+    if(S.lastCode!==null&&code!==S.lastCode)log(`<span class="y">Wear code</span> motor now reads <b>Stage ${code}</b> (${["0–50","50–75",">75"][code]} % worn)`);
+    S.lastCode=code;}}
+  // pressure: offset vs learnt reference at correct pressure for this wear
+  const dRef=RF/rollR(S.wear,1)-1, rise=fw.dFast-dRef;
+  if(fw.n>150){
+    if(rise>0.0025){S.presT=(S.presT||0)+dtw;}else S.presT=0;
+    const alert=S.presT>10;
+    $("presTxt").textContent=alert?`LOW · ~${Math.round(100*rise/PP.radius_loss_per_unit_pressure_loss)}% loss`:"OK";
+    $("aPres").className="alert "+(alert?"y":"");
+    $("presSub").textContent=`Radius offset rise ${(100*rise).toFixed(2)} % (alert > 0.25 % for 10 s demo / 30 s vehicle).`;
+    if(alert&&!S.presShown){log(`<span class="y">Pressure alert</span> ~${Math.round(100*rise/PP.radius_loss_per_unit_pressure_loss)}% loss detected, no TPMS hardware`);S.presShown=true;}
+    if(!alert)S.presShown=false;
+  }
+  // grip
+  const lg=S.tt&&fw.lowGrip;
+  $("gripTxt").textContent=lg?`Low grip · regen ${Math.round(fw.scale*100)}%`:(S.locked?"Wheel locked":"Normal");
+  $("aGrip").className="alert "+(lg?"c":S.locked?"y":"");
+  $("gripSub").textContent=lg?"Slip exceeded the passport envelope: regen cut, slip held near 5 %.":S.tt?"Slip matches the tyre's passport envelope.":"TorqueTalk OFF: regen is applied blindly.";
+  // stats & banner
+  $("spd").innerHTML=`${Math.round(S.v*3.6)}<small>km/h</small>`;
+  $("slip").innerHTML=`${(Math.max(-100,Math.min(100,(S.kappa||0)*100))).toFixed(1)}<small>%</small>`;
+  $("regen").innerHTML=`${Math.round(Math.max(0,-S.applied))}<small>N·m</small>`;
+  $("scale").innerHTML=`${Math.round((S.tt?fw.scale:1)*100)}<small>%</small>`;
+  $("simt").textContent=S.t.toFixed(1)+" s";
+  const mu=S.mu??0.9;$("surfTag").textContent=mu<0.9?`Wet painted marking · μ ${mu.toFixed(2)}`:"Dry asphalt · μ 0.90";$("surfTag").style.color=mu<0.9?C.cyn:C.muted;
+  const b=$("banner");
+  if(S.locked){b.className="banner warn";$("bannerTxt").textContent="Rear wheel locked by regen on a low-grip marking: this is how scooters slide out.";}
+  else if(lg){b.className="banner ok";$("bannerTxt").textContent="TorqueTalk caught it: regen eased before the rear tyre could lock.";}
+  else{b.className="banner";$("bannerTxt").textContent=S.v<0.5?"Hold THROTTLE (or press Auto ride), then add a wet marking ahead.":S.request<0?"Regen braking: the motor is reading the tyre's slip signature.":"Driving: launches and regen stops teach the motor the tyre's stiffness.";}
+  drawRoad();drawLive();drawSig();
+  if(lifePlaying){lifeIdx+=3;if(lifeIdx>=LIFE.life.length){lifeIdx=LIFE.life.length;lifePlaying=false;}}
+  drawLife();
+  requestAnimationFrame(frame);
+}
+// self-calibration: like the vehicle, learn the new-tyre slip-stiffness baseline from the first riding
+(function calibrate(){
+  const keep={wear:S.wear,pres:S.pres};S.wear=0;S.pres=1;resetSim();S.auto=true;S.autoPhase="go";
+  const t0=performance.now();for(let i=0;i<Math.round(90/DT);i++){driver();step();}
+  CX_NEW=1/fw.a;S.wear=keep.wear;S.pres=keep.pres;resetSim();
+  log(`Self-calibration: new-tyre baseline Cx/Fz ${CX_NEW.toFixed(2)} learnt in ${Math.round(performance.now()-t0)} ms (90 s of simulated riding)`);
+})();
+log("Prototype loaded. Passport: "+PP.sku);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

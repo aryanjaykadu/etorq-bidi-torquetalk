@@ -1,0 +1,82 @@
+[1/3] Wet-regen safety ...
+[2/3] Tyre life: 500 rides ...
+      done in 20.8 s
+[2b] Repeatability: 5 more tyre lives with different random seeds ...
+[3/3] Slow puncture ...
+{
+  "wet_regen": {
+    "baseline_wheel_lock": true,
+    "baseline_peak_slip_pct": 100.0,
+    "torquetalk_wheel_lock": false,
+    "torquetalk_peak_slip_pct": 7.686595849764608,
+    "detection_latency_ms": 35.99999999999992,
+    "regen_scale_min": 0.5,
+    "sweep_cases": 20,
+    "sweep_baseline_locks": 7,
+    "sweep_torquetalk_locks": 0,
+    "dry_road_false_triggers": 0
+  },
+  "tyre_life": {
+    "rides": 500,
+    "valid_ride_estimates": 500,
+    "code_events": [
+      {
+        "code": 1,
+        "detected_at_wear_pct": 52.7,
+        "designed_wear_pct": 50.0,
+        "measured_jump_pct": 0.0
+      },
+      {
+        "code": 2,
+        "detected_at_wear_pct": 79.4,
+        "designed_wear_pct": 75.0,
+        "measured_jump_pct": 0.0
+      }
+    ],
+    "false_code_events": 0,
+    "wear_estimate_mae_pct": 5.0,
+    "wear_estimate_p90_err_pct": 6.8,
+    "false_pressure_alerts": 0,
+    "passport_mismatch_flag": false
+  },
+  "learnt_code0_baseline_cx": 14.08321341444524,
+  "repeatability": {
+    "lives": 5,
+    "code1_detected_at_wear_pct": [
+      51.7,
+      50.1,
+      53.5,
+      50.9,
+      50.9
+    ],
+    "code2_detected_at_wear_pct": [
+      77.0,
+      74.7,
+      78.6,
+      77.8,
+      75.8
+    ],
+    "false_code_events_total": 0,
+    "false_pressure_alerts_total": 0,
+    "wear_estimate_mae_pct": [
+      2.8,
+      1.6,
+      4.2,
+      3.7,
+      2.5
+    ]
+  },
+  "slow_puncture": {
+    "leak": "100% -> 70% over 8 min, starting at 4 min",
+    "time_pressure_reached_minus20pct_s": 560.0,
+    "alert_time_s": 511.0,
+    "alert_after_minus20pct_s": -49.0,
+    "pressure_loss_at_alert_pct": 16.9,
+    "estimated_loss_at_alert_pct": 15.4,
+    "un_r141_style_target": "warn within 10 min of reaching -20 %"
+  },
+  "rust_check_rows": {
+    "fast_loop": 4000
+  }
+}
+total 73.3 s

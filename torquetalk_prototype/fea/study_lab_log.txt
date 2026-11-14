@@ -1,0 +1,4 @@
+F_lab_ICE_5-20_drive        172.0s K=59.55 N/mm
+F_lab_ICE_5-20_regen        195.5s K=55.21 N/mm
+F_lab_BiDi_12.5_drive       178.1s K=57.03 N/mm
+F_lab_BiDi_12.5_regen       165.4s K=57.03 N/mm

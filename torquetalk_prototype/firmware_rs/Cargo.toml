@@ -1,0 +1,15 @@
+[package]
+name = "torquetalk_fw"
+version = "0.1.0"
+edition = "2021"
+description = "TorqueTalk on-device firmware core: no_std, no heap, f32, zero dependencies"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "replay"
+path = "src/bin/replay.rs"
+
+[profile.release]
+opt-level = 3

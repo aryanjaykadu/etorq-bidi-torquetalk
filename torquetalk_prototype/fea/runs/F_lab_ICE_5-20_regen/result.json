@@ -1,0 +1,46 @@
+{
+ "case": {
+  "name": "F_lab_ICE_5-20_regen",
+  "tread_new": 5.5,
+  "wear_mm": 0.0,
+  "base_t": 2.0,
+  "block_len": 12.0,
+  "groove": 4.0,
+  "half_width": 10.0,
+  "n_blocks": 3,
+  "wall_left_deg": 5.0,
+  "wall_right_deg": 20.0,
+  "chamfer_left": 0.8,
+  "chamfer_right": 0.8,
+  "tiebar_h": 0.0,
+  "tiebar_half_w": 2.0,
+  "sipe_depth": 0.0,
+  "sipe_top_depth": 0.0,
+  "plots": false,
+  "hidden_groove_w": 0.0,
+  "hidden_groove_top": 2.75,
+  "hidden_groove_bot": 5.0,
+  "mu_road": 1.0,
+  "mu_sipe": 0.8,
+  "pressure": 0.1,
+  "shear": -0.3,
+  "cap": [
+   0.55,
+   0.1
+  ],
+  "base": [
+   0.42,
+   0.08
+  ]
+ },
+ "nodes": 23353,
+ "elements": 19560,
+ "top_area": 330.0,
+ "solve_s": 195.5,
+ "ok": true,
+ "fx": -16.56244385,
+ "ux": -0.3,
+ "uz_press": -0.1122073249,
+ "uz_shear": -0.1151723467,
+ "k": 55.20814616666667
+}

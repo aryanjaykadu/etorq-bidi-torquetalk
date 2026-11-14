@@ -1,0 +1,41 @@
+{
+ "case": {
+  "name": "A_A_ICE_directional_regen",
+  "tread_new": 5.5,
+  "wear_mm": 0.0,
+  "base_t": 2.0,
+  "block_len": 12.0,
+  "groove": 4.0,
+  "half_width": 10.0,
+  "n_blocks": 3,
+  "wall_left_deg": 5.0,
+  "wall_right_deg": 20.0,
+  "chamfer_left": 0.8,
+  "chamfer_right": 0.0,
+  "tiebar_h": 0.0,
+  "tiebar_half_w": 2.0,
+  "sipe_depth": 0.0,
+  "mu_road": 1.0,
+  "mu_sipe": 0.8,
+  "pressure": 0.3,
+  "shear": -0.3,
+  "cap": [
+   0.55,
+   0.1
+  ],
+  "base": [
+   0.42,
+   0.08
+  ]
+ },
+ "nodes": 23419,
+ "elements": 19620,
+ "top_area": 345.0,
+ "solve_s": 219.5,
+ "ok": true,
+ "fx": -16.307423,
+ "ux": -0.3,
+ "uz_press": -0.2886457298,
+ "uz_shear": -0.2897122965,
+ "k": 54.35807666666667
+}

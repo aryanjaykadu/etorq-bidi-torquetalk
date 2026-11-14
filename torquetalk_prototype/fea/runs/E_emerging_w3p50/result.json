@@ -1,0 +1,46 @@
+{
+ "case": {
+  "name": "E_emerging_w3p50",
+  "tread_new": 5.5,
+  "wear_mm": 3.5,
+  "base_t": 2.0,
+  "block_len": 12.0,
+  "groove": 4.0,
+  "half_width": 10.0,
+  "n_blocks": 3,
+  "wall_left_deg": 5.0,
+  "wall_right_deg": 20.0,
+  "chamfer_left": 0.8,
+  "chamfer_right": 0.8,
+  "tiebar_h": 1.5,
+  "tiebar_half_w": 2.0,
+  "sipe_depth": 0.0,
+  "sipe_top_depth": 0.0,
+  "plots": false,
+  "hidden_groove_w": 2.0,
+  "hidden_groove_top": 2.75,
+  "hidden_groove_bot": 5.0,
+  "mu_road": 1.0,
+  "mu_sipe": 0.8,
+  "pressure": 0.3,
+  "shear": 0.3,
+  "cap": [
+   0.55,
+   0.1
+  ],
+  "base": [
+   0.42,
+   0.08
+  ]
+ },
+ "nodes": 11593,
+ "elements": 9072,
+ "top_area": 339.502653556813,
+ "solve_s": 135.8,
+ "ok": true,
+ "fx": 33.41714569,
+ "ux": 0.3,
+ "uz_press": -0.1153107444,
+ "uz_shear": -0.108205665,
+ "k": 111.39048563333333
+}

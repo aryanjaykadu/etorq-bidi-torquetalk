@@ -1,0 +1,6 @@
+C_hidden_w0p00            234.0s K=64.19 N/mm
+C_hidden_w2p00            165.3s K=89.08 N/mm
+C_hidden_w2p50            159.4s K=98.14 N/mm
+C_hidden_w3p00            133.2s K=109.04 N/mm
+C_hidden_w3p50            126.2s K=122.59 N/mm
+C_hidden_w4p25             98.8s K=147.77 N/mm

@@ -1,0 +1,6 @@
+== HIL mode (default) ==
+Sketch uses 423616 bytes (32%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 31716 bytes (9%) of dynamic memory, leaving 295964 bytes for local variables. Maximum is 327680 bytes.
+== VEHICLE mode (-DTT_MODE=2) ==
+Sketch uses 949195 bytes (72%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 48716 bytes (14%) of dynamic memory, leaving 278964 bytes for local variables. Maximum is 327680 bytes.
