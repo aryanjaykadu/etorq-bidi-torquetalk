@@ -172,7 +172,7 @@ cd ../cad && python build_tyre.py      # needs: pip install cadquery
 
 <div align="center">
 
-**MIT License**: see [LICENSE](LICENSE).
+**MIT License**: see [LICENSE](LICENSE) · trademark notice in [NOTICE](NOTICE).
 *Eurogrip is a trademark of TVS Srichakra Ltd. This is an independent student competition entry, not affiliated with or endorsed by TVS Srichakra.*
 
 <sub>Built with Python · ANSYS MAPDL · CadQuery · Blender · Rust · C++ · ESP32 · PptxGenJS</sub>
