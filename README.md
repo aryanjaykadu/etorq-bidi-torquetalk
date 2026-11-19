@@ -73,6 +73,30 @@ All of it runs **on-device** on an ESP32: C++ ports cross-checked against the Py
 
 ---
 
+## 🧲 Zero added hardware: reading the tyre from the motor itself
+
+The accelerometer was the last piece of added hardware. **Sensorless Signature** removes it. In a hub motor the tyre sits on the rotor, so every groove edge that hits the road nudges the rotor and ripples the back-EMF. The FOC current loop cancels that ripple by moving its voltage command **v_q**, which turns v_q into a built-in vibration sensor. The idea comes from motor-current signature analysis (MCSA), the standard way industrial drives detect bearing faults.
+
+| | Result (simulation, [`validate_sensorless.py`](torquetalk_prototype/validate_sensorless.py)) |
+|---|---|
+| Input | FOC voltage command only, hub-motor halls for angle, with back-EMF, EMF harmonics and throttle transients |
+| Chain | 2-stage band-pass → adaptive canceller for EMF harmonics → envelope → 30 ms gate after current steps → angle bins → notch all 23k orders → match |
+| Read rate | **100 %** ID at ≥ −10 dB electrical SNR (16 s); ID at −15 dB in 64 s |
+| Safety | **0 wrong reads accepted** · 12/12 counterfeits rejected |
+| On-device | C++ `useMotorSignal()` in `treadcode.h`, matches Python ([cross-check](torquetalk_prototype/hardware/pc_check/replay_flagship.cpp)) |
+
+**The open question is physical.** Our rough estimate puts a real hub motor at −15 to −30 dB, so the motor-only read is plausible but unproven. Equa Lab now runs both readers side by side (accelerometer and motor-only) to measure it.
+
+<div align="center"><img src="torquetalk_prototype/results/6_sensorless.png" alt="Sensorless Signature validation" width="760"></div>
+
+## 📱 Signature Clip + Equa app
+
+For scooters whose controller we can't touch, the **Signature Clip** reads the tyre from outside: an ADXL345 and an XIAO ESP32-S3 on the swing-arm, plus one magnet on the rim for wheel angle, for about ₹1,375. It locks after two identical reads and sends the result over Bluetooth to the **Equa app**, a single-page phone web app (pastel glass, Web Bluetooth, dark mode) that shows the tyre's ID, wear stage and Passport, or "Not a genuine Equa tread". The app also replays real decoder runs, so it can be demoed without hardware.
+
+- Clip firmware: [`firmware_esp32/SignatureClip/`](torquetalk_prototype/hardware/firmware_esp32/SignatureClip), which compiles for `XIAO_ESP32S3` · enclosure CAD + build guide: [`hardware/signature_clip/`](torquetalk_prototype/hardware/signature_clip/CLIP_BUILD.md)
+- App: [`torquetalk_prototype/app/`](torquetalk_prototype/app); to run it: `python -m http.server 8765 --directory torquetalk_prototype/app`
+- Validation ([`validate_clip.py`](torquetalk_prototype/validate_clip.py)): **100 %** ID + wear in 8 s at normal road noise, **0** wrong reads
+
 ## 🛠️ Equa Lab: the desk rig
 
 <div align="center"><img src="torquetalk_prototype/hardware/tyrelab/out/tyrelab_render.png" alt="Equa Lab rig" width="760"></div>
@@ -152,6 +176,9 @@ The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sens
 | `torquetalk_prototype/hardware/{firmware_esp32/TorqueTalk, pc_check, hil, specimens}` | Scooter box firmware, C++ cross-checks, HIL test, tread-block test kit |
 | [`torquetalk_prototype/firmware_rs/`](torquetalk_prototype/firmware_rs) | Rust `no_std` TorqueTalk core |
 | [`torquetalk_prototype/dashboard/TorqueTalk_Live.html`](torquetalk_prototype/dashboard/TorqueTalk_Live.html) | Interactive offline demo |
+| [`torquetalk_prototype/torquetalk/sensorless.py`](torquetalk_prototype/torquetalk/sensorless.py) · `validate_sensorless.py` | **Sensorless Signature**: tyre read from the motor's v_q |
+| [`torquetalk_prototype/hardware/firmware_esp32/SignatureClip/`](torquetalk_prototype/hardware/firmware_esp32/SignatureClip) · [`hardware/signature_clip/`](torquetalk_prototype/hardware/signature_clip) | **Signature Clip**: BLE reader firmware, enclosure CAD, build guide |
+| [`torquetalk_prototype/app/`](torquetalk_prototype/app) | **Equa app**: Web Bluetooth phone app, with real-decoder demo replays |
 
 ---
 
@@ -162,6 +189,8 @@ cd torquetalk_prototype
 python validate_treadcode.py
 python validate_gripping.py
 python run_validation.py
+python validate_sensorless.py
+python validate_clip.py
 
 cd hardware && python make_passport_header.py
 arduino-cli lib install "Simple FOC"
@@ -184,6 +213,7 @@ cl /O2 /EHsc /std:c++17 replay_flagship.cpp && replay_flagship
 | Signature + Feel: designed, simulated, on-device C++ verified | **Building Equa Lab** and measuring on real rubber |
 | Equa Lab firmware compiles; CAD, molds and build guide ready | Calibrating the ping table on the rig, then per SKU |
 | ANSYS study (46 solves) and redesign from it | Rolling-tyre FEA; Feel rider-perception tuning |
+| Sensorless Signature (sim + C++), Signature Clip (firmware compiles, CAD), Equa app | Measuring the real v_q signal-to-noise on Equa Lab |
 | Tyre CAD, renders, animations, Round 1 slide + script | Prior-art search + trademark clearance → full plan in [ROADMAP.md](ROADMAP.md) |
 
 ---

@@ -1,5 +1,7 @@
 // TreadCode decoder — on-device C++ (float, fixed buffers, no heap). Mirrors torquetalk/treadcode.py.
 // push(): per accelerometer sample (band-pass -> envelope -> wheel-angle bin).  decode(): ~1 Hz.
+// useMotorSignal(): Sensorless Signature — feed the FOC voltage command v_q instead of an accelerometer
+//   (2-stage band-pass, adaptive canceller for EMF harmonics, warm-up, gating, all motor orders notched).
 // Memory: 2 x 720 floats (bins) + codebook (16 x 34 bytes). Matched filter is sparse (edges only).
 #pragma once
 #include <math.h>
@@ -7,7 +9,7 @@
 
 namespace tc {
 
-constexpr int BINS = 720, N_PITCH = 34, MAX_CODES = 16, N_HIDDEN = 6, N_ORDERS = 6, HALF_W = 5;
+constexpr int BINS = 720, N_PITCH = 34, MAX_CODES = 16, N_HIDDEN = 6, N_ORDERS = 6, HALF_W = 5, MAX_AFC = 4, MAX_NOTCH = 16;
 constexpr float LENGTHS[3] = {0.85f, 1.00f, 1.15f};
 constexpr int HIDDEN[N_HIDDEN] = {2, 8, 13, 19, 25, 30};
 constexpr int ORDERS[N_ORDERS] = {23, 46, 69, 92, 115, 138};
@@ -27,14 +29,38 @@ class Decoder {
     for (int c = 0; c < n_; c++) for (int w = 0; w < 2; w++) norm_[c][w] = templateNorm(c, w);
     reset();
   }
-  void reset() { for (int i = 0; i < BINS; i++) { acc_[i] = 0; cnt_[i] = 0; } have0_ = false; revs_ = 0; z1_ = z2_ = env_ = 0; }
+  void reset() {
+    for (int i = 0; i < BINS; i++) { acc_[i] = 0; cnt_[i] = 0; }
+    have0_ = false; revs_ = 0; env_ = 0; seen_ = 0;
+    for (int k = 0; k < 2; k++) zs_[k][0] = zs_[k][1] = 0;
+    for (int k = 0; k < MAX_AFC; k++) afcw_[k][0] = afcw_[k][1] = 0;
+  }
 
-  void push(float a, float theta) {
-    const float y = b0_ * a + z1_;
-    z1_ = -a1_ * y + z2_;            // b1 = 0
-    z2_ = b2_ * a - a2_ * y;
-    env_ += ke_ * (fabsf(y) - env_);
+  // Sensorless Signature: motor-signal path (mirrors torquetalk/sensorless.py make_decoder)
+  void useMotorSignal(int pole_pairs, int warmup = 320, float mu = 0.002f) {
+    stages_ = 2; warm_ = (uint32_t)warmup; mu_ = mu;
+    n_notch_ = 0; for (int k = 1; k <= MAX_NOTCH - 1 && pole_pairs * k <= BINS / 2 - 15; k++) notch_[n_notch_++] = pole_pairs * k;
+    n_afc_ = 2; afc_[0] = 6 * pole_pairs; afc_[1] = 12 * pole_pairs;
+    reset();
+  }
+
+  // valid = false: filters keep running but nothing is binned (e.g. 30 ms after a current-command step)
+  void push(float a, float theta, bool valid = true) {
+    float y = a;
+    for (int k = 0; k < stages_; k++) {
+      const float x = y;
+      y = b0_ * x + zs_[k][0];
+      zs_[k][0] = -a1_ * y + zs_[k][1];   // b1 = 0
+      zs_[k][1] = b2_ * x - a2_ * y;
+    }
     float m = fmodf(theta, TC_2PI); if (m < 0) m += TC_2PI;
+    if (n_afc_) {
+      float c[MAX_AFC], s[MAX_AFC];
+      for (int k = 0; k < n_afc_; k++) { c[k] = cosf(afc_[k] * m); s[k] = sinf(afc_[k] * m); y -= afcw_[k][0] * c[k] + afcw_[k][1] * s[k]; }
+      for (int k = 0; k < n_afc_; k++) { afcw_[k][0] += mu_ * y * c[k]; afcw_[k][1] += mu_ * y * s[k]; }
+    }
+    env_ += ke_ * (fabsf(y) - env_);
+    if (++seen_ <= warm_ || !valid) return;
     int b = (int)(m / TC_2PI * BINS) % BINS;
     acc_[b] += env_; cnt_[b] += 1;
     if (!have0_) { theta0_ = theta; have0_ = true; }
@@ -58,7 +84,11 @@ class Decoder {
 
  private:
   const uint8_t (*book_)[N_PITCH]; int n_;
-  float b0_, b2_, a1_, a2_, z1_ = 0, z2_ = 0, env_ = 0, ke_;
+  float b0_, b2_, a1_, a2_, zs_[2][2] = {{0, 0}, {0, 0}}, env_ = 0, ke_;
+  int stages_ = 1, n_notch_ = N_ORDERS, n_afc_ = 0;
+  int notch_[MAX_NOTCH] = {23, 46, 69, 92, 115, 138}, afc_[MAX_AFC] = {0, 0, 0, 0};
+  float afcw_[MAX_AFC][2] = {}, mu_ = 0.002f;
+  uint32_t warm_ = 0, seen_ = 0;
   float acc_[BINS]; uint32_t cnt_[BINS];
   bool have0_ = false; float theta0_ = 0, revs_ = 0;
   float norm_[MAX_CODES][2];
@@ -95,11 +125,11 @@ class Decoder {
     for (int i = 0; i < BINS; i++) { p[i] = cnt_[i] ? acc_[i] / cnt_[i] : 0.f; mean += p[i]; }
     mean /= BINS;
     for (int i = 0; i < BINS; i++) p[i] -= mean;
-    for (int o = 0; o < N_ORDERS; o++) {          // notch motor-locked orders
+    for (int o = 0; o < n_notch_; o++) {          // notch motor-locked orders
       float cc = 0, ss = 0;
-      for (int i = 0; i < BINS; i++) { const float a = TC_2PI * ORDERS[o] * i / BINS; cc += p[i] * cosf(a); ss += p[i] * sinf(a); }
+      for (int i = 0; i < BINS; i++) { const float a = TC_2PI * notch_[o] * i / BINS; cc += p[i] * cosf(a); ss += p[i] * sinf(a); }
       cc *= 2.f / BINS; ss *= 2.f / BINS;
-      for (int i = 0; i < BINS; i++) { const float a = TC_2PI * ORDERS[o] * i / BINS; p[i] -= cc * cosf(a) + ss * sinf(a); }
+      for (int i = 0; i < BINS; i++) { const float a = TC_2PI * notch_[o] * i / BINS; p[i] -= cc * cosf(a) + ss * sinf(a); }
     }
     float nn = 0; for (int i = 0; i < BINS; i++) nn += p[i] * p[i];
     nn = sqrtf(nn); if (nn > 0) for (int i = 0; i < BINS; i++) p[i] /= nn;

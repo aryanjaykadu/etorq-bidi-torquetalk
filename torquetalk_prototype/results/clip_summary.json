@@ -1,0 +1,14 @@
+{
+ "angle_source": "one rim magnet + A3144 hall, 1 pulse/rev, 50 us jitter, linear interpolation",
+ "correct_id_and_wear": {
+  "noise 1x, 8 s": 1.0,
+  "noise 1x, 16 s": 1.0,
+  "noise 1x, 32 s": 1.0,
+  "noise 2x, 8 s": 0.6,
+  "noise 2x, 16 s": 0.9,
+  "noise 2x, 32 s": 0.9
+ },
+ "wrong_reads_accepted": 0,
+ "note": "undecided reads keep reading; the Clip locks after two identical accepted answers",
+ "runtime_s": 8.0
+}

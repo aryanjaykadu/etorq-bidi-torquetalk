@@ -52,3 +52,8 @@ import shutil  # noqa: E402
 for fname in ("treadcode.h", "gripping.h", "codebook.h"):
     shutil.copy(ROOT / "firmware_esp32" / "TorqueTalk" / fname, ROOT / "firmware_esp32" / "TyreLab" / fname)
 print("synced shared headers into TyreLab/")
+# ... and the Signature Clip's (BLE reader)
+(ROOT / "firmware_esp32" / "SignatureClip").mkdir(exist_ok=True)
+for fname in ("treadcode.h", "codebook.h"):
+    shutil.copy(ROOT / "firmware_esp32" / "TorqueTalk" / fname, ROOT / "firmware_esp32" / "SignatureClip" / fname)
+print("synced shared headers into SignatureClip/")

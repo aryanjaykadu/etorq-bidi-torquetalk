@@ -4,3 +4,13 @@ Global variables use 31716 bytes (9%) of dynamic memory, leaving 295964 bytes fo
 == VEHICLE mode (-DTT_MODE=2) ==
 Sketch uses 949195 bytes (72%) of program storage space. Maximum is 1310720 bytes.
 Global variables use 48716 bytes (14%) of dynamic memory, leaving 278964 bytes for local variables. Maximum is 327680 bytes.
+
+== 2026-11-20: TyreLab / Equa Lab rig + Sensorless Signature (A/B: accelerometer vs motor v_q) ==
+arduino-cli compile --fqbn esp32:esp32:esp32 firmware_esp32/TyreLab
+Sketch uses 1026795 bytes (78%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 75732 bytes (23%) of dynamic memory, leaving 251948 bytes for local variables. Maximum is 327680 bytes.
+
+== 2026-11-20: Signature Clip (XIAO ESP32-S3, BLE) ==
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 firmware_esp32/SignatureClip
+Sketch uses 578476 bytes (17%) of program storage space. Maximum is 3342336 bytes.
+Global variables use 100072 bytes (30%) of dynamic memory, leaving 227608 bytes for local variables. Maximum is 327680 bytes.

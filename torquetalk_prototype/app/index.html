@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EEE8FF">
+<title>Equa</title>
+<style>
+  :root {
+    --ink: #1D1D1F; --grey: #6E6E73; --indigo: #6C5CE7; --pink: #FF5FA2; --mint: #2EC4A0; --sky: #3BA8FF; --peach: #FF9F5A;
+    --glass: rgba(255,255,255,.55); --rim: rgba(255,255,255,.85); --shadow: 0 10px 40px rgba(108,92,231,.16);
+    --bg: radial-gradient(60% 50% at 0% 0%, #D9CCFF 0%, transparent 70%), radial-gradient(55% 45% at 100% 0%, #FFD0E4 0%, transparent 70%),
+          radial-gradient(60% 50% at 100% 100%, #C6F3E2 0%, transparent 70%), radial-gradient(60% 55% at 0% 100%, #CFE6FF 0%, transparent 70%), #F8F5FF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #F5F5F7; --grey: #A1A1A6; --glass: rgba(40,36,60,.55); --rim: rgba(255,255,255,.14); --shadow: 0 10px 40px rgba(0,0,0,.4);
+      --bg: radial-gradient(60% 50% at 0% 0%, #3A2F7A 0%, transparent 70%), radial-gradient(55% 45% at 100% 0%, #5A2A48 0%, transparent 70%),
+            radial-gradient(60% 50% at 100% 100%, #1E4A40 0%, transparent 70%), #141221;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { min-height: 100vh; background: var(--bg); background-attachment: fixed; color: var(--ink);
+         font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 440px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px 40px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 4px 14px; }
+  h1 { font-size: 30px; letter-spacing: -.02em; margin: 0; font-weight: 700; }
+  .sub { color: var(--grey); font-size: 14px; }
+  .glass { background: var(--glass); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+           border: 1px solid var(--rim); border-radius: 26px; box-shadow: var(--shadow); padding: 18px; margin: 0 0 14px; }
+  .label { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--grey); text-transform: uppercase; }
+  .ringwrap { position: relative; display: grid; place-items: center; margin: 6px auto 4px; width: min(300px, 78vw); aspect-ratio: 1; }
+  .ringwrap svg { width: 100%; height: 100%; }
+  .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+  .big { font-size: 40px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
+  .state { font-size: 14px; color: var(--grey); margin-top: 4px; }
+  .verdict { display: flex; gap: 12px; align-items: center; }
+  .badge { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; color: #fff; font-weight: 700; font-size: 22px; }
+  .verdict h2 { margin: 0; font-size: 19px; letter-spacing: -.01em; }
+  .verdict p { margin: 2px 0 0; color: var(--grey); font-size: 14px; }
+  .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--rim); font-size: 15px; }
+  .row:last-child { border-bottom: 0; }
+  .row span:first-child { color: var(--grey); }
+  .bar { height: 8px; border-radius: 8px; background: rgba(108,92,231,.14); overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, var(--indigo), var(--pink)); transition: width .6s ease; }
+  button { font: inherit; border: 0; cursor: pointer; }
+  .primary { width: 100%; padding: 15px; border-radius: 18px; background: var(--indigo); color: #fff; font-weight: 600; font-size: 16px;
+             box-shadow: 0 8px 24px rgba(108,92,231,.35); }
+  .primary:disabled { opacity: .45; box-shadow: none; cursor: default; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .seg button { padding: 10px 6px; border-radius: 14px; background: var(--glass); border: 1px solid var(--rim); color: var(--ink); font-size: 13px; font-weight: 600; }
+  .seg button.on { background: var(--ink); color: var(--glass); }
+  .note { font-size: 12.5px; color: var(--grey); margin-top: 10px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--glass); border: 1px solid var(--rim); }
+  .hidden { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #scan { transform-origin: 150px 150px; animation: spin 2.2s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { #scan { animation: none; } .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Equa</h1>
+    <span class="sub">Signature reader</span>
+  </header>
+
+  <section class="glass" aria-live="polite">
+    <div class="label">Every tyre has a Signature</div>
+    <div class="ringwrap">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Tread barcode ring">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6C5CE7"/><stop offset="1" stop-color="#FF5FA2"/></linearGradient>
+        </defs>
+        <circle cx="150" cy="150" r="128" fill="none" stroke="rgba(108,92,231,.12)" stroke-width="22"/>
+        <circle id="prog" cx="150" cy="150" r="128" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"
+                stroke-dasharray="0 805" transform="rotate(-90 150 150)"/>
+        <g id="ticks"></g>
+        <path id="scan" d="M150 22 A128 128 0 0 1 238 57" fill="none" stroke="url(#g)" stroke-width="22" stroke-linecap="round" opacity=".0"/>
+      </svg>
+      <div class="center"><div><div class="big" id="big">Ready</div><div class="state" id="state">Clip on, ride, and it reads the tyre</div></div></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="conf"></i></div>
+    <div class="note" id="confText">Match confidence</div>
+  </section>
+
+  <section class="glass hidden" id="verdictCard">
+    <div class="verdict">
+      <div class="badge" id="badge">✓</div>
+      <div><h2 id="vTitle"></h2><p id="vText"></p></div>
+    </div>
+  </section>
+
+  <section class="glass hidden" id="passport">
+    <div class="label">Passport</div>
+    <div class="row"><span>Tyre</span><span>Eurogrip Equa 90/90-12 58J</span></div>
+    <div class="row"><span>Signature</span><span id="pId">–</span></div>
+    <div class="row"><span>Wear</span><span id="pWear">–</span></div>
+    <div class="row"><span>Read in</span><span id="pRevs">–</span></div>
+    <div class="chips">
+      <span class="chip"><span class="dot" style="background:var(--peach)"></span>CoolCore</span>
+      <span class="chip"><span class="dot" style="background:var(--mint)"></span>Balance Tread</span>
+      <span class="chip"><span class="dot" style="background:var(--sky)"></span>Spine</span>
+      <span class="chip"><span class="dot" style="background:var(--indigo)"></span>Signature</span>
+      <span class="chip"><span class="dot" style="background:var(--pink)"></span>Feel</span>
+    </div>
+  </section>
+
+  <section class="glass">
+    <button class="primary" id="connect">Connect Signature Clip</button>
+    <div class="note" id="bleNote"></div>
+    <div class="label" style="margin-top:16px">Or replay a real decoder run</div>
+    <div class="seg" role="group" aria-label="Demo reads">
+      <button data-demo="tyre3_new">Tyre #3 new</button>
+      <button data-demo="tyre3_worn">Tyre #3 worn</button>
+      <button data-demo="counterfeit">Unknown tread</button>
+    </div>
+    <div class="note">Demo frames are the actual decoder output (every 2 s) on a simulated ride with road noise, angle from one rim magnet.</div>
+  </section>
+</main>
+
+<script src="demo_reads.js"></script>
+<script>
+const SVC = "0000e9a0-5eed-4e9a-8c1e-5163a7c0de01", RES = "0000e9a1-5eed-4e9a-8c1e-5163a7c0de01", CMD = "0000e9a2-5eed-4e9a-8c1e-5163a7c0de01";
+const D = window.EQUA_DEMO || { reads: {}, codebook: [], hidden: [], lengths: [0.85, 1, 1.15] };
+const $ = (id) => document.getElementById(id);
+const CIRC = 2 * Math.PI * 128, LOCK_REVS = 60, GIVE_UP_REVS = 70;
+let timer = null, device = null;
+
+function edges(code, wear) {
+  const len = code.map((c) => D.lengths[c]), tot = len.reduce((a, b) => a + b, 0);
+  const out = []; let a = 0;
+  len.forEach((l, i) => { const p = 360 * l / tot; out.push([a, false]); if (wear && D.hidden.includes(i)) out.push([a + p / 2, true]); a += p; });
+  return out;
+}
+function drawTicks(code, wear, reveal) {
+  const g = $("ticks"); g.innerHTML = "";
+  if (!code) return;
+  const e = edges(code, wear), n = Math.round(e.length * reveal);
+  e.slice(0, n).forEach(([deg, hid]) => {
+    const r = (deg - 90) * Math.PI / 180, r0 = hid ? 112 : 118, r1 = 139;
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", 150 + r0 * Math.cos(r)); l.setAttribute("y1", 150 + r0 * Math.sin(r));
+    l.setAttribute("x2", 150 + r1 * Math.cos(r)); l.setAttribute("y2", 150 + r1 * Math.sin(r));
+    l.setAttribute("stroke", hid ? "#FF5FA2" : "#6C5CE7"); l.setAttribute("stroke-width", hid ? 3.2 : 2.4); l.setAttribute("stroke-linecap", "round");
+    g.appendChild(l);
+  });
+}
+function reset() {
+  $("big").textContent = "Reading"; $("state").textContent = "Listening to the tread…";
+  $("verdictCard").classList.add("hidden"); $("passport").classList.add("hidden");
+  $("prog").setAttribute("stroke-dasharray", `0 ${CIRC}`); $("conf").style.width = "0%"; drawTicks(null);
+  $("scan").style.opacity = .85;
+}
+function show(f) {
+  const prog = Math.min(1, f.revs / LOCK_REVS);
+  $("prog").setAttribute("stroke-dasharray", `${(prog * CIRC).toFixed(1)} ${CIRC}`);
+  $("conf").style.width = Math.min(100, Math.max(0, f.margin / 0.25 * 100)).toFixed(0) + "%";
+  $("confText").textContent = `Match margin ${f.margin.toFixed(3)} · accept at 0.080 · ${f.revs} revolutions · ${f.kmh} km/h`;
+  const verdict = (ok, title, text, color, glyph) => {
+    $("verdictCard").classList.remove("hidden"); $("badge").style.background = color; $("badge").textContent = glyph;
+    $("vTitle").textContent = title; $("vText").textContent = text;
+  };
+  if (f.state === 2 || (f.accepted && f.state !== 0)) {
+    const code = D.codebook[f.id];
+    drawTicks(code, f.wear, 1);
+    $("scan").style.opacity = f.state === 2 ? 0 : .85;
+    $("big").textContent = `#${f.id}`;
+    $("state").textContent = f.state === 2 ? "Locked: genuine Equa" : "Confirming…";
+    if (f.state === 2) {
+      verdict(true, "Genuine Eurogrip Equa", f.wear ? "Past 50 % wear: the hidden grooves have opened and the Signature changed." : "New tread: Signature matches the molded code.",
+              "linear-gradient(135deg,#6C5CE7,#2EC4A0)", "✓");
+      $("passport").classList.remove("hidden");
+      $("pId").textContent = `#${f.id} of ${D.codebook.length || 16}`;
+      $("pWear").textContent = f.wear ? "Stage 1 · past 50 %" : "Stage 0 · under 50 %";
+      $("pRevs").textContent = `${f.revs} revolutions`;
+    }
+  } else {
+    $("big").textContent = "Reading"; $("state").textContent = `${f.revs} revolutions · keep riding`;
+    if (f.revs >= GIVE_UP_REVS) {
+      $("scan").style.opacity = 0; $("big").textContent = "Unknown";
+      $("state").textContent = "No Equa Signature found";
+      verdict(false, "Not a genuine Equa tread", `After ${f.revs} revolutions no code in the book matched (best margin ${f.margin.toFixed(3)}, needs 0.080). It never guesses.`,
+              "linear-gradient(135deg,#FF9F5A,#FF5FA2)", "!");
+    }
+  }
+}
+function demo(name, btn) {
+  clearInterval(timer);
+  document.querySelectorAll(".seg button").forEach((b) => b.classList.toggle("on", b === btn));
+  const frames = D.reads[name] || []; let i = 0;
+  reset();
+  timer = setInterval(() => {
+    if (i >= frames.length) { clearInterval(timer); return; }
+    const f = frames[i++];
+    if (name === "counterfeit" && i === frames.length) f.revs = Math.max(f.revs, GIVE_UP_REVS);
+    show(f);
+  }, 700);
+}
+document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => demo(b.dataset.demo, b)));
+
+async function connect() {
+  try {
+    device = await navigator.bluetooth.requestDevice({ filters: [{ services: [SVC] }], optionalServices: [SVC] });
+    $("bleNote").textContent = "Connecting to " + (device.name || "Clip") + "…";
+    const srv = await device.gatt.connect(), svc = await srv.getPrimaryService(SVC);
+    const res = await svc.getCharacteristic(RES), cmd = await svc.getCharacteristic(CMD);
+    await cmd.writeValue(new TextEncoder().encode("reset"));
+    clearInterval(timer); reset();
+    res.addEventListener("characteristicvaluechanged", (e) => {
+      try { const f = JSON.parse(new TextDecoder().decode(e.target.value)); if (f.state) show({ margin: 0, revs: 0, kmh: 0, ...f }); } catch (_) {}
+    });
+    await res.startNotifications();
+    $("bleNote").textContent = "Connected. Ride normally; it reads in about 8–30 s.";
+    device.addEventListener("gattserverdisconnected", () => { $("bleNote").textContent = "Clip disconnected."; });
+  } catch (err) {
+    $("bleNote").textContent = err && err.name === "NotFoundError" ? "No Clip selected." : "Couldn't connect: " + (err && err.message || err);
+  }
+}
+if (navigator.bluetooth) $("connect").addEventListener("click", connect);
+else { $("connect").disabled = true; $("bleNote").textContent = "This browser has no Web Bluetooth. Use Chrome on Android or desktop, or try a demo below."; }
+</script>
+</body>
+</html>

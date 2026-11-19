@@ -1,10 +1,13 @@
-// TyreLab — desktop tyre rig firmware (ESP32 + SimpleFOC)
-// A BLDC-driven test wheel with a cast TreadCode tread rolls on a motor-driven drum ("road").
-// On-device: FOC current control · TreadCode decoding (ADXL345 @ 3.2 kHz) · GripPing · Grip-Aware Regen
-// Phone dashboard: Wi-Fi "TyreLab" / etorq-bidi -> http://192.168.4.1
+// Equa Lab (code name TyreLab) — desktop tyre rig firmware (ESP32 + SimpleFOC)
+// A BLDC-driven test wheel with a cast Signature tread rolls on a motor-driven drum ("road").
+// On-device: FOC current control · Signature (TreadCode) read TWO ways, side by side:
+//   1. from the ADXL345 accelerometer @ 3.2 kHz
+//   2. SENSORLESS: from the FOC voltage command v_q only (no accelerometer) — the experiment that decides
+//      whether a scooter needs any added hardware at all
+// · Feel (GripPing) · Calm Regen.   Phone dashboard: Wi-Fi "EquaLab" / equal-both-ways -> http://192.168.4.1
 //
-// Serial commands (115200):  s<m/s> drum speed · g GripPing on/off · r regen test · x reset TreadCode
-//                            c calibration ping report on/off · ? status
+// Serial commands (115200):  s<m/s> drum speed · g Feel on/off · r regen test · x reset both Signature readers
+//                            c calibration ping report on/off · v A/B report (accel vs motor-only) on/off · ? status
 #include <Arduino.h>
 #include <SPI.h>
 #include <Wire.h>
@@ -39,7 +42,8 @@ MagneticSensorI2C sensor(AS5600_I2C);
 InlineCurrentSense cs(0.01f, 50.0f, PIN_IA, PIN_IB);
 WebServer web(80);
 
-tc::Decoder treadcode(TREADCODE_BOOK, TREADCODE_N, 3200.0f);
+tc::Decoder treadcode(TREADCODE_BOOK, TREADCODE_N, 3200.0f);   // accelerometer path
+tc::Decoder sensorless(TREADCODE_BOOK, TREADCODE_N, 3200.0f);  // motor-signal path (useMotorSignal in setup)
 // GripPing scaled to the rig: "mass" chosen so m*g*share = FZ_RIG
 gp::GripPing ping(PING_TABLE_RIG, WHEEL_R, FZ_RIG / (gp::G * 0.62f), 0.62f, 0.8f);   // probe above 0.8 m/s drum speed
 const float RIG_A_HAT = 1.0f / 14.0f;   // fixed normaliser; the rig ping table is calibrated with the same value
@@ -49,9 +53,17 @@ void IRAM_ATTR drumIsr() { drumCount += (digitalRead(PIN_DRUM_ENC_B) == digitalR
 
 // ------------------------------------------------------------------ state
 float drumTarget = 2.0f, drumSpeed = 0, wheelSpeed = 0, slip = 0, torqueCmd = 0, regenScale = 1;
-bool grippingOn = true, regenTest = false, calReport = false;
+bool grippingOn = true, regenTest = false, calReport = false, abReport = false;
 uint32_t regenStartMs = 0;
-tc::Result lastCode;
+tc::Result lastCode, lastMotorCode;
+
+// v_q samples at 3200 Hz from the FOC loop (core 1) -> sensorless decoder (core 0), lock-free ring
+struct VqSample { float vq, theta; uint8_t valid; };
+constexpr int VQ_RING = 1024;
+static VqSample vqRing[VQ_RING];
+static volatile uint32_t vqHead = 0, vqTail = 0;
+static uint32_t gateUntilUs = 0;            // no binning for 30 ms after a current-command step
+static float lastTorqueCmd = 0;
 float slipBias = 0;
 
 // ------------------------------------------------------------------ ADXL345 (raw SPI, FIFO stream @ 3200 Hz)
@@ -87,7 +99,15 @@ void treadTask(void*) {
       treadcode.push(a, th);
     }
     prevAngle = angNow;
-    if (millis() - lastDecode > 2000) { const tc::Result r = treadcode.decode(); if (r.revs > 5) lastCode = r; lastDecode = millis(); }
+    while (vqTail != vqHead) { const VqSample& q = vqRing[vqTail % VQ_RING]; sensorless.push(q.vq, q.theta, q.valid); vqTail++; }
+    if (millis() - lastDecode > 2000) {
+      const tc::Result r = treadcode.decode(); if (r.revs > 5) lastCode = r;
+      const tc::Result m = sensorless.decode(); if (m.revs > 5) lastMotorCode = m;
+      if (abReport) Serial.printf("A/B accel id %d w %d m %.3f %s | motor-only id %d w %d m %.3f %s | revs %.0f\n",
+                                  r.id, r.wear_stage, r.margin, r.accepted ? "OK" : "--", m.id, m.wear_stage, m.margin,
+                                  m.accepted ? "OK" : "--", m.revs);
+      lastDecode = millis();
+    }
     vTaskDelay(pdMS_TO_TICKS(4));
   }
 }
@@ -103,27 +123,33 @@ static void drumControl(float dt) {
 }
 
 static String statusJson() {
-  char b[400];
+  char b[520];
   snprintf(b, sizeof(b),
-           "{\"tyre_id\":%d,\"wear_stage\":%d,\"accepted\":%d,\"margin\":%.3f,\"revs\":%.0f,\"mu_est\":%.2f,\"pings\":%u,"
+           "{\"tyre_id\":%d,\"wear_stage\":%d,\"accepted\":%d,\"margin\":%.3f,\"revs\":%.0f,"
+           "\"m_id\":%d,\"m_wear\":%d,\"m_accepted\":%d,\"m_margin\":%.3f,\"mu_est\":%.2f,\"pings\":%u,"
            "\"slip\":%.4f,\"drum\":%.2f,\"wheel\":%.2f,\"torque\":%.3f,\"regen_scale\":%.2f,\"gripping\":%d,\"regen_test\":%d}",
-           lastCode.id, lastCode.wear_stage, lastCode.accepted, lastCode.margin, lastCode.revs, ping.mu_est,
+           lastCode.id, lastCode.wear_stage, lastCode.accepted, lastCode.margin, lastCode.revs,
+           lastMotorCode.id, lastMotorCode.wear_stage, lastMotorCode.accepted, lastMotorCode.margin, ping.mu_est,
            (unsigned)ping.pings, slip, drumSpeed, wheelSpeed, torqueCmd, regenScale, grippingOn, regenTest);
   return String(b);
 }
 
 static const char PAGE[] PROGMEM = R"HTML(<!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
-<title>TyreLab</title><style>body{margin:0;background:#0E1013;color:#F1F3F6;font:16px Segoe UI,Roboto,sans-serif;padding:16px}
-h1{font:800 22px Arial;margin:0}.y{color:#FFC20E}.c{color:#22C7E8}.m{color:#A3ACB8;font-size:13px}
-.k{background:#171B21;border:1px solid #242A32;border-radius:12px;padding:14px;margin:10px 0}.v{font:800 28px Arial}</style></head><body>
-<h1>Tyre<span class=y>Lab</span> · <span class=c>the motor listens</span></h1><div class=m>TreadCode · GripPing · Grip-Aware Regen — all on this ESP32</div>
-<div class=k><div class=m>TREADCODE: WHICH TYRE IS THIS?</div><div class="v y" id=t>reading…</div><div class=m id=t2></div></div>
-<div class=k><div class=m>GRIPPING: ROAD GRIP</div><div class="v c" id=g>–</div><div class=m id=g2></div></div>
-<div class=k><div class=m>ROLLING</div><div class=v id=s>–</div></div><script>
+<title>Equa Lab</title><style>body{margin:0;min-height:100vh;background:linear-gradient(135deg,#E9E2FF,#FFE3EF 45%,#DDF7EE);color:#1D1D1F;
+font:16px -apple-system,Segoe UI,Roboto,sans-serif;padding:18px}h1{font-weight:700;font-size:24px;margin:0}.m{color:#6E6E73;font-size:13px}
+.k{background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);
+border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 8px 30px rgba(108,92,231,.12)}.v{font-weight:700;font-size:28px}
+.i{color:#6C5CE7}.p{color:#FF5FA2}.l{font-size:11px;letter-spacing:.14em;font-weight:700;color:#6E6E73}</style></head><body>
+<h1>Equa Lab</h1><div class=m>Signature · Feel · Calm Regen, all on this ESP32</div>
+<div class=k><div class=l>SIGNATURE · ACCELEROMETER</div><div class="v i" id=t>reading…</div><div class=m id=t2></div></div>
+<div class=k><div class=l>SIGNATURE · MOTOR ONLY, NO SENSOR</div><div class="v i" id=n>reading…</div><div class=m id=n2></div></div>
+<div class=k><div class=l>FEEL · ROAD GRIP</div><div class="v p" id=g>–</div><div class=m id=g2></div></div>
+<div class=k><div class=l>ROLLING</div><div class=v id=s>–</div></div><script>
+function sig(id,w,ok,rv){return ok?('Tyre #'+id+' · '+(w?'50 % worn':'new tread')):'reading… ('+Math.round(rv)+' rev)'}
 async function u(){try{const d=await(await fetch('/status')).json();
-t.textContent=d.accepted?('Tyre #'+d.tyre_id+' · '+(d.wear_stage?'≥50 % worn':'new tread')):'reading… ('+Math.round(d.revs)+' rev)';
-t2.textContent='match margin '+d.margin.toFixed(3)+(d.accepted?' · genuine E-TORQ':'');
-g.textContent='μ ≈ '+d.mu_est.toFixed(2);g2.textContent=d.pings+' pings · GripPing '+(d.gripping?'on':'off')+(d.regen_test?' · REGEN TEST, scale '+Math.round(d.regen_scale*100)+' %':'');
+t.textContent=sig(d.tyre_id,d.wear_stage,d.accepted,d.revs);t2.textContent='margin '+d.margin.toFixed(3)+(d.accepted?' · genuine Equa':'');
+n.textContent=sig(d.m_id,d.m_wear,d.m_accepted,d.revs);n2.textContent='margin '+d.m_margin.toFixed(3)+(d.m_accepted&&d.accepted?(d.m_id==d.tyre_id?' · agrees with accelerometer':' · DISAGREES'):'');
+g.textContent='μ ≈ '+d.mu_est.toFixed(2);g2.textContent=d.pings+' pings · Feel '+(d.gripping?'on':'off')+(d.regen_test?' · REGEN TEST, scale '+Math.round(d.regen_scale*100)+' %':'');
 s.textContent=d.drum.toFixed(2)+' m/s · slip '+(d.slip*100).toFixed(1)+' %';}catch(e){}}setInterval(u,400);u();</script></body></html>)HTML";
 
 void setup() {
@@ -144,16 +170,26 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(PIN_DRUM_ENC_A), drumIsr, CHANGE);
   ledcAttach(PIN_DRUM_PWM_F, 20000, 10); ledcAttach(PIN_DRUM_PWM_R, 20000, 10);
   adxlInit();
+  sensorless.useMotorSignal(POLE_PAIRS);           // notch 11k orders, cancel 66/132, 2-stage band-pass
   xTaskCreatePinnedToCore(treadTask, "treadcode", 8192, nullptr, 1, nullptr, 0);
-  WiFi.softAP("TyreLab", "etorq-bidi");
+  WiFi.softAP("EquaLab", "equal-both-ways");
   web.on("/", []() { web.send_P(200, "text/html", PAGE); });
   web.on("/status", []() { web.send(200, "application/json", statusJson()); });
   web.begin();
-  Serial.println("TyreLab ready: s<m/s> g r x c ?   |  Wi-Fi TyreLab -> http://192.168.4.1");
+  Serial.println("Equa Lab ready: s<m/s> g r x c v ?   |  Wi-Fi EquaLab -> http://192.168.4.1");
 }
 
 void loop() {
   motor.loopFOC();                                  // FOC current loop, as fast as possible
+  // ---- Sensorless Signature: sample the FOC voltage command at ~3200 Hz
+  static uint32_t nextVq = micros();
+  if ((int32_t)(micros() - nextVq) >= 0) {
+    nextVq += 312;                                  // 3205 Hz (decoder assumes 3200; angle bins don't care)
+    if (vqHead - vqTail < VQ_RING) {
+      vqRing[vqHead % VQ_RING] = {motor.voltage.q, motor.shaft_angle, (uint8_t)((int32_t)(micros() - gateUntilUs) >= 0)};
+      vqHead++;
+    }
+  }
   static uint32_t next = micros();
   if ((int32_t)(micros() - next) < 0) { motor.move(torqueCmd / KT); return; }
   next += 1000;                                     // ---- 1 kHz supervisory loop
@@ -179,6 +215,8 @@ void loop() {
     regenScale = 1.0f;
   }
   torqueCmd = (request < 0 ? request * regenScale : base) + add;
+  if (fabsf(torqueCmd - lastTorqueCmd) > 0.02f * FZ_RIG * WHEEL_R) gateUntilUs = micros() + 30000;   // ping / regen step
+  lastTorqueCmd = torqueCmd;
   digitalWrite(PIN_LED, ping.mu_est < 0.4f);
   if (calReport && ping.mu_age == 0.0f) Serial.printf("ping R=%.4f v=%.2f\n", ping.last_R, drumSpeed);
 
@@ -188,7 +226,8 @@ void loop() {
     if (c == 's') drumTarget = Serial.parseFloat();
     if (c == 'g') grippingOn = !grippingOn;
     if (c == 'r') { regenTest = true; regenStartMs = millis(); }
-    if (c == 'x') treadcode.reset();
+    if (c == 'x') { treadcode.reset(); sensorless.useMotorSignal(POLE_PAIRS); }
+    if (c == 'v') abReport = !abReport;
     if (c == 'c') calReport = !calReport;
     if (c == '?') Serial.println(statusJson());
   }

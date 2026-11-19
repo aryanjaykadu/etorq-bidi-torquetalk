@@ -42,6 +42,22 @@ int main(int argc, char** argv) {
     printf("[treadcode %d] C++ id %d wear %d score %.4f margin %.4f accepted %d | Python id %d wear %d score %.4f margin %.4f | decode %.1f ms  %s\n",
            k, res.id, res.wear_stage, res.score, res.margin, res.accepted, id, wear, score, margin, ms, pass ? "PASS" : "FAIL");
   }
+  pos = ref.find("\"sensorless\"");
+  for (int k = 0; k < 2; k++) {
+    pos = ref.find("\"file\"", pos + 1);
+    const int id = (int)jnum(ref, "id", pos), wear = (int)jnum(ref, "wear_stage", pos);
+    const double score = jnum(ref, "score", pos), margin = jnum(ref, "margin", pos), fs = jnum(ref, "fs", pos);
+    auto s = rows(dir + "/sensorless_" + std::to_string(k) + ".csv");
+    static tc::Decoder d(TREADCODE_BOOK, TREADCODE_N, 3200.0f);
+    d.useMotorSignal(23);
+    for (auto& r : s) d.push((float)r[0], (float)r[1], r[2] > 0.5);
+    tc::Result res = d.decode();
+    const bool pass = res.id == id && res.wear_stage == wear && fabs(res.score - score) < 0.01 && fabs(res.margin - margin) < 0.01 && res.accepted;
+    ok &= pass;
+    printf("[sensorless %d] v_q input: C++ id %d wear %d score %.4f margin %.4f accepted %d | Python id %d wear %d score %.4f margin %.4f  %s\n",
+           k, res.id, res.wear_stage, res.score, res.margin, res.accepted, id, wear, score, margin, pass ? "PASS" : "FAIL");
+    (void)fs;
+  }
   auto g = rows(dir + "/gripping.csv");
   gp::GripPing p(PING_TABLE, 0.2335f);
   double maxadd = 0, maxmu = 0;

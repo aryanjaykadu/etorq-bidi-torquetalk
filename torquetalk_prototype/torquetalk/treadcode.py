@@ -178,8 +178,18 @@ def synthesize(sc: VibrationScenario) -> dict:
 class TreadDecoder:
     """Streaming decoder: band-pass -> envelope -> angle bins -> notch motor orders -> match."""
 
-    def __init__(self, codebook: np.ndarray, fs: float, f_lo=250.0, f_hi=700.0):
+    def __init__(self, codebook: np.ndarray, fs: float, f_lo=250.0, f_hi=700.0, orders=MOTOR_ORDERS, bp_stages=1,
+                 afc_orders=(), afc_mu=0.002, warmup=0):
         self.book = codebook
+        self.orders = tuple(orders)
+        self.stages = bp_stages            # 2 = cascaded band-pass (motor-signal path: rejects back-EMF drift)
+        self.zs = [[0.0, 0.0] for _ in range(bp_stages)]
+        # adaptive feed-forward canceller: removes motor-locked sinusoids BEFORE the envelope (motor-signal path)
+        self.afc_orders = tuple(afc_orders)
+        self.afc_w = np.zeros((len(self.afc_orders), 2))
+        self.afc_mu = afc_mu
+        self.warmup = warmup               # samples to let the filters settle before binning
+        self.n_seen = 0
         self.fs = fs
         # 2nd-order band-pass (RBJ biquad) centred on the tread resonance
         f0 = math.sqrt(f_lo * f_hi); bw = math.log2(f_hi / f_lo)
@@ -188,7 +198,6 @@ class TreadDecoder:
         a0 = 1 + alpha
         self.b = (alpha / a0, 0.0, -alpha / a0)
         self.a = (-2 * math.cos(w0) / a0, (1 - alpha) / a0)
-        self.z1 = self.z2 = 0.0
         self.env = 0.0
         self.ke = 1 - math.exp(-1 / (fs * 0.0008))     # 0.8 ms envelope follower
         self.acc = np.zeros(BINS); self.cnt = np.zeros(BINS)
@@ -197,11 +206,26 @@ class TreadDecoder:
         self.revs = 0.0
         self.theta0 = None
 
-    def push(self, acc: float, theta: float) -> None:
-        y = self.b[0] * acc + self.z1
-        self.z1 = self.b[1] * acc - self.a[0] * y + self.z2
-        self.z2 = self.b[2] * acc - self.a[1] * y
+    def push(self, acc: float, theta: float, valid: bool = True) -> None:
+        """valid=False: keep the filters running but don't bin (e.g. right after a throttle step)."""
+        y = acc
+        for z in self.zs:
+            x = y
+            y = self.b[0] * x + z[0]
+            z[0] = self.b[1] * x - self.a[0] * y + z[1]
+            z[1] = self.b[2] * x - self.a[1] * y
+        for k, o in enumerate(self.afc_orders):
+            c, s_ = math.cos(o * theta), math.sin(o * theta)
+            w = self.afc_w[k]
+            y -= w[0] * c + w[1] * s_
+        for k, o in enumerate(self.afc_orders):
+            c, s_ = math.cos(o * theta), math.sin(o * theta)
+            self.afc_w[k, 0] += self.afc_mu * y * c
+            self.afc_w[k, 1] += self.afc_mu * y * s_
         self.env += self.ke * (abs(y) - self.env)
+        self.n_seen += 1
+        if not valid or self.n_seen <= self.warmup:
+            return
         b = int((theta % (2 * math.pi)) / (2 * math.pi) * BINS) % BINS
         self.acc[b] += self.env
         self.cnt[b] += 1
@@ -214,7 +238,7 @@ class TreadDecoder:
         p = p - p.mean()
         # notch motor-locked orders (cogging / commutation)
         ang = 2 * np.pi * np.arange(BINS) / BINS
-        for o in MOTOR_ORDERS:
+        for o in self.orders:
             c, s = np.cos(o * ang), np.sin(o * ang)
             p = p - (p @ c) * 2 / BINS * c - (p @ s) * 2 / BINS * s
         n = np.linalg.norm(p)

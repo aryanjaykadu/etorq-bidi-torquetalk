@@ -1,0 +1,96 @@
+{
+ "signal": "FOC voltage command v_q (no accelerometer)",
+ "angle": "hub-motor halls, 138 edges/rev",
+ "snrs_db": [
+  0,
+  -5,
+  -10,
+  -15,
+  -20
+ ],
+ "durations_s": [
+  8.0,
+  16.0,
+  32.0,
+  64.0
+ ],
+ "trials_per_cell": 6,
+ "accuracy_id_and_wear": [
+  [
+   0.833,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0,
+   0.833,
+   1.0
+  ],
+  [
+   0.5,
+   0.667,
+   1.0,
+   0.833
+  ],
+  [
+   0.0,
+   0.0,
+   0.5,
+   0.833
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "accuracy_id_only": [
+  [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   0.667,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.667,
+   1.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "wrong_reads_accepted": 0,
+ "lowest_snr_db_with_100pct": {
+  "8s": -5,
+  "16s": -5,
+  "32s": -10,
+  "64s": -5
+ },
+ "counterfeit_rejected": "12/12",
+ "genuine_accepted": "12/12",
+ "fake_margin_max": 0.063,
+ "genuine_margin_min": 0.123,
+ "chain": "2-stage band-pass 250-700 Hz -> adaptive canceller (orders 138, 276) -> envelope -> gate 30 ms after current-command steps -> angle bins -> notch all 23k orders -> match",
+ "physics_estimate_unverified": "tread impact ~20 N, bearing stiffness ~1e8 N/m -> ~0.2 um rotor motion; gap 1 mm -> ~2e-4 flux modulation -> ~2-4 mV of v_q at 20 km/h vs ~20-60 mV v_q noise -> roughly -15 to -30 dB. Equa Lab must measure it.",
+ "runtime_s": 77.4
+}
