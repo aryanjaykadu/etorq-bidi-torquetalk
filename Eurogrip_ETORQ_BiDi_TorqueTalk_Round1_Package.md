@@ -1,7 +1,8 @@
-# Eurogrip E-TORQ BiDi™ + TorqueTalk™ — Round 1 Submission Package
+# Eurogrip Equa — Round 1 Submission Package
+*Engineering names: E-TORQ BiDi tyre + TorqueTalk. Product names follow [BRAND.md](BRAND.md): Equa, Equa Sense, Signature (TreadCode), Feel (GripPing), Balance Tread, Spine, Equa Lab.*
 **Eurogrip TORQ Challenge 4.0 · Case Study 2: Winning the EV Two-Wheeler Opportunity Through Next-Gen Tyre Technology**
 
-> **One-line pitch:** *The tyre talks. The motor listens.* An EV two-wheeler tyre built for torque in both directions (launch and regen), whose tread is a molded barcode the scooter's own motor reads (identity and wear), and whose grip the motor measures with an imperceptible torque ping before the rider brakes. Zero electronics in the tyre.
+> **One-line pitch:** *Equal both ways. Feel the road before you brake.* An EV two-wheeler tyre built for torque in both directions (launch and regen), whose tread is a molded barcode the scooter's own motor reads (identity and wear), and whose grip the motor measures with an imperceptible torque ping before the rider brakes. Zero electronics in the tyre.
 
 ---
 
@@ -267,67 +268,38 @@ Cap and base are co-extruded, split 65% cap / 35% base by tread volume.
 ---
 
 ## SECTION 3: Deliverable A — 1-Slide Executive Summary
-The 16:9 slide is built as `Eurogrip_ETORQ_BiDi_TorqueTalk_Slide.pptx`, with the video script in its speaker notes.
+The 16:9 slide is built as `Eurogrip_Equa_Slide.pptx` (generator `build_slide_equa.js`, glass assets from `slide_glass_assets.py`), with the video script in its speaker notes. The earlier graphite version, `Eurogrip_ETORQ_BiDi_TorqueTalk_Slide.pptx`, is kept for reference.
 
-**Layout:**
-- Dark header: title, subtitle and meta line
-- Column 1: EV physics diagnosis, with a torque chart and 5 points
-- Column 2, left half: pillars ①②③, with a crown-section diagram and a launch/regen block strip
-- Column 2, right half: hero panel ④ TorqueTalk, with a flow (ANSYS stiffness-vs-wear curve → motor reads slip signature → 3 outputs)
-- Column 3: process strip with checks, cost and compliance lines, and 6 KPI tiles
-- Footer: tagline
+**Design:** pastel liquid glass. A soft mesh-gradient background, three frosted-glass cards (baked backdrop blur, white rim, soft shadow), a transparent product render, and one colour per feature (CoolCore peach, Balance Tread mint, Spine sky, Signature indigo, Feel pink).
 
-**Exact copy (165 words, 186 counting symbol-only tokens like → and ·; under 180 words):**
+**Exact copy (140 words; under 180):**
 
-- **Header:**
-  - Title: EUROGRIP E-TORQ BiDi™ + TorqueTalk™
-  - Subtitle: The tyre talks. The motor listens.
-  - Meta: Case Study 2 · 90/90-12 rear
-- **Column 1, EV PHYSICS DIAGNOSIS:**
-  - Chart: "Illustrative", with EV / ICE legend
-  - Launch + regen (2–4/km) → two-way shear
-  - +10–20 kg rear mass
-  - No engine masking noise
-  - Hub-motor + hysteresis heat
-  - Wet regen → rear skids
-- **Column 2, 4-PILLAR ARCHITECTURE:**
-  - ① CoolCore compound: f-SSBR + 55 phr silica (½ rice-husk); cool base
-  - ② BiDi Block tread: Symmetric 12.5° walls: regen/drive 0.80→1.00 (ANSYS); 3-pitch NVH
-  - ③ LoadLock carcass: Nylon 6,6 + aramid breaker → LI 54→58
-  - Diagram labels: "Crown section", "LAUNCH ⇄ REGEN"
-  - ④ TorqueTalk™, "Zero electronics in the tyre":
-    - TREADCODE™ (visual: the real tyre-#3 barcode, with hidden-groove positions in cyan)
-    - Tread barcode → ID + wear
-    - 0 wrong IDs · fakes rejected
-    - GRIPPING™ (visual: the torque-ping doublet)
-    - Torque ping → grip, pre-brake
-    - Wet-regen slip 7.7% → 2.0%
-    - All on-device: ESP32 firmware
-- **Column 3, BUILT TODAY · GLOBAL-READY:**
-  - Process strip: Mix · Extrude · Calender · Build · Cure
-  - Existing lines, new molds only
-  - Ex-factory ₹920 (+12%) · MRP ₹1,650–1,850
-  - ECE R75 · FMVSS 119 · IS 15627 · ISO 18164
-  - **vs ICE TYRE:** −18% RR → range +6% · −2 dB(A) noise · −8% wet braking · −10 °C crown temp · +20% tread life · ₹0 sensor hardware
-- **Footer:** Grip both ways. Reads the road.
+- **Header:** EUROGRIP TORQ CHALLENGE · CASE STUDY 2 / **Eurogrip Equa** / Equal both ways. Feel the road before you brake. / pill: Zero electronics in the tyre
+- **Card 1, WHY EV TYRES NEED MORE:** EV-vs-petrol torque chart; Launch and regen shear it both ways · Regen on wet paint locks the rear · +15 kg battery, no engine to hide noise · Hub-motor heat cooks the crown
+- **Card 2, MEET EQUA:** product render, plus five chips: CoolCore −18% rolling resistance · Balance Tread equal grip both ways · Spine load index 54 → 58 · Signature barcode: ID + wear · Feel grip read pre-brake; "Equa Sense runs on the scooter's own motor controller."
+- **Card 3, WHAT IT DOES:** **0** wrong tyre IDs read (Signature) · **2.0%** wet-regen slip, was 7.7% (Feel) · **1.00** regen ÷ drive stiffness (ANSYS) · **₹920** ex-factory, +12% (existing plant); ECE R75 · FMVSS 119 · IS 15627 · ISO 18164
+- **Footer:** Every tyre has a Signature.
 
 ---
 
-## SECTION 4: Deliverable B — 2-Minute Video Pitch Script (260 spoken words, ≈ 1:55–2:00)
+## SECTION 4: Deliverable B — 2-Minute Video Pitch Script (268 spoken words, ≈ 2:00)
 
-**[0:00–0:20]** *[Visual Cue: full slide, then Column 1, point at the "Wet regen" line]*
+**[0:00–0:20]** *[Visual Cue: full slide, then card 1, point at "Regen on wet paint"]*
 Electric scooters brake through the rear tyre with regen, and on a wet painted line that tyre can lock without warning. Yet every scooter already carries a precision instrument: its motor, which knows torque and wheel angle a thousand times a second. So we made the tyre talk to it.
 
-**[0:20–1:22]** *[Visual Cue: pillars ①→②→③, then the TorqueTalk panel: barcode, then ping]*
-Meet Eurogrip E-TORQ BiDi. Its silica CoolCore compound cuts rolling resistance eighteen percent and runs ten degrees cooler; its LoadLock carcass lifts the load index from fifty-four to fifty-eight. Its symmetric BiDi blocks, proven in ANSYS, stay equally stiff under launch and regen, where normal blocks lose twenty percent. Then TorqueTalk. First, TreadCode: the tread's noise-cancelling pitch sequence is also a barcode. The motor feels every groove, averages them by wheel angle, and reads the tyre's identity, with zero wrong reads and every counterfeit rejected. At half wear, hidden grooves open and the barcode itself changes. Second, GripPing: while cruising, the motor sends an imperceptible torque pulse and measures how the tyre slips. On a wet line it knows the grip before you brake, cutting peak slip from seven point seven percent to two.
+**[0:20–0:45]** *[Visual Cue: card 2, the product render, then CoolCore → Spine → Balance Tread chips]*
+Meet Eurogrip Equa. Its CoolCore silica compound cuts rolling resistance eighteen percent and runs ten degrees cooler; its Spine carcass lifts the load index from fifty-four to fifty-eight. Its Balance Tread, proven in ANSYS, stays equally stiff under launch and regen, where normal blocks lose twenty percent.
 
-**[1:22–1:47]** *[Visual Cue: Column 3 process strip, then cut to the TyreLab render]*
-All of this is geometry and code: existing mixers, extruders and presses, only the molds change, and ex-factory cost rises just twelve percent, to about nine hundred twenty rupees. We also engineered the proof: TyreLab, a desktop rig where an ESP32 runs motor control, TreadCode and GripPing on cast rubber, firmware already compiled.
+**[0:45–1:22]** *[Visual Cue: Signature chip, then the barcode animation; Feel chip, then the wet-regen animation]*
+Then Equa Sense, software on the scooter's own motor controller. First, Signature: the tread's noise-cancelling pitch sequence is also a barcode. The motor feels every groove, averages them by wheel angle, and reads the tyre's identity, with zero wrong reads and every counterfeit rejected. At half wear, hidden grooves open and the Signature changes. Second, Feel: while cruising, the motor sends an imperceptible torque pulse and measures how the tyre slips. On a wet line it knows the grip before you brake, cutting peak slip from seven point seven percent to two.
 
-**[1:47–2:00]** *[Visual Cue: compliance line, KPI tiles, then the tagline]*
-It is engineered to ECE R75, FMVSS 119 and IS 15627. E-TORQ BiDi: a tyre that talks, and a scooter that finally listens.
+**[1:22–1:47]** *[Visual Cue: card 3 ₹920, then cut to the Equa Lab render]*
+All of this is geometry and code: existing mixers, extruders and presses, only the molds change, and ex-factory cost rises just twelve percent, to about nine hundred twenty rupees. We also engineered the proof: Equa Lab, a desktop rig where an ESP32 runs motor control, Signature and Feel on cast rubber, firmware compiled.
 
-*Pacing:* the section counts are 50 / 134 / 53 / 23 words (260 total, about 2:00 at 130 WPM). Speak the architecture section at about 135 WPM so it lands near 1:55.
+**[1:47–2:00]** *[Visual Cue: compliance line, big numbers, then the tagline]*
+It is engineered to ECE R75, FMVSS 119 and IS 15627. Eurogrip Equa: a tyre with a Signature, and a scooter that can Feel the road.
+
+*Pacing:* the section counts are 50 / 47 / 92 / 53 / 26 words (268 total). At 135 WPM that is about 2:00; keep the opening at a calm 125 WPM and the Equa Sense section brisk.
 
 ---
 
@@ -364,9 +336,9 @@ It is engineered to ECE R75, FMVSS 119 and IS 15627. E-TORQ BiDi: a tyre that ta
 - **Cost:** ₹920 ex-factory (+12.2%, under the 15% guardrail); MRP ₹1,650–1,850; TorqueTalk adds ₹0 hardware.
 - **Plant:** recipe, die, cutter-angle and mold changes only. TorqueTalk is mold geometry plus a molded code. Eight capital-heavy ideas were rejected with drop-in replacements.
 
-**3. Script word count: ✅ 260 spoken words**, checked with a word counter (hyphenated words count as one; timestamps and cues excluded).
+**3. Script word count: ✅ 268 spoken words**, checked with a word counter (hyphenated words count as one; timestamps and cues excluded).
 
-**4. Slide word count: ✅ 165 words** (186 whitespace tokens including symbol-only ones like →, ·), so under 180.
+**4. Slide word count: ✅ 140 words** (counted with python-pptx over every text box and chart legend), so under 180.
 
 **5. Questions a Round 2 judge is likely to ask, with defences**
 

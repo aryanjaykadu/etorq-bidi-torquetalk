@@ -175,7 +175,7 @@ shots = [
 for ob in bpy.data.objects:
     if ob.type=="MESH": print("MAT", ob.name, [sl.material.name if sl.material else None for sl in ob.material_slots], tuple(round(v,3) for v in ob.matrix_world.translation))
 OUT.mkdir(parents=True, exist_ok=True)
-for fname, cam in ([] if os.environ.get("TT_TURNTABLE") == "1" else shots):
+for fname, cam in ([] if os.environ.get("TT_TURNTABLE") == "1" or os.environ.get("TT_PRODUCT") == "1" else shots):
     scene.camera = cam
     scene.render.filepath = str(OUT / f"{fname}.png")
     bpy.ops.render.render(write_still=True)
@@ -194,3 +194,19 @@ if os.environ.get("TT_TURNTABLE") == "1":
         scene.render.filepath = str(frames_dir / f"f{i:03d}.png")
         bpy.ops.render.render(write_still=True)
     print("turntable done", flush=True)
+
+# ----------------------------------------------------------------- product shot on transparent background (TT_PRODUCT=1)
+if os.environ.get("TT_PRODUCT") == "1":
+    scene.render.film_transparent = True
+    floor.hide_render = True
+    scene.render.resolution_x, scene.render.resolution_y = 1600, 1400
+    scene.cycles.samples = int(os.environ.get("TT_SAMPLES", "128"))
+    for ob in bpy.data.objects:                       # brighter, softer studio for a light slide
+        if ob.type == "LIGHT":
+            ob.data.energy *= 1.6
+    pcam = camera("product", (0.70, -1.05, 0.34), (0.0, 0.0, -0.005), 58)
+    pcam.data.dof.use_dof = False
+    scene.camera = pcam
+    scene.render.filepath = str(OUT / "render_product.png")
+    bpy.ops.render.render(write_still=True)
+    print("product shot saved", flush=True)

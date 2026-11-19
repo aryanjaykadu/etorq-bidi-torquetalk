@@ -1,0 +1,9 @@
+Electric scooters brake through the rear tyre with regen, and on a wet painted line that tyre can lock without warning. Yet every scooter already carries a precision instrument: its motor, which knows torque and wheel angle a thousand times a second. So we made the tyre talk to it.
+
+Meet Eurogrip Equa. Its CoolCore silica compound cuts rolling resistance eighteen percent and runs ten degrees cooler; its Spine carcass lifts the load index from fifty-four to fifty-eight. Its Balance Tread, proven in ANSYS, stays equally stiff under launch and regen, where normal blocks lose twenty percent.
+
+Then Equa Sense, software on the scooter's own motor controller. First, Signature: the tread's noise-cancelling pitch sequence is also a barcode. The motor feels every groove, averages them by wheel angle, and reads the tyre's identity, with zero wrong reads and every counterfeit rejected. At half wear, hidden grooves open and the Signature changes. Second, Feel: while cruising, the motor sends an imperceptible torque pulse and measures how the tyre slips. On a wet line it knows the grip before you brake, cutting peak slip from seven point seven percent to two.
+
+All of this is geometry and code: existing mixers, extruders and presses, only the molds change, and ex-factory cost rises just twelve percent, to about nine hundred twenty rupees. We also engineered the proof: Equa Lab, a desktop rig where an ESP32 runs motor control, Signature and Feel on cast rubber, firmware compiled.
+
+It is engineered to ECE R75, FMVSS 119 and IS 15627. Eurogrip Equa: a tyre with a Signature, and a scooter that can Feel the road.

@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="torquetalk_prototype/docs/media/turntable.gif" alt="E-TORQ BiDi 90/90-12 turntable" width="760">
+<img src="torquetalk_prototype/docs/media/turntable.gif" alt="Eurogrip Equa 90/90-12 turntable" width="760">
 
-# E-TORQ BiDi&nbsp;+&nbsp;TorqueTalk™
+# Eurogrip Equa
 
-### The tyre talks. The motor listens.
+### Equal both ways. Feel the road before you brake.
 
-*A two-wheeler EV tyre whose tread is a molded barcode the scooter's motor reads, and whose grip the motor measures with an imperceptible torque ping before the rider brakes. Zero electronics in the tyre.*
+*An EV two-wheeler tyre whose tread is a molded barcode the scooter's motor reads, and whose grip the motor measures with an imperceptible torque ping before the rider brakes. Zero electronics in the tyre.*
 
-*Eurogrip TORQ Challenge 4.0 · Case Study 2*
+*Eurogrip TORQ Challenge 4.0 · Case Study 2* · naming: [BRAND.md](BRAND.md) · what's next: [ROADMAP.md](ROADMAP.md)
 
 ![License](https://img.shields.io/badge/license-MIT-FFC20E?style=flat-square&labelColor=0E1013)
 ![ANSYS](https://img.shields.io/badge/FEA-ANSYS%20MAPDL%202026%20R1-22C7E8?style=flat-square&labelColor=0E1013)
@@ -26,19 +26,19 @@ EV scooters brake through the **rear tyre** with regen, in **both directions** o
 
 | | Innovation | One line | Evidence |
 |---|---|---|---|
-| 🟡 | **TreadCode™** | The tread's noise-cancelling pitch sequence **is a barcode**. The motor reads the tyre's **identity and wear stage** from groove impacts, averaged by wheel angle. Hidden grooves open at 50% wear and **change the code**. | **0 wrong IDs** · 16/16 counterfeits rejected · 100% read in 8 s |
-| 🔵 | **GripPing™** | While cruising, the motor fires an **imperceptible torque ping** and measures how the tyre slips, so it **knows the grip before you brake**. | μ ±0.04 on wet · wet-regen slip **7.7% → 2.0%** |
-| ① | CoolCore compound | Silica / f-SSBR, half the silica from Indian rice husk | −18% rolling resistance |
-| ② | BiDi Block tread | **Symmetric 12.5° block walls** | **ANSYS: regen/drive 0.80 → 1.00** |
-| ③ | LoadLock carcass | Nylon 6,6 + aramid-hybrid breaker | LI 54 → 58 |
-| 🛠️ | **TyreLab** | Desktop rig: a cast TreadCode wheel on a motorised drum, run by an ESP32 (FOC + TreadCode + GripPing) | Firmware compiles · CAD + molds ready |
+| 🟣 | **Signature** <sub>(TreadCode)</sub> | The tread's noise-cancelling pitch sequence **is a barcode**. The motor reads the tyre's **identity and wear stage** from groove impacts, averaged by wheel angle. Hidden grooves open at 50% wear and **change the code**. | **0 wrong IDs** · 16/16 counterfeits rejected · 100% read in 8 s |
+| 🩷 | **Feel** <sub>(GripPing)</sub> | While cruising, the motor fires an **imperceptible torque ping** and measures how the tyre slips, so it **knows the grip before you brake**. | μ ±0.04 on wet · wet-regen slip **7.7% → 2.0%** |
+| 🍑 | **CoolCore** compound | Silica / f-SSBR, half the silica from Indian rice husk | −18% rolling resistance |
+| 🌿 | **Balance Tread** <sub>(BiDi Block)</sub> | **Symmetric 12.5° block walls** | **ANSYS: regen/drive 0.80 → 1.00** |
+| 🩵 | **Spine** <sub>(LoadLock carcass)</sub> | Nylon 6,6 + aramid-hybrid breaker | LI 54 → 58 |
+| 🛠️ | **Equa Lab** <sub>(TyreLab)</sub> | Desktop rig: a cast Signature wheel on a motorised drum, run by an ESP32 (FOC + Signature + Feel) | Firmware compiles · CAD + molds ready |
 
 <div align="center">
-<img src="torquetalk_prototype/docs/media/treadcode.gif" alt="TreadCode being read" width="760">
-<br><sub><b>TreadCode, read live</b> (real decoder, simulated stream with road noise and hub-motor hall sensors): as revolutions add up, tyre #3's barcode emerges from the noise and wins.</sub>
+<img src="torquetalk_prototype/docs/media/treadcode.gif" alt="Signature being read" width="760">
+<br><sub><b>Signature, read live</b> (real decoder, simulated stream with road noise and hub-motor hall sensors): as revolutions add up, tyre #3's barcode emerges from the noise and wins.</sub>
 <br><br>
 <img src="torquetalk_prototype/docs/media/wet_regen.gif" alt="Wet-regen comparison" width="760">
-<br><sub><b>Wet painted marking + strong regen</b>: without protection the rear wheel locks; TorqueTalk keeps it rolling.</sub>
+<br><sub><b>Wet painted marking + strong regen</b>: without protection the rear wheel locks; Equa Sense keeps it rolling.</sub>
 </div>
 
 ---
@@ -47,10 +47,10 @@ EV scooters brake through the **rear tyre** with regen, in **both directions** o
 
 ```mermaid
 flowchart LR
-    subgraph TYRE["🛞 E-TORQ BiDi tyre — no electronics"]
-        A["TreadCode pitch sequence<br/>(molded barcode)"]
+    subgraph TYRE["🛞 Eurogrip Equa tyre — no electronics"]
+        A["Signature pitch sequence<br/>(molded barcode)"]
         B["Emerging grooves<br/>(code changes at 50% wear)"]
-        C["Symmetric BiDi blocks<br/>(ANSYS-verified)"]
+        C["Balance Tread<br/>(ANSYS-verified)"]
     end
     subgraph SENSE["⚡ Already on every EV"]
         M["Hub motor:<br/>torque + wheel angle"]
@@ -59,25 +59,25 @@ flowchart LR
     A --> V
     B --> V
     C -. grip .-> M
-    V --> D["TreadCode decoder<br/>angle-domain averaging<br/>+ codebook match"]
-    M --> P["GripPing<br/>torque ping → μ"]
+    V --> D["Signature decoder<br/>angle-domain averaging<br/>+ codebook match"]
+    M --> P["Feel<br/>torque ping → μ"]
     D --> O1["Tyre ID · genuine? · wear stage"]
     P --> O2["Regen starts inside<br/>the measured grip"]
-    style TYRE fill:#171B21,stroke:#FFC20E,color:#F1F3F6
-    style SENSE fill:#171B21,stroke:#7A8491,color:#F1F3F6
-    style D fill:#0E1013,stroke:#FFC20E,color:#FFC20E
-    style P fill:#0E1013,stroke:#22C7E8,color:#22C7E8
+    style TYRE fill:#F8F5FF,stroke:#6C5CE7,color:#1D1D1F
+    style SENSE fill:#F5F5F7,stroke:#8E8E93,color:#1D1D1F
+    style D fill:#EFEBFF,stroke:#6C5CE7,color:#4B3CC4
+    style P fill:#FFEAF3,stroke:#FF5FA2,color:#C2185B
 ```
 
 All of it runs **on-device** on an ESP32: C++ ports cross-checked against the Python reference, and a Rust `no_std` core for the motor-controller path.
 
 ---
 
-## 🛠️ TyreLab: the desk rig
+## 🛠️ Equa Lab: the desk rig
 
-<div align="center"><img src="torquetalk_prototype/hardware/tyrelab/out/tyrelab_render.png" alt="TyreLab rig" width="760"></div>
+<div align="center"><img src="torquetalk_prototype/hardware/tyrelab/out/tyrelab_render.png" alt="Equa Lab rig" width="760"></div>
 
-The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sensor, driving a **cast TreadCode wheel** on a motor-driven drum with swappable dry / wet / PTFE surfaces. An ADXL345 reads at 3.2 kHz, and an ESP32 does everything else and serves a phone dashboard. Three split casting molds give the demo: **tyre #3 new · tyre #3 50% worn · tyre #7**. → [Build guide](torquetalk_prototype/hardware/tyrelab/TYRELAB_BUILD.md)
+The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sensor, driving a **cast Signature wheel** on a motor-driven drum with swappable dry / wet / PTFE surfaces. An ADXL345 reads at 3.2 kHz, and an ESP32 does everything else and serves a phone dashboard. Three split casting molds give the demo: **tyre #3 new · tyre #3 50% worn · tyre #7**. → [Build guide](torquetalk_prototype/hardware/tyrelab/TYRELAB_BUILD.md)
 
 ---
 
@@ -86,7 +86,7 @@ The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sens
 <table>
 <tr><td width="50%">
 
-**TreadCode / GripPing** (simulation, on-device verified)
+**Signature · Feel** (simulation, on-device verified)
 
 | Test | Result |
 |---|---|
@@ -99,7 +99,7 @@ The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sens
 
 </td><td width="50%">
 
-**ANSYS + TorqueTalk core**
+**ANSYS + Equa Sense core**
 
 | Test | Result |
 |---|---|
@@ -113,7 +113,7 @@ The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sens
 </td></tr>
 </table>
 
-> **Honesty first:** ANSYS **disproved** our first wear-code idea (stiffness steps under 1%). We kept that result, redesigned around it, and TreadCode now uses impact *geometry* instead. Everything here is **validated in simulation**; the TyreLab rig exists to measure it on real rubber.
+> **Honesty first:** ANSYS **disproved** our first wear-code idea (stiffness steps under 1%). We kept that result, redesigned around it, and Signature now uses impact *geometry* instead. Everything here is **validated in simulation**; the Equa Lab rig exists to measure it on real rubber.
 
 ---
 
@@ -121,11 +121,11 @@ The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sens
 
 <table>
 <tr>
-<td><img src="Eurogrip_ETORQ_BiDi_TorqueTalk_Slide.png" alt="Round 1 slide"><br><sub><b>Round 1 one-slide summary</b> (PowerPoint, 165 words)</sub></td>
-<td><img src="torquetalk_prototype/results/4_treadcode.png" alt="TreadCode validation"><br><sub><b>TreadCode</b>: barcode, accuracy vs noise and read time, counterfeit rejection</sub></td>
+<td><img src="Eurogrip_Equa_Slide.png" alt="Round 1 slide"><br><sub><b>Round 1 one-slide summary</b>: pastel liquid glass (PowerPoint, 140 words)</sub></td>
+<td><img src="torquetalk_prototype/results/4_treadcode.png" alt="TreadCode validation"><br><sub><b>Signature</b>: barcode, accuracy vs noise and read time, counterfeit rejection</sub></td>
 </tr>
 <tr>
-<td><img src="torquetalk_prototype/results/5_gripping.png" alt="GripPing validation"><br><sub><b>GripPing</b>: grip measured before braking, peak slip vs timing</sub></td>
+<td><img src="torquetalk_prototype/results/5_gripping.png" alt="GripPing validation"><br><sub><b>Feel</b>: grip measured before braking, peak slip vs timing</sub></td>
 <td><img src="torquetalk_prototype/fea/fea_D_wall_sweep.png" alt="Wall sweep"><br><sub><b>ANSYS</b>: symmetric walls equalise launch and regen</sub></td>
 </tr>
 <tr>
@@ -141,7 +141,8 @@ The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sens
 | Path | Contents |
 |---|---|
 | [`Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md`](Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md) | Full package: brainstorm, flagship (Section 0B), engineering, cost (₹920, +12%), compliance, ANSYS evidence, judge Q&A |
-| `Eurogrip_ETORQ_BiDi_TorqueTalk_Slide.pptx` · `Video_Script_TorqueTalk.txt` | One slide (165 words) and the 2-min script (260 words) |
+| `Eurogrip_Equa_Slide.pptx` · `Video_Script_Equa.txt` | One slide (140 words, pastel liquid glass) and the 2-min script (268 words) |
+| [`BRAND.md`](BRAND.md) · [`ROADMAP.md`](ROADMAP.md) | Naming system and palette · everything left for the ultimate version, incl. new hardware |
 | [`torquetalk_prototype/torquetalk/`](torquetalk_prototype/torquetalk) | Python reference: physics, TorqueTalk core, **treadcode.py**, **gripping.py** |
 | `torquetalk_prototype/validate_*.py`, `run_validation.py` | Validation suites → `results/` |
 | [`torquetalk_prototype/fea/`](torquetalk_prototype/fea) | ANSYS MAPDL tread-block study (46 solves) |
@@ -170,7 +171,7 @@ cd pc_check && python export_flagship_check.py
 cl /O2 /EHsc /std:c++17 replay_flagship.cpp && replay_flagship
 ```
 
-- The first three commands are the TreadCode, GripPing and TorqueTalk simulations.
+- The first three commands are the Signature (TreadCode), Feel (GripPing) and Equa Sense (TorqueTalk) simulations. Code keeps its engineering names.
 - `make_passport_header.py` regenerates the codebook, ping-table and passport headers.
 - The last block is the on-device C++ vs Python cross-check, built with MSVC.
 
@@ -180,10 +181,10 @@ cl /O2 /EHsc /std:c++17 replay_flagship.cpp && replay_flagship
 
 | Done ✅ | Not yet ⏳ |
 |---|---|
-| TreadCode + GripPing: designed, simulated, on-device C++ verified | **Building TyreLab** and measuring on real rubber |
-| TyreLab firmware compiles; CAD, molds and build guide ready | Calibrating the ping table on the rig, then per SKU |
-| ANSYS study (46 solves) and redesign from it | Rolling-tyre FEA; GripPing rider-perception tuning |
-| Tyre CAD, renders, animations, Round 1 slide + script | Prior-art search before any novelty / patent claim |
+| Signature + Feel: designed, simulated, on-device C++ verified | **Building Equa Lab** and measuring on real rubber |
+| Equa Lab firmware compiles; CAD, molds and build guide ready | Calibrating the ping table on the rig, then per SKU |
+| ANSYS study (46 solves) and redesign from it | Rolling-tyre FEA; Feel rider-perception tuning |
+| Tyre CAD, renders, animations, Round 1 slide + script | Prior-art search + trademark clearance → full plan in [ROADMAP.md](ROADMAP.md) |
 
 ---
 
