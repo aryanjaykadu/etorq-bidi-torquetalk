@@ -1,0 +1,57 @@
+{
+ "codebook": {
+  "codes": 16,
+  "worst_cross_correlation": 0.422,
+  "worst_self_sidelobe": 0.86,
+  "tonal_peak_db_range": [
+   -7.2,
+   -4.0
+  ]
+ },
+ "accuracy_matrix_noise_x_duration": [
+  [
+   0.875,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   0.375,
+   0.75,
+   1.0,
+   1.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.25,
+   0.375
+  ]
+ ],
+ "noises": [
+  1.0,
+  2.0,
+  4.0
+ ],
+ "durations_s": [
+  4.0,
+  8.0,
+  16.0,
+  32.0
+ ],
+ "revolutions": [
+  15.0,
+  30.0,
+  60.0,
+  120.0
+ ],
+ "hall_sensors": "hub motor 138 edges/rev (interpolated)",
+ "counterfeit_rejected": "16/16",
+ "genuine_accepted": "15/16",
+ "margin_threshold": 0.08,
+ "wear_margin_threshold": 0.03,
+ "wrong_id_accepted": 0,
+ "fake_margin_max": 0.039,
+ "genuine_margin_min": 0.072,
+ "runtime_s": 25.1
+}

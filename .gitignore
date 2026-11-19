@@ -28,3 +28,9 @@ Thumbs.db
 desktop.ini
 .DS_Store
 ~$*
+
+# flagship: regenerable outputs
+torquetalk_prototype/hardware/tyrelab/out/_render_*.stl
+torquetalk_prototype/hardware/tyrelab/out/_render_colors.json
+torquetalk_prototype/hardware/firmware_esp32/TyreLab/build/
+torquetalk_prototype/results/flagship_check/

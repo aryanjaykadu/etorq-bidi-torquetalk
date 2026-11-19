@@ -1,7 +1,7 @@
 # Eurogrip E-TORQ BiDi™ + TorqueTalk™ — Round 1 Submission Package
 **Eurogrip TORQ Challenge 4.0 · Case Study 2: Winning the EV Two-Wheeler Opportunity Through Next-Gen Tyre Technology**
 
-> **One-line pitch:** The first EV two-wheeler tyre that is built for torque in *both* directions (launch and regen) and that the scooter's own motor can *read*: wear, pressure and grip, with zero electronics in the tyre.
+> **One-line pitch:** *The tyre talks. The motor listens.* An EV two-wheeler tyre built for torque in both directions (launch and regen), whose tread is a molded barcode the scooter's own motor reads (identity and wear), and whose grip the motor measures with an imperceptible torque ping before the rider brakes. Zero electronics in the tyre.
 
 ---
 
@@ -35,6 +35,29 @@ Every competitor will optimise compound, tread and carcass. Those are necessary 
 - **It costs ₹0 in hardware.** It uses the tread's own ANSYS-measured stiffening plus a molded code. It needs no sensor, battery, antenna or new plant step.
 - **It solves a real EV safety gap.** Most e-scooters apply regen braking to the **rear wheel only**, often without any regen anti-skid logic. On a wet road a strong regen pulse can lock or slide the rear tyre. TorqueTalk lets the controller see grip falling *before* the skid.
 - **It changes the business model.** Eurogrip moves from "selling rubber" to "being part of the vehicle's control loop". That is sticky for OEM fitment and pulls riders back for replacement.
+
+---
+
+## SECTION 0B: The Flagship Upgrade: TreadCode™ + GripPing™ + TyreLab
+
+**Why:** the first version was a good tyre plus clever software. The flagship turns it into a **mechanical idea you can see working on a desk**, with every algorithm running **on the device**.
+
+| | What it is | How it works | Evidence (simulation, cross-checked on-device) |
+|---|---|---|---|
+| **TreadCode™** | The tread's low-noise pitch sequence (34 pitches of 0.85 / 1.00 / 1.15) **is also a barcode** | Each groove edge gives the wheel a tiny impact. The motor already knows the wheel angle, so the firmware averages vibration **by angle** over many revolutions (synchronous averaging: road noise cancels, the tread pattern adds up), notches out motor cogging, and matches 16 codes at every rotation. **Emerging grooves molded 2.75 mm deep open at 50% wear and change the barcode**, so wear becomes a discrete, readable event. | **100%** correct ID + wear stage after 8 s at normal road noise; rougher roads just take longer; **0 wrong IDs ever accepted**; **16/16 counterfeit treads rejected**; every code keeps a 4–7 dB tonal-noise reduction |
+| **GripPing™** | The motor "knocks" on the road to measure grip **before** you brake | While cruising, a ±0.15·Fz torque doublet (60 ms + 60 ms, every 0.5 s; 0.09 g, 0.19 km/h ripple) probes slip. On low grip the slip response is disproportionate. A per-SKU **ping table (grip × speed)** in the tyre passport converts it to μ, and regen then starts inside the measured grip. | μ estimated to **±0.04 on wet surfaces** at unseen speeds; wet-marking stop: peak slip **2.0%** vs 7.7% reactive only vs **wheel lock** with no protection; 94% of the braking force kept; no cost on dry roads |
+| **TyreLab** | A desktop rig that proves both on real rubber | A GBM5208 BLDC (SimpleFOC current control, AS5600 angle) drives a **cast TreadCode wheel** on a motor-driven drum with swappable dry / wet / PTFE surfaces. An ADXL345 reads vibration at 3.2 kHz. An ESP32 runs FOC + TreadCode + GripPing + regen and serves a phone dashboard | Firmware **compiles** (78% flash); TreadCode / GripPing C++ reproduce the Python reference (scores within 0.0004, torque within 5×10⁻⁶ N·m); CAD, split casting molds for three demo wheels, and a build guide are ready. **Not yet built.** |
+
+**Why this is credible:**
+- **ANSYS disproved our first wear-code idea** (stiffness steps under 1%). TreadCode uses a different physical channel, the *geometry of the impacts*, which a change-point in stiffness can't provide.
+- **Zero cost per tyre:** the barcode lives in the pitch sequence the tread needs anyway for noise.
+- **No new plant:** the emerging grooves are 3D-printed mold-blade inserts, already used in car tyres.
+
+**Novelty (to our knowledge, pending a prior-art search):**
+- **Already known:** tyre noise signatures, synchronous averaging (from gearbox diagnostics), and active grip estimation using electric motors on cars.
+- **Our claim:** encoding tyre **identity and wear stage** into the noise-pitch sequence, decoding it from the drive motor's angle on a two-wheeler, and using a per-SKU ping table to pre-limit regen.
+
+Files: `torquetalk_prototype/torquetalk/{treadcode,gripping}.py` · `validate_treadcode.py` · `validate_gripping.py` · `hardware/firmware_esp32/TyreLab/` · `hardware/tyrelab/` (CAD, molds, [TYRELAB_BUILD.md](torquetalk_prototype/hardware/tyrelab/TYRELAB_BUILD.md)).
 
 ---
 
@@ -254,11 +277,11 @@ The 16:9 slide is built as `Eurogrip_ETORQ_BiDi_TorqueTalk_Slide.pptx`, with the
 - Column 3: process strip with checks, cost and compliance lines, and 6 KPI tiles
 - Footer: tagline
 
-**Exact copy (170 words, 194 counting symbol-only tokens like ✓ and →; under 180 words):**
+**Exact copy (165 words, 186 counting symbol-only tokens like → and ·; under 180 words):**
 
 - **Header:**
   - Title: EUROGRIP E-TORQ BiDi™ + TorqueTalk™
-  - Subtitle: Built for launch + regen. Read by the motor.
+  - Subtitle: The tyre talks. The motor listens.
   - Meta: Case Study 2 · 90/90-12 rear
 - **Column 1, EV PHYSICS DIAGNOSIS:**
   - Chart: "Illustrative", with EV / ICE legend
@@ -272,38 +295,39 @@ The 16:9 slide is built as `Eurogrip_ETORQ_BiDi_TorqueTalk_Slide.pptx`, with the
   - ② BiDi Block tread: Symmetric 12.5° walls: regen/drive 0.80→1.00 (ANSYS); 3-pitch NVH
   - ③ LoadLock carcass: Nylon 6,6 + aramid breaker → LI 54→58
   - Diagram labels: "Crown section", "LAUNCH ⇄ REGEN"
-  - ④ TorqueTalk™, "The motor reads the tyre":
-    - Tread stiffens 1.5× (ANSYS)
-    - Stiffness = wear signature
-    - Motor: torque × wheel speed → slip signature
-    - Grip-Aware Regen before wet skids
-    - Wear + pressure alerts, zero sensors
-    - QR passport
+  - ④ TorqueTalk™, "Zero electronics in the tyre":
+    - TREADCODE™ (visual: the real tyre-#3 barcode, with hidden-groove positions in cyan)
+    - Tread barcode → ID + wear
+    - 0 wrong IDs · fakes rejected
+    - GRIPPING™ (visual: the torque-ping doublet)
+    - Torque ping → grip, pre-brake
+    - Wet-regen slip 7.7% → 2.0%
+    - All on-device: ESP32 firmware
 - **Column 3, BUILT TODAY · GLOBAL-READY:**
   - Process strip: Mix · Extrude · Calender · Build · Cure
   - Existing lines, new molds only
   - Ex-factory ₹920 (+12%) · MRP ₹1,650–1,850
   - ECE R75 · FMVSS 119 · IS 15627 · ISO 18164
   - **vs ICE TYRE:** −18% RR → range +6% · −2 dB(A) noise · −8% wet braking · −10 °C crown temp · +20% tread life · ₹0 sensor hardware
-- **Footer:** Grip both ways. Talks to the motor.
+- **Footer:** Grip both ways. Reads the road.
 
 ---
 
-## SECTION 4: Deliverable B — 2-Minute Video Pitch Script (254 spoken words, ≈ 1:57 at 130 WPM)
+## SECTION 4: Deliverable B — 2-Minute Video Pitch Script (260 spoken words, ≈ 1:55–2:00)
 
 **[0:00–0:20]** *[Visual Cue: full slide, then Column 1, point at the "Wet regen" line]*
-Every electric scooter already carries a precision tyre sensor: its motor. It knows exact torque and wheel speed. Yet tyres say nothing back, while instant launches and regen braking shear them both ways, wear them unevenly, and can skid the rear wheel on wet roads.
+Electric scooters brake through the rear tyre with regen, and on a wet painted line that tyre can lock without warning. Yet every scooter already carries a precision instrument: its motor, which knows torque and wheel angle a thousand times a second. So we made the tyre talk to it.
 
-**[0:20–1:15]** *[Visual Cue: pillars ①→②→③, then the TorqueTalk panel]*
-Meet Eurogrip E-TORQ BiDi: three pillars. One: CoolCore compound: functionalised SBR with fifty-five phr silica, half from Indian rice husk, over a low-hysteresis base. Eighteen percent lower rolling resistance, about six percent more range. Two: BiDi Block tread. In ANSYS, a normal directional block is twenty percent softer under regen; our symmetric walls bring that to zero, while pitch sequencing cuts noise two decibels. Three: LoadLock carcass: nylon six-six plus an aramid-hybrid breaker lifts load index from fifty-four to fifty-eight. *[Visual Cue: point at the ④ panel and the curve]* Then the breakthrough: TorqueTalk. ANSYS shows our tread stiffening one and a half times as it wears, a built-in wear signature. The motor controller reads it from slip, flagging wear and low pressure without sensors, and softening rear regen the moment grip drops.
+**[0:20–1:22]** *[Visual Cue: pillars ①→②→③, then the TorqueTalk panel: barcode, then ping]*
+Meet Eurogrip E-TORQ BiDi. Its silica CoolCore compound cuts rolling resistance eighteen percent and runs ten degrees cooler; its LoadLock carcass lifts the load index from fifty-four to fifty-eight. Its symmetric BiDi blocks, proven in ANSYS, stay equally stiff under launch and regen, where normal blocks lose twenty percent. Then TorqueTalk. First, TreadCode: the tread's noise-cancelling pitch sequence is also a barcode. The motor feels every groove, averages them by wheel angle, and reads the tyre's identity, with zero wrong reads and every counterfeit rejected. At half wear, hidden grooves open and the barcode itself changes. Second, GripPing: while cruising, the motor sends an imperceptible torque pulse and measures how the tyre slips. On a wet line it knows the grip before you brake, cutting peak slip from seven point seven percent to two.
 
-**[1:15–1:42]** *[Visual Cue: Column 3 process strip, then the ₹920 line]*
-All of this is geometry and chemistry, not electronics: no new lines, no new capital equipment. It runs on existing Banbury mixers, duplex extruders, building machines and curing presses; only the molds change, including a molded QR tyre passport. Ex-factory cost rises twelve percent, to about nine hundred twenty rupees, keeping retail near seventeen hundred.
+**[1:22–1:47]** *[Visual Cue: Column 3 process strip, then cut to the TyreLab render]*
+All of this is geometry and code: existing mixers, extruders and presses, only the molds change, and ex-factory cost rises just twelve percent, to about nine hundred twenty rupees. We also engineered the proof: TyreLab, a desktop rig where an ESP32 runs motor control, TreadCode and GripPing on cast rubber, firmware already compiled.
 
-**[1:42–2:00]** *[Visual Cue: compliance line, KPI tiles, then the tagline]*
-It's engineered to ECE R75, FMVSS 119 and IS 15627, with ISO rolling-resistance testing. E-TORQ BiDi with TorqueTalk: grip both ways, safer regen, and a tyre your scooter can finally hear.
+**[1:47–2:00]** *[Visual Cue: compliance line, KPI tiles, then the tagline]*
+It is engineered to ECE R75, FMVSS 119 and IS 15627. E-TORQ BiDi: a tyre that talks, and a scooter that finally listens.
 
-*Pacing:* the section counts are 45 / 123 / 55 / 31 words (254 total, about 1:57 at 130 WPM). The architecture section is the longest; speak it at about 135 WPM.
+*Pacing:* the section counts are 50 / 134 / 53 / 23 words (260 total, about 2:00 at 130 WPM). Speak the architecture section at about 135 WPM so it lands near 1:55.
 
 ---
 
@@ -340,9 +364,9 @@ It's engineered to ECE R75, FMVSS 119 and IS 15627, with ISO rolling-resistance 
 - **Cost:** ₹920 ex-factory (+12.2%, under the 15% guardrail); MRP ₹1,650–1,850; TorqueTalk adds ₹0 hardware.
 - **Plant:** recipe, die, cutter-angle and mold changes only. TorqueTalk is mold geometry plus a molded code. Eight capital-heavy ideas were rejected with drop-in replacements.
 
-**3. Script word count: ✅ 254 spoken words**, checked with a word counter (hyphenated words count as one; timestamps and cues excluded).
+**3. Script word count: ✅ 260 spoken words**, checked with a word counter (hyphenated words count as one; timestamps and cues excluded).
 
-**4. Slide word count: ✅ 170 words** (194 whitespace tokens including symbol-only ones like ✓, →, ·), so under 180.
+**4. Slide word count: ✅ 165 words** (186 whitespace tokens including symbol-only ones like →, ·), so under 180.
 
 **5. Questions a Round 2 judge is likely to ask, with defences**
 
@@ -352,6 +376,9 @@ It's engineered to ECE R75, FMVSS 119 and IS 15627, with ISO rolling-resistance 
 | "What if the scooter has no front wheel-speed sensor?" | Front ABS sensors are increasingly standard on mid-segment e-scooters, and India is moving to make ABS more widespread. Without one, GPS + IMU fusion still supports wear and pressure trends at lower resolution, and the tyre remains a complete product on its own. |
 | "Your own FEA killed the coded steps. Why should we believe the rest?" | Because we ran it, published it and changed the design: ANSYS showed sipes and tie-bars give <1% stiffness change, so we dropped the step claim and read the 1.5× continuous signature ANSYS *did* find. The same model found the real regen fix (symmetric walls: 0.80 → 1.00), which shows it can tell good geometry from bad. |
 | "Can a phone read a black-on-black molded code?" | Molded relief codes are read with angled light, and we duplicate the code on the printed tread label at sale. A short numeric SKU code beside it is the fallback, and the parameter file is per SKU, so one scan at fitment is enough. |
+| "Can a motor really 'hear' groove impacts through a tyre?" | The impacts are tiny, but they are locked to wheel angle and the road noise isn't. Averaging over 30–60 revolutions (synchronous averaging, standard in gearbox diagnostics) raises the tread pattern above the noise. In simulation with motor cogging, road texture and hall-sensor interpolation, IDs read correctly with zero false accepts, and TyreLab is designed to measure it on real rubber. |
+| "Won't the torque ping annoy the rider or upset the bike?" | It is a 60 ms + 60 ms doublet at 0.15·Fz with zero net impulse: about 0.09 g and 0.19 km/h of ripple, every 0.5 s and only while cruising. Amplitude and period are calibration parameters, to be tuned for perceptibility on the rig and in rider clinics. |
+| "Isn't the ping table just your own simulation?" | Today, yes: we say so on the slide's source line and in the passport file. The TyreLab rig exists precisely to replace it with measured values per SKU, the same way ABS calibrations use measured tyre data. |
 | "Isn't this just indirect TPMS?" | Indirect TPMS reads tyres passively. TorqueTalk **designs the tyre to be read**: a published, FEA/rig-measured stiffness-vs-wear signature per SKU, used to modulate **regen braking** — something no petrol vehicle has. That combination is our novelty claim, to be confirmed by a prior-art search. |
 | "Who owns the safety liability for Grip-Aware Regen?" | The OEM homologates the braking function under UN R78 and ISO 26262-12, as it does for any controller logic. Eurogrip supplies characterised parameters and a reference SDK, which is the same split used today for tyre data in ABS calibration. |
 | "ISO 28580 / R117 / AIS-142 don't cover motorcycle tyres." | Correct: we certify under ISO 18164, which includes motorcycle tyres, using the ISO 28580 drum method. We run the R117/AIS-142 methods voluntarily to be ready for any future 2W labelling. |

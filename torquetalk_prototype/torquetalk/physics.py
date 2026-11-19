@@ -264,3 +264,69 @@ def simulate_wet_regen(tyre: BiDiTyre, scooter: Scooter, firmware_factory, torqu
     out = {k: np.array(vals) for k, vals in log.items()}
     out["first_flag_t"] = first_flag_t
     return out
+
+
+# ------------------------------------------------------- GripPing scenario: cruise -> wet -> regen
+def simulate_cruise_regen(tyre: BiDiTyre, scooter: Scooter, mode: str, v0: float = 13.9, mu_patch: float = 0.25,
+                          patch_from_m: float = 20.0, patch_to_m: float = 70.0, close_after_entry_s: float = 0.4,
+                          regen_decel_g: float = 0.18, duration_s: float = 5.0, dt: float = 0.0002, seed: int = 5,
+                          table=None) -> dict:
+    """mode: 'none' (no protection) | 'reactive' (TorqueTalk Grip-Aware Regen) | 'gripping' (GripPing + reactive)."""
+    from .firmware import TorqueTalk
+    from .gripping import GripPing, ping_table
+    rng = np.random.default_rng(seed)
+    pp = tyre.p
+    state = TyreState(wear=0.3, pressure_ratio=1.0, temperature_c=25.0, mu=0.9)
+    r = tyre.rolling_radius(state)
+    fw = TorqueTalk(pp)
+    fw.a = 1.0 / (pp["slip_stiffness_norm_new"] * tyre.stiffness_ratio(state.wear) * 0.977)   # learnt on earlier rides
+    fw.d = 0.0
+    gp = GripPing(table or pp.get("ping_table") or ping_table(), pp["rolling_radius_m"])
+    v, x, w, accel = v0, 0.0, v0 / r, 0.0
+    t_req = -regen_decel_g * scooter.mass * G * r
+    entry_t, close_t = None, None
+    applied, scale, add, preset = 0.0, 1.0, 0.0, 1.0
+    log = {k: [] for k in ("t", "v", "wheel_v", "kappa", "torque", "mu_true", "mu_est", "ping")}
+    first_flag = None
+    for i in range(int(duration_s / dt)):
+        t = i * dt
+        state.mu = mu_patch if patch_from_m <= x <= patch_to_m else 0.9
+        if state.mu < 0.9 and entry_t is None:
+            entry_t = t
+        if entry_t is not None and close_t is None and t >= entry_t + close_after_entry_s:
+            close_t = t
+        if close_t is None:                                    # cruise: hold speed
+            base = scooter.resistive_force(v) * r + 400.0 * (v0 - v) * r
+            request = base
+        else:                                                  # throttle closed: regen ramps in over 150 ms
+            ramp = min((t - close_t) / 0.15, 1.0)
+            request = t_req * ramp
+            base = request
+        if i % 5 == 0:                                         # firmware at 1 kHz
+            wr = w * (1 + rng.normal(0, 0.0015)); wf = (v / r) * (1 + rng.normal(0, 0.0015))
+            slip = wr / wf - 1.0 - fw.d
+            regen = request < 0
+            add = gp.step(slip, fw.a, base, regen, v, 0.001) if mode == "gripping" else 0.0
+            if regen and mode in ("reactive", "gripping"):
+                if mode == "gripping" and close_t is not None and t - close_t < 0.001 + 1e-9:
+                    preset = gp.regen_preset(t_req)
+                scale = fw.fast_step(applied, wr, wf, request, 0.001)
+                if fw.low_grip and first_flag is None:
+                    first_flag = t
+            else:
+                scale = 1.0
+        eff_scale = min(scale, preset) if (mode == "gripping" and request < 0) else scale
+        applied = (request * eff_scale if request < 0 else request) + add
+        fz = scooter.rear_load(accel)
+        kappa = (w * r - v) / max(v, 0.5)
+        fx = tyre.force(kappa, fz, state)
+        w = max(0.0, w + (applied - fx * r) / scooter.j_rear * dt)
+        accel = (fx - scooter.resistive_force(v)) / scooter.mass
+        v = max(0.0, v + accel * dt); x += v * dt
+        if i % 10 == 0:
+            for k, val in (("t", t), ("v", v), ("wheel_v", w * r), ("kappa", kappa), ("torque", applied),
+                           ("mu_true", state.mu), ("mu_est", gp.mu_est), ("ping", add)):
+                log[k].append(val)
+    out = {k: np.array(vv) for k, vv in log.items()}
+    out.update(entry_t=entry_t, close_t=close_t, first_flag=first_flag, pings=gp.pings, preset=preset, R_hist=list(gp.history))
+    return out
