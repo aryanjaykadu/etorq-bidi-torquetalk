@@ -15,8 +15,8 @@
   "dyn_load": 0.32701961909122534,
   "closes_gap": false
  },
- "unsprung_mass_to_match_baseline_kg": 10.0,
- "unsprung_saving_needed_kg": 6.0,
+ "unsprung_mass_to_match_baseline_kg": 13.192716202369692,
+ "unsprung_saving_needed_kg": 2.8072837976303084,
  "petrol_scooter_on_normal_tyre": {
   "acc": 2.7454657238357054,
   "dyn_load": 0.34260323443699187

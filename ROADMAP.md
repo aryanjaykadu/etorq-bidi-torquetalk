@@ -35,7 +35,7 @@ Where the project really stands, and everything left to turn a validated design 
 ## Phase 3: engineering depth
 
 9. **Full-tyre FEA** (built: `tyre_fea/`, [ENGINEERING.md](torquetalk_prototype/ENGINEERING.md)). Inflation, footprint, rolling resistance, thermal, force–slip and wear are done for baseline and Equa. **Next:**
-   - pressure sweep (done: **2.0 bar** recommended, ride penalty +18 % → +6 %) and breaker / sidewall sweep (done: keep the 67 mm breaker; the last 6 % is a hub-motor unsprung-mass target of about −6 kg, not a tyre change);
+   - pressure sweep (done: **2.0 bar** recommended, ride penalty +18 % → +6 %) and breaker / sidewall sweep (done: keep the 67 mm breaker; the last 6 % is a hub-motor unsprung-mass target of about −2.8 kg, not a tyre change);
    - a mesh-convergence study on slip stiffness (10–15 across meshes);
    - true steady-state rolling (Abaqus *STEADY STATE TRANSPORT).
 10. **Thermal FEA** (built): crown 61 → 51 °C on a hub-motor rim. **Next:** validate with a thermocouple tyre on Equa Drum.

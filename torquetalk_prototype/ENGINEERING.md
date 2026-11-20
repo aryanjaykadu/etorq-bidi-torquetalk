@@ -72,7 +72,7 @@ A 3D 90/90-12 model is generated in Python and solved by **ANSYS Mechanical APDL
 
 - **Vehicle-level closure** ([`vehicle/ride_closure.py`](vehicle/ride_closure.py)):
   - A **rear-shock retune can't close it:** the best spring/damper (20 kN/m, 1400 Ns/m) reaches 0.327 vs 0.309, though it brings comfort to within 1.5 % of the baseline.
-  - **Unsprung mass is the real lever:** cutting **6 kg** from the hub-motor wheel (16 → 10 kg) matches the baseline exactly. That's a target for the OEM's motor and rim, not for the tyre.
+  - **Unsprung mass is the real lever:** cutting **2.8 kg** from the hub-motor wheel (16 → 13.2 kg) matches the baseline exactly. That's a target for the OEM's motor and rim, not for the tyre.
   - **Perspective:** an EV on Equa at 2.0 bar (0.328) already holds rough roads **better than a petrol scooter on its normal tyre (0.343)**, whose engine is part of the swinging arm.
 
   ![Pressure sweep](tyre_fea/out/pressure_sweep.png)
@@ -98,7 +98,7 @@ A 3D 90/90-12 model is generated in Python and solved by **ANSYS Mechanical APDL
 | Regen ÷ drive stiffness 0.80 → 1.00 | **Corrected** | 0.80 is block level; full tyre **0.92 → 1.00** |
 | Tread life +20 % | **Corrected to +14 %** | Friction energy −25 %, but a higher peak rib pressure |
 | ₹920 ex-factory (+12 %) | **Add about ₹8–10** | Cure −10 % press capacity |
-| (new) ride | **Mostly solved** | +18 % at 2.25 bar → **+6 % at the recommended 2.0 bar**, keeping LI 58, RR −33 %, crown −7 °C. Breaker width and sidewall can't close the last 6 % (swept); 6 kg less hub-motor unsprung mass would. Already better than a petrol scooter's 0.343. |
+| (new) ride | **Mostly solved** | +18 % at 2.25 bar → **+6 % at the recommended 2.0 bar**, keeping LI 58, RR −33 %, crown −7 °C. Breaker width and sidewall can't close the last 6 % (swept); 2.8 kg less hub-motor unsprung mass would. Already better than a petrol scooter's 0.343. |
 
 ## Reproduce
 

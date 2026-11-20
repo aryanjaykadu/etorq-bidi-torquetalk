@@ -32,7 +32,7 @@ def main():
     (a_r, fd_r, _), cs_r, ks_r = min(grid, key=lambda g: g[0][1])
     masses = np.arange(10.0, 16.01, 0.25)
     fds = [q(m, D.VEH["k_susp"], D.VEH["c_susp"], ke)[1] for m in masses]
-    m_match = float(np.interp(fd_b, fds[::-1], masses[::-1]))
+    m_match = float(np.interp(fd_b, fds, masses))                 # dyn load rises with unsprung mass
     a_ice, fd_ice, _ = q(D.UNSPRUNG["ICE scooter (engine-swingarm unit)"], D.VEH["k_susp"], D.VEH["c_susp"], kb)
     res = {"baseline_tyre_hub_EV": {"acc": a_b, "dyn_load": fd_b},
            "equa_2bar_stock_shock": {"acc": a_e, "dyn_load": fd_e, "vs_baseline_pct": 100 * (fd_e / fd_b - 1)},
