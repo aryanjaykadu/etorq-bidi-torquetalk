@@ -8,7 +8,7 @@
 
 *An EV two-wheeler tyre whose tread is a molded barcode the scooter's motor reads, and whose grip the motor measures with an imperceptible torque ping before the rider brakes. Zero electronics in the tyre.*
 
-*Eurogrip TORQ Challenge 4.0 · Case Study 2* · naming: [BRAND.md](BRAND.md) · what's next: [ROADMAP.md](ROADMAP.md)
+*Eurogrip TORQ Challenge 4.0 · Case Study 2* · **[📦 Submission pack](SUBMISSION/README.md)** · naming: [BRAND.md](BRAND.md) · what's next: [ROADMAP.md](ROADMAP.md)
 
 ![License](https://img.shields.io/badge/license-MIT-FFC20E?style=flat-square&labelColor=0E1013)
 ![ANSYS](https://img.shields.io/badge/FEA-ANSYS%20MAPDL%202026%20R1-22C7E8?style=flat-square&labelColor=0E1013)
@@ -148,7 +148,7 @@ A full 3D 90/90-12 model in **ANSYS MAPDL**: rubber solids, embedded bias cord p
 | Claim | Full-tyre result | Verdict |
 |---|---|---|
 | Rolling resistance −18 % | −43 % hysteresis (tread + base) | ✅ conservative |
-| Crown −10 °C on a hub motor | 61 → 51 °C | ✅ confirmed |
+| Crown −10 °C on a hub motor | 61 → 51 °C (2.25 bar); **−7 °C at the recommended 2.0 bar** | ✅ confirmed |
 | Load index 54 → 58 | 14.0 mm at 2315 N vs 15.4 mm at 2080 N | ✅ supported |
 | Regen ÷ drive 0.80 → 1.00 | full tyre **0.92** → 1.00 | ✏️ corrected |
 | Tread life +20 % | **+14 %** | ✏️ corrected |
@@ -162,6 +162,23 @@ A full 3D 90/90-12 model in **ANSYS MAPDL**: rubber solids, embedded bias cord p
 - **Press-cure simulation:** Equa costs 10 % press capacity.
 - **Quarter-car and braking studies:** wet-regen slip −24 %.
 - **Equa Drum:** an endurance tester design (Ø1.7 m drum, 130 km/h, 3 kN, 11 kW) with calculations, STEP and a render.
+
+---
+
+## 🔬 Real-world data and a virtual rig
+
+**Real motor data.** Can a drive "feel" mechanical impacts through its own current? We tested the idea on real recordings from Paderborn University's PMSM test rig (bearing with genuine outer-ring damage vs healthy, 160 files, phase currents and vibration at 64 kHz), training on half the files and testing on the other half.
+
+| Signal | Test accuracy | Verdict |
+|---|---|---|
+| Vibration sensor | **99 %** | impacts obvious |
+| Motor current only | **76 %** (85–90 % under load, ~55 % unloaded) | weak, load-dependent |
+
+→ The accelerometer stays the primary Signature path (Equa Box, Signature Clip). Motor-only Signature is an experimental mode until Equa Lab measures it on a real tyre. [realdata/](torquetalk_prototype/realdata/README.md)
+
+**Virtual Equa Lab.** The rig's real firmware headers run in closed loop with simulated wheel, drum, FEA tyre and accelerometer physics. It reads worn tyre #3 in 2 s and calibrates Feel's grip table using the rig's own procedure. It also **found a real firmware bug**: one optimistic ping could allow full regen on a wet surface. Feel is now "quick to fear, slow to trust", and hard wet regen peaks at **3.2 % slip vs 7.25 %** without Feel. [hardware/virtual_lab/](torquetalk_prototype/hardware/virtual_lab/README.md)
+
+<div align="center"><img src="torquetalk_prototype/realdata/out/mcsa_paderborn.png" alt="Real motor-current study" width="760"></div>
 
 ---
 
@@ -188,7 +205,7 @@ A full 3D 90/90-12 model in **ANSYS MAPDL**: rubber solids, embedded bias cord p
 
 | Path | Contents |
 |---|---|
-| [`Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md`](Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md) | Full package: brainstorm, flagship (Section 0B), engineering, cost (₹920, +12%), compliance, ANSYS evidence, judge Q&A |
+| [`Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md`](Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md) | Full package: brainstorm, flagship (Section 0B), engineering, cost (₹930, +13.4%), compliance, ANSYS evidence, judge Q&A |
 | `Eurogrip_Equa_Slide.pptx` · `Video_Script_Equa.txt` | One slide (140 words, pastel liquid glass) and the 2-min script (268 words) |
 | [`torquetalk_prototype/ENGINEERING.md`](torquetalk_prototype/ENGINEERING.md) · `tyre_fea/` · `manufacturing/` · `vehicle/` · `machine/` | **Full-tyre ANSYS FEA**, mold tolerance + cure simulation, ride/braking dynamics, Equa Drum tester design |
 | [`BRAND.md`](BRAND.md) · [`ROADMAP.md`](ROADMAP.md) | Naming system and palette · everything left for the ultimate version, incl. new hardware |
@@ -203,7 +220,8 @@ A full 3D 90/90-12 model in **ANSYS MAPDL**: rubber solids, embedded bias cord p
 | [`torquetalk_prototype/dashboard/TorqueTalk_Live.html`](torquetalk_prototype/dashboard/TorqueTalk_Live.html) | Interactive offline demo |
 | [`torquetalk_prototype/torquetalk/sensorless.py`](torquetalk_prototype/torquetalk/sensorless.py) · `validate_sensorless.py` | **Sensorless Signature**: tyre read from the motor's v_q |
 | [`torquetalk_prototype/hardware/firmware_esp32/SignatureClip/`](torquetalk_prototype/hardware/firmware_esp32/SignatureClip) · [`hardware/signature_clip/`](torquetalk_prototype/hardware/signature_clip) | **Signature Clip**: BLE reader firmware, enclosure CAD, build guide |
-| [`torquetalk_prototype/app/`](torquetalk_prototype/app) | **Equa app**: Web Bluetooth phone app, with real-decoder demo replays |
+| [`torquetalk_prototype/app/`](torquetalk_prototype/app) | **Equa app**: liquid-glass Web Bluetooth phone app (Read · Passport · Feel · Clip), real-decoder demo replays |
+| [`torquetalk_prototype/realdata/`](torquetalk_prototype/realdata) · [`hardware/virtual_lab/`](torquetalk_prototype/hardware/virtual_lab) | **Real motor-current study** (Paderborn data) · **Virtual Equa Lab** firmware-in-the-loop twin |
 
 ---
 

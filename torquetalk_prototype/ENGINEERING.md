@@ -88,16 +88,26 @@ A 3D 90/90-12 model is generated in Python and solved by **ANSYS Mechanical APDL
 - **Sizing:** 7.5 kW was found too small. The shaft is Ø60 C45 (ASME code). The UCP212 bearings last about 220,000 h, and the first critical speed is 5.3× the maximum speed.
 - **Deliverables:** STEP assembly plus calculation sheet.
 
+## E. Real data and the virtual rig
+
+- **Real motor current** ([`realdata/`](realdata/README.md)): on Paderborn University's PMSM rig (real outer-ring bearing damage vs healthy, 160 files, train/test split by file), the vibration sensor separates the classes at **99 %**, motor current alone at **76 %**. Current reaches 85–90 % under load and is near chance unloaded. Consequence: the accelerometer is the primary Signature path, and motor-only Signature stays experimental.
+- **Virtual Equa Lab** ([`hardware/virtual_lab/`](hardware/virtual_lab/README.md)): a firmware-in-the-loop twin of the rig that runs the real headers.
+  - Signature reads a worn tyre in 2 s.
+  - The rig's ping table is calibrated virtually, using the rig's own procedure.
+  - Feel's wet grip error is 0.07.
+  - The twin found that a single noisy ping could allow full regen on wet. The fix is the "quick to fear, slow to trust" filter in `gripping.h`/`gripping.py`; cross-check still passing.
+  - Hard wet regen now peaks at **3.2 % slip vs 7.25 %** without Feel.
+
 ## Claims audit
 
 | Earlier claim | Status | Evidence |
 |---|---|---|
 | Rolling resistance −18 % | **Supported, conservative** | FE hysteresis −43 % (tread and base dominated); unmodelled losses dilute it |
-| Crown −10 °C | **Confirmed** | 61 → 51 °C on an EV hub motor |
+| Crown −10 °C | **Confirmed** | 61 → 51 °C on an EV hub motor at 2.25 bar; −7 °C at the recommended 2.0 bar (quoted on the slide) |
 | Load index 54 → 58 | **Supported** | Less deflection (14.0 vs 15.4 mm) at 11 % more load; cord static SF ≥ 15 |
 | Regen ÷ drive stiffness 0.80 → 1.00 | **Corrected** | 0.80 is block level; full tyre **0.92 → 1.00** |
 | Tread life +20 % | **Corrected to +14 %** | Friction energy −25 %, but a higher peak rib pressure |
-| ₹920 ex-factory (+12 %) | **Add about ₹8–10** | Cure −10 % press capacity |
+| ₹920 ex-factory (+12 %) | **Updated to ₹930 (+13.4 %)** | Cure −10 % press capacity; still under the 15 % guardrail |
 | (new) ride | **Mostly solved** | +18 % at 2.25 bar → **+6 % at the recommended 2.0 bar**, keeping LI 58, RR −33 %, crown −7 °C. Breaker width and sidewall can't close the last 6 % (swept); 2.8 kg less hub-motor unsprung mass would. Already better than a petrol scooter's 0.343. |
 
 ## Reproduce

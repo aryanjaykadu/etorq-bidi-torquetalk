@@ -16,6 +16,7 @@ struct PingTable { int n_speeds, n_mu; float speeds_kmh[MAX_SPEEDS]; float mu[MA
 class GripPing {
  public:
   float mu_est = 0.9f, mu_age = 99.f, last_R = 1.f; uint32_t pings = 0;
+  float rb_[3] = {1.f, 1.f, 1.f}; uint32_t nr_ = 0;     // last three ping ratios
 
   GripPing(const PingTable& tb, float radius, float mass = 200.f, float rear_share = 0.62f, float v_min = 4.f)
       : tb_(tb), r_(radius), m_(mass), share_(rear_share), vmin_(v_min) {}
@@ -48,7 +49,17 @@ class GripPing {
           const float dk = kp_ / (np_ ? np_ : 1) - kb_ / (nb_ ? nb_ : 1);
           const float expected = a_hat * PING_F;
           last_R = expected > 0 ? dk / expected : 1.f;
-          mu_est = muFromR(last_R, v);
+          // "quick to fear, slow to trust": a single low-grip ping acts at once; higher grip needs the
+          // median of the last three pings (rejects a lone optimistic outlier). R rises as grip falls.
+          rb_[nr_ % 3] = last_R; nr_++;
+          {
+            const int n = nr_ < 3 ? (int)nr_ : 3;
+            float med;
+            if (n == 1) med = rb_[0];
+            else if (n == 2) med = 0.5f * (rb_[0] + rb_[1]);
+            else { const float a = rb_[0], b = rb_[1], c = rb_[2]; med = fmaxf(fminf(a, b), fminf(fmaxf(a, b), c)); }
+            mu_est = muFromR(last_R > med ? last_R : med, v);
+          }
           mu_age = 0; pings++; st_ = IDLE; since_ = 0;
         }
         return 0;

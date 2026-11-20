@@ -1,4 +1,4 @@
-"""Animated GIF: same wet painted marking, strong regen — without vs with TorqueTalk (real simulation data)."""
+"""Animated GIF: same wet painted marking, strong regen — without vs with Equa Sense (Feel) (real simulation data)."""
 import math
 import sys
 from pathlib import Path
@@ -38,8 +38,8 @@ for s_ in axs.spines.values(): s_.set_color(GRID)
 axs.tick_params(colors=MUTED); axs.set_xlim(0, base["t"][n - 1]); axs.set_ylim(-3, 105)
 axs.set_ylabel("rear slip %", color=MUTED); axs.set_xlabel("time (s)", color=MUTED); axs.grid(color=GRID)
 fig.text(0.03, 0.95, "Wet painted marking (μ 0.25) + strong regen at 50 km/h", color=TXT, fontsize=16, fontweight="bold")
-lb, = axs.plot([], [], color=STEEL, lw=2.2, ls="--", label="no TorqueTalk")
-lt, = axs.plot([], [], color=YEL, lw=2.6, label="TorqueTalk")
+lb, = axs.plot([], [], color=STEEL, lw=2.2, ls="--", label="without Equa Sense")
+lt, = axs.plot([], [], color=YEL, lw=2.6, label="with Equa Sense (Feel)")
 axs.legend(loc="upper left", frameon=False, labelcolor=TXT, fontsize=11)
 
 
@@ -55,9 +55,9 @@ def frame(k):
     i = idx[k]
     axw.clear(); axw.set_xlim(0, 10); axw.set_ylim(0, 3.2); axw.axis("off")
     x = pos[i]
-    for lane_y, ang, label, col, locked in ((2.25, -ang_b[i], "Without TorqueTalk", STEEL,
+    for lane_y, ang, label, col, locked in ((2.25, -ang_b[i], "Without Equa Sense", STEEL,
                                              base["wheel_v"][i] < 0.2 * max(base["v"][i], 0.1) and base["v"][i] > 1),
-                                            (0.75, -ang_t[i], "With TorqueTalk", YEL, False)):
+                                            (0.75, -ang_t[i], "With Equa Sense · Feel", YEL, False)):
         axw.plot([0, 10], [lane_y - 0.62, lane_y - 0.62], color=GRID, lw=2)
         x0, x1 = 3.0 + (patch_from - x) * 0.25, 3.0 + (patch_to - x) * 0.25
         if x1 > 0 and x0 < 10:

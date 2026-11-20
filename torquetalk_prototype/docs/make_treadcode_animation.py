@@ -1,4 +1,4 @@
-"""Animated GIF: the motor reading a TreadCode as the wheel turns (real decoder on a simulated stream)."""
+"""Animated GIF: the motor reading a Signature as the wheel turns (real decoder on a simulated stream)."""
 import sys
 from pathlib import Path
 
@@ -33,7 +33,7 @@ for c in cuts:
     frames.append((p.copy(), scores, r))
 
 fig = plt.figure(figsize=(10, 5.6), facecolor=BG)
-fig.text(0.03, 0.94, "TreadCode™: the motor reads the tyre's barcode as the wheel turns", fontsize=15, fontweight="bold", color=TXT)
+fig.text(0.03, 0.94, "Signature: the motor reads the tyre's barcode as the wheel turns", fontsize=15, fontweight="bold", color=TXT)
 ax1 = fig.add_axes([0.06, 0.55, 0.9, 0.3], facecolor=CARD)
 ax2 = fig.add_axes([0.06, 0.1, 0.62, 0.32], facecolor=CARD)
 for ax in (ax1, ax2):
@@ -62,7 +62,7 @@ def draw(k):
     ax2.set_ylabel("match", color=MUTED); ax2.tick_params(colors=MUTED)
     if r["margin"] >= 0.08 and r["wear_margin"] >= 0.03:
         status.set_text(f"Tyre #{r['id']} · {'new tread' if r['wear_stage'] == 0 else '≥50 % worn'}"); status.set_color(YEL)
-        sub.set_text(f"genuine E-TORQ · margin {r['margin']:.2f}\nzero electronics in the tyre")
+        sub.set_text(f"genuine Equa · margin {r['margin']:.2f}\nzero electronics in the tyre")
     else:
         status.set_text("reading…"); status.set_color(MUTED)
         sub.set_text(f"margin {max(r['margin'], 0):.2f} (needs 0.08)\nroad noise averaging away")

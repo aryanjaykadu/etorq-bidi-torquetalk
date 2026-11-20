@@ -2,7 +2,7 @@
  "ping_table": "pingtable_virtual.h (virtual calibration)",
  "tyre": "codebook #3, 50 % worn",
  "runs": {
-  "feel_on": {"feel": true, "signature_lock_s": 2.00, "signature_id": 3, "signature_wear": 1, "mu_err_dry": 0.375, "mu_err_wet": 0.093, "pings": 55, "wet_regen_peak_slip_pct": 7.25},
+  "feel_on": {"feel": true, "signature_lock_s": 2.00, "signature_id": 3, "signature_wear": 1, "mu_err_dry": 0.417, "mu_err_wet": 0.071, "pings": 55, "wet_regen_peak_slip_pct": 3.22},
   "feel_off": {"feel": false, "signature_lock_s": 2.00, "signature_id": 3, "signature_wear": 1, "mu_err_dry": -1.000, "mu_err_wet": -1.000, "pings": 0, "wet_regen_peak_slip_pct": 7.25}
  }
 }

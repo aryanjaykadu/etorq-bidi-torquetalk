@@ -285,5 +285,5 @@
  "ping_peak_accel_g": 0.094,
  "cruise_speed_ripple_kmh": 0.191,
  "probe": "\u00b10.15\u00b7Fz doublet, 60 ms + 60 ms, every 0.5 s while cruising",
- "runtime_s": 6.9
+ "runtime_s": 4.8
 }

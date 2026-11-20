@@ -6,11 +6,13 @@ Where the project really stands, and everything left to turn a validated design 
 
 | Done and verified | Not done |
 |---|---|
-| Tyre design: CoolCore, Balance Tread, Spine, cost (₹920) and compliance mapping | No tyre has been molded or tested |
+| Tyre design: CoolCore, Balance Tread, Spine, cost (₹930) and compliance mapping | No tyre has been molded or tested |
 | ANSYS tread-block study (46 solves): regen ÷ drive stiffness 0.80 → 1.00 | Only a static block model; no rolling-tyre FEA |
 | Signature and Feel: simulated, ported to C++ and Rust, cross-checked against Python | All sensor data is synthetic; no real rubber, motor or road data yet |
 | Equa Lab rig: CAD, printable parts, molds, BOM, firmware that compiles | Rig not built, so nothing measured yet |
 | Slide, script, package, animations, README | No prior-art search, no trademark clearance |
+| Real motor-current study (Paderborn data): current 76 % vs vibration 99 % | No data from a real hub motor with a tyre yet |
+| Virtual Equa Lab: firmware-in-the-loop, virtual ping-table calibration, Feel filter fix | Physical rig calibration still needed |
 | **Sensorless Signature** (read from motor v_q): simulated, C++ port cross-checked, running on Equa Lab firmware | The real motor signal-to-noise is unknown (estimate −15 to −30 dB; it works down to about −10 to −15 dB) |
 | **Signature Clip** (BLE reader) firmware + enclosure CAD, and the **Equa app** with demo replays | Clip not built; app's Bluetooth path not tested against real hardware |
 

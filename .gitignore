@@ -42,3 +42,6 @@ torquetalk_prototype/vehicle/out_test/
 
 # third-party datasets (download separately, see torquetalk_prototype/realdata/README.md)
 torquetalk_prototype/datasets/
+
+# video build scratch
+tools/_video_work/

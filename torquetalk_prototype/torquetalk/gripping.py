@@ -118,7 +118,11 @@ class GripPing:
                 dk = self.k_plus / max(self.n_plus, 1) - self.k_base / max(self.n_base, 1)
                 expected = a_hat * PING_F
                 self.last_R = dk / expected if expected > 0 else 1.0
-                self.mu_est = self._mu_from_R(self.last_R, v)
+                # "quick to fear, slow to trust": a single low-grip ping acts at once; higher grip needs the
+                # median of the last three pings (rejects a lone optimistic outlier). R rises as grip falls.
+                self.recent = (getattr(self, "recent", []) + [self.last_R])[-3:]
+                med = sorted(self.recent)[len(self.recent) // 2] if len(self.recent) != 2 else sum(self.recent) / 2
+                self.mu_est = self._mu_from_R(max(self.last_R, med), v)
                 self.mu_age = 0.0
                 self.pings += 1
                 self.history.append(self.last_R)
