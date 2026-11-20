@@ -67,6 +67,8 @@ class TyreModel:
     d_rated: float = 19.0               # step 5 road travel beyond the initial gap (mm)
     shear: float = 2.0                  # step 4 road shear along x (mm)
     substeps: int = 30
+    breaker_phi: float = 55.0           # breaker extends from the crown centre to this meridian angle (deg)
+    sidewall_scale: float = 1.0         # sidewall compound modulus scale (softer sidewall < 1)
     phi_b: float = field(init=False)
     r0: float = field(init=False)
 
@@ -137,7 +139,7 @@ class TyreModel:
                 pm = 0.5 * (phis[i] + phis[i + 1])
                 q = lambda l: [nid(i, l, j), nid(i + 1, l, j), nid(i + 1, l, j + 1), nid(i, l, j + 1)]
                 shells.append((q(0), 100 + i))      # cords on the inner surface: pressure acts on cord-backed nodes
-                if STRUCTURES[self.structure]["breaker"] and pm < 55:
+                if STRUCTURES[self.structure]["breaker"] and pm < self.breaker_phi:
                     shells.append((q(2), 200 + i))
         sections = {}
         for i in range(self.n_s):
@@ -177,7 +179,7 @@ class TyreModel:
         w("ET,3,CONTA174\nKEYOPT,3,2,0\nKEYOPT,3,9,0\nKEYOPT,3,10,2\nET,4,TARGE170")
         for k, mid in MAT_IDS.items():
             rb = RUBBERS[{"base": "base_std", "tread": "tread_cb"}.get(k, k)]
-            s = NTG if k == "tread" else 1.0
+            s = NTG if k == "tread" else (self.sidewall_scale if k == "sidewall" else 1.0)
             w(f"TB,HYPE,{mid},,2,MOONEY\nTBDATA,1,{rb.c10 * s:.5f},{rb.c01 * s:.5f},0.001")
         pm = {}
         for k, (pname, ply) in enumerate(PLIES.items()):

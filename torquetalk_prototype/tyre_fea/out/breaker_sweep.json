@@ -1,0 +1,100 @@
+{
+ "pressure_bar": 2.0,
+ "baseline_dyn_load": 0.3088479702860548,
+ "deflection_limit_mm": 15.401736729725712,
+ "variants": [
+  {
+   "variant": "press_spine_200",
+   "breaker_half_angle_deg": 55.0,
+   "breaker_width_mm": 67.17046763169732,
+   "sidewall_modulus": 1.0,
+   "k_t": 178.18936689364583,
+   "dyn_load": 0.3284357295422083,
+   "dyn_vs_baseline_pct": 6.342201063523678,
+   "ride_acc": 2.677066090215902,
+   "rated_defl_mm": 14.249797322902502,
+   "load_ok": true,
+   "max_load_N": 2280.398,
+   "RR_vs_baseline_pct": -33.33039017280104,
+   "crown_C": 54.087357499999996,
+   "cord_SF_rated": {
+    "carcass": 15.650194369910869,
+    "breaker": 56.307690053705535
+   }
+  },
+  {
+   "variant": "brk45",
+   "breaker_half_angle_deg": 45.0,
+   "breaker_width_mm": 57.9827560572969,
+   "sidewall_modulus": 1.0,
+   "k_t": 189.18106339561683,
+   "dyn_load": 0.34225922816538273,
+   "dyn_vs_baseline_pct": 10.818027344774972,
+   "ride_acc": 2.739599965354498,
+   "rated_defl_mm": 14.651129924411412,
+   "load_ok": true,
+   "max_load_N": 2255.666,
+   "RR_vs_baseline_pct": -36.57553426773724,
+   "crown_C": 52.75570999999999,
+   "cord_SF_rated": {
+    "carcass": 15.464308479269075,
+    "breaker": 63.733701628135094
+   }
+  },
+  {
+   "variant": "brk35",
+   "breaker_half_angle_deg": 35.0,
+   "breaker_width_mm": 47.03326778078578,
+   "sidewall_modulus": 1.0,
+   "k_t": 192.97633667054478,
+   "dyn_load": 0.3470374944517259,
+   "dyn_vs_baseline_pct": 12.365153033157373,
+   "ride_acc": 2.7608227090951614,
+   "rated_defl_mm": 14.790840982948833,
+   "load_ok": true,
+   "max_load_N": 2282.572,
+   "RR_vs_baseline_pct": -36.41290502942418,
+   "crown_C": 52.647345,
+   "cord_SF_rated": {
+    "carcass": 15.337979369997091,
+    "breaker": 63.89798797171166
+   }
+  },
+  {
+   "variant": "sw75",
+   "breaker_half_angle_deg": 55.0,
+   "breaker_width_mm": 67.17046763169732,
+   "sidewall_modulus": 0.75,
+   "k_t": 179.78956190866782,
+   "dyn_load": 0.33044654426553655,
+   "dyn_vs_baseline_pct": 6.993270494695869,
+   "ride_acc": 2.6862713746519664,
+   "rated_defl_mm": 14.489701263722756,
+   "load_ok": true,
+   "max_load_N": 2322.626,
+   "RR_vs_baseline_pct": -35.67887112868638,
+   "crown_C": 53.468195,
+   "cord_SF_rated": {
+    "carcass": 13.265744987681305,
+    "breaker": 57.94096919249365
+   }
+  },
+  {
+   "variant": "brk45_sw75",
+   "breaker_half_angle_deg": 45.0,
+   "breaker_width_mm": 57.9827560572969,
+   "sidewall_modulus": 0.75,
+   "k_t": 189.45666092460257,
+   "dyn_load": 0.34260612968422127,
+   "dyn_vs_baseline_pct": 10.930348471093932,
+   "ride_acc": 2.7411473207295725,
+   "rated_defl_mm": NaN,
+   "load_ok": false,
+   "max_load_N": 2237.414,
+   "RR_vs_baseline_pct": -37.40043739959379,
+   "crown_C": 52.5939525,
+   "cord_SF_rated": {}
+  }
+ ],
+ "recommended": "press_spine_200"
+}

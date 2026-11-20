@@ -1,0 +1,24 @@
+{
+ "baseline_tyre_hub_EV": {
+  "acc": 2.5852993529179242,
+  "dyn_load": 0.3088479702860548
+ },
+ "equa_2bar_stock_shock": {
+  "acc": 2.677066090215902,
+  "dyn_load": 0.3284357295422083,
+  "vs_baseline_pct": 6.342201063523678
+ },
+ "best_shock_retune": {
+  "spring_N_per_m": 20000.0,
+  "damper_Ns_per_m": 1400.0,
+  "acc": 2.6242030668935974,
+  "dyn_load": 0.32701961909122534,
+  "closes_gap": false
+ },
+ "unsprung_mass_to_match_baseline_kg": 10.0,
+ "unsprung_saving_needed_kg": 6.0,
+ "petrol_scooter_on_normal_tyre": {
+  "acc": 2.7454657238357054,
+  "dyn_load": 0.34260323443699187
+ }
+}

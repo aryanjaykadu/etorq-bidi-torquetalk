@@ -126,7 +126,7 @@ def dissipation_snap(r: dict, E: np.ndarray, compound: str, temps: dict | None =
             de2 = float((amp_n ** 2).sum() + 2 * (amp_s ** 2).sum())
             key = {"tread": cset["tread"], "base": cset["base"]}.get(mat, mat)
             rb = RUBBERS[key]
-            G = rb.G * (NTG if mat == "tread" else 1.0)
+            G = rb.G * (NTG if mat == "tread" else (getattr(r["model"], "sidewall_scale", 1.0) if mat == "sidewall" else 1.0))
             T = temps.get((int(i), int(l)), 60.0) if temps else 60.0
             v = float(vol[sel].sum())
             out[(int(i), int(l))] = {"mat": mat, "rubber": key, "E_rev": math.pi * rb.tan_d(T) * G * de2 * v,

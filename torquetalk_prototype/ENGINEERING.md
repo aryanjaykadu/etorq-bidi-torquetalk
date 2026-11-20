@@ -61,7 +61,19 @@ A 3D 90/90-12 model is generated in Python and solved by **ANSYS Mechanical APDL
   | Rolling resistance vs baseline | −43 % | **−33 %** | −31 % | −25 % |
   | Crown temperature, hub motor | 51 °C | **54 °C** | 55 °C | 56 °C |
 
-  Below 2.0 bar the vertical stiffness stops falling (174–178 N/mm), because the breaker structure sets the floor. Closing the last +6 % needs a structural change, such as a narrower breaker or a softer sidewall compound, not a lower pressure.
+  Below 2.0 bar the vertical stiffness stops falling (174–178 N/mm), because the breaker structure sets the floor.
+
+- **Structure sweep at 2.0 bar** ([`tyre_fea/breaker_sweep.py`](tyre_fea/breaker_sweep.py), four more ANSYS solves): neither structural lever closes the last 6 %.
+  - A **narrower breaker** (58 or 47 mm instead of 67 mm) makes the ride *worse* (+11 %, +12 %). The crown gets rounder and stiffer near the working load, and load capacity drops.
+  - A **25 % softer sidewall compound** changes vertical stiffness by only about 1.5 % (chord stiffness 186 → 183 N/mm). At a 75 °C hub-motor rim, the cords and the air carry the load, not the sidewall rubber.
+  - **Verdict: keep the 67 mm breaker.** The remaining +6 % is the price of the aramid breaker carrying load index 58.
+
+  ![Structure sweep](tyre_fea/out/breaker_sweep.png)
+
+- **Vehicle-level closure** ([`vehicle/ride_closure.py`](vehicle/ride_closure.py)):
+  - A **rear-shock retune can't close it:** the best spring/damper (20 kN/m, 1400 Ns/m) reaches 0.327 vs 0.309, though it brings comfort to within 1.5 % of the baseline.
+  - **Unsprung mass is the real lever:** cutting **6 kg** from the hub-motor wheel (16 → 10 kg) matches the baseline exactly. That's a target for the OEM's motor and rim, not for the tyre.
+  - **Perspective:** an EV on Equa at 2.0 bar (0.328) already holds rough roads **better than a petrol scooter on its normal tyre (0.343)**, whose engine is part of the swinging arm.
 
   ![Pressure sweep](tyre_fea/out/pressure_sweep.png)
 - **Hub motors are not the worst case:** a petrol scooter's engine-swingarm unit (22 kg unsprung) is heavier than a hub-motor wheel (16 kg).
@@ -86,7 +98,7 @@ A 3D 90/90-12 model is generated in Python and solved by **ANSYS Mechanical APDL
 | Regen ÷ drive stiffness 0.80 → 1.00 | **Corrected** | 0.80 is block level; full tyre **0.92 → 1.00** |
 | Tread life +20 % | **Corrected to +14 %** | Friction energy −25 %, but a higher peak rib pressure |
 | ₹920 ex-factory (+12 %) | **Add about ₹8–10** | Cure −10 % press capacity |
-| (new) ride | **Mostly solved** | +18 % at 2.25 bar → **+6 % at the recommended 2.0 bar**, keeping LI 58, RR −33 %, crown −7 °C |
+| (new) ride | **Mostly solved** | +18 % at 2.25 bar → **+6 % at the recommended 2.0 bar**, keeping LI 58, RR −33 %, crown −7 °C. Breaker width and sidewall can't close the last 6 % (swept); 6 kg less hub-motor unsprung mass would. Already better than a petrol scooter's 0.343. |
 
 ## Reproduce
 
@@ -95,6 +107,8 @@ cd torquetalk_prototype
 python -m tyre_fea.materials
 python -m tyre_fea.run_all
 python -m tyre_fea.pressure_sweep
+python -m tyre_fea.breaker_sweep
+python vehicle/ride_closure.py
 python manufacturing/signature_tolerance.py
 python manufacturing/cure.py
 python vehicle/dynamics.py
