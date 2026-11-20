@@ -52,7 +52,18 @@ A 3D 90/90-12 model is generated in Python and solved by **ANSYS Mechanical APDL
 ![Ride](vehicle/out/dynamics.png)
 
 - **Wet regen:** at 0.15 g regen on a wet painted line, rear slip is **3.18 % → 2.43 % (−24 %)**. This is the Balance Tread benefit at full-tyre level.
-- **Ride is a real trade-off:** Spine's stiffer carcass raises the dynamic tyre load on an ISO 8608 class C road from 0.31 to 0.37 of static with a hub motor, and sprung acceleration by +10 %. **Mitigation:** Equa has 11 % spare load capacity, so it can run a lower recommended pressure and recover vertical stiffness. That's the next FEA sweep.
+- **Ride trade-off, mostly solved by pressure:** at 2.25 bar, Spine's stiffer carcass raises the dynamic tyre load on an ISO 8608 class C road from 0.31 to 0.37 of static (+18 %). An inflation-pressure sweep ([`tyre_fea/pressure_sweep.py`](tyre_fea/pressure_sweep.py), three more ANSYS solves) gives a **recommended rear pressure of 2.0 bar**:
+
+  | Equa rear pressure | 2.25 bar | **2.0 bar** | 1.9 bar | 1.75 bar |
+  |---|---|---|---|---|
+  | Dynamic tyre load (baseline 0.309) | 0.365 (+18 %) | **0.328 (+6 %)** | 0.329 | 0.324 |
+  | Deflection at 2315 N (limit = baseline's 15.4 mm at 2080 N) | 14.0 | **14.3 ✓** | 14.8 ✓ | 15.5 ✗ |
+  | Rolling resistance vs baseline | −43 % | **−33 %** | −31 % | −25 % |
+  | Crown temperature, hub motor | 51 °C | **54 °C** | 55 °C | 56 °C |
+
+  Below 2.0 bar the vertical stiffness stops falling (174–178 N/mm), because the breaker structure sets the floor. Closing the last +6 % needs a structural change, such as a narrower breaker or a softer sidewall compound, not a lower pressure.
+
+  ![Pressure sweep](tyre_fea/out/pressure_sweep.png)
 - **Hub motors are not the worst case:** a petrol scooter's engine-swingarm unit (22 kg unsprung) is heavier than a hub-motor wheel (16 kg).
 - **Stopping distances:** unchanged (25 m rear-only dry from 50 km/h, 3.8 m/s² MFDD), because they are grip-limited.
 - **Not done:** weave and wobble need a multibody motorcycle model.
@@ -75,7 +86,7 @@ A 3D 90/90-12 model is generated in Python and solved by **ANSYS Mechanical APDL
 | Regen ÷ drive stiffness 0.80 → 1.00 | **Corrected** | 0.80 is block level; full tyre **0.92 → 1.00** |
 | Tread life +20 % | **Corrected to +14 %** | Friction energy −25 %, but a higher peak rib pressure |
 | ₹920 ex-factory (+12 %) | **Add about ₹8–10** | Cure −10 % press capacity |
-| (new) ride | **Trade-off found** | Dynamic load +18 % on rough roads; lower pressure to be studied |
+| (new) ride | **Mostly solved** | +18 % at 2.25 bar → **+6 % at the recommended 2.0 bar**, keeping LI 58, RR −33 %, crown −7 °C |
 
 ## Reproduce
 
@@ -83,6 +94,7 @@ A 3D 90/90-12 model is generated in Python and solved by **ANSYS Mechanical APDL
 cd torquetalk_prototype
 python -m tyre_fea.materials
 python -m tyre_fea.run_all
+python -m tyre_fea.pressure_sweep
 python manufacturing/signature_tolerance.py
 python manufacturing/cure.py
 python vehicle/dynamics.py

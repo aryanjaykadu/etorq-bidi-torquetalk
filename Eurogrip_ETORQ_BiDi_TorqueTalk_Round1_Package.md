@@ -333,7 +333,7 @@ A full 3D tyre model (ANSYS MAPDL: rubber solids, embedded bias cord plies, cont
 | Regen/drive 0.80 → 1.00 | full tyre 0.92 → 1.00 (carcass in series dilutes the block effect) | corrected |
 | Tread life +20% | +14% | corrected |
 | ₹920 ex-factory | silica cure slows the press 10% → about +₹8–10 | to add |
-| Ride (new) | stiffer carcass: +18% dynamic tyre load on rough roads | trade-off; lower pressure to study |
+| Ride (new) | stiffer carcass: +18% dynamic tyre load at 2.25 bar → +6% at the recommended **2.0 bar** rear (LI 58 kept, RR −33%, crown −7 °C) | mostly solved |
 
 Signature mold spec: pitch ±0.5 mm, shrink non-uniformity ≤ 1%. Endurance tester (Equa Drum) designed: Ø1.7 m drum, 130 km/h, 3 kN, 11 kW.
 

@@ -200,6 +200,7 @@
    101,
    47
   ],
-  "note": "slip_stiffness_norm_new (14.0) stays the software default until Equa Lab measures it"
+  "note": "slip_stiffness_norm_new (14.0) stays the software default until Equa Lab measures it",
+  "recommended_rear_pressure_bar": 2.0
  }
 }

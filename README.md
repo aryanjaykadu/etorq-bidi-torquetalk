@@ -152,7 +152,7 @@ A full 3D 90/90-12 model in **ANSYS MAPDL**: rubber solids, embedded bias cord p
 | Load index 54 → 58 | 14.0 mm at 2315 N vs 15.4 mm at 2080 N | ✅ supported |
 | Regen ÷ drive 0.80 → 1.00 | full tyre **0.92** → 1.00 | ✏️ corrected |
 | Tread life +20 % | **+14 %** | ✏️ corrected |
-| Ride (new) | stiffer carcass, +18 % dynamic tyre load on rough roads | ⚠️ trade-off to tune |
+| Ride (new) | stiffer carcass: +18 % dynamic tyre load at 2.25 bar → **+6 % at the recommended 2.0 bar** (LI 58 kept, RR −33 %) | ✅ mostly solved |
 
 <div align="center"><img src="torquetalk_prototype/tyre_fea/out/A_full_tyre.png" alt="Full-tyre FEA" width="760"><br>
 <img src="torquetalk_prototype/tyre_fea/out/A_thermal.png" alt="Thermal" width="760"></div>
