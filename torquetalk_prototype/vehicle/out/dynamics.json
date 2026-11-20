@@ -1,0 +1,94 @@
+{
+ "C1_ride": {
+  "baseline | ICE scooter (engine-swingarm unit) | ISO B": {
+   "rms_accel_ms2": 1.373,
+   "dyn_load_ratio": 0.171,
+   "wheel_hop_Hz": 14.7
+  },
+  "baseline | ICE scooter (engine-swingarm unit) | ISO C": {
+   "rms_accel_ms2": 2.745,
+   "dyn_load_ratio": 0.343,
+   "wheel_hop_Hz": 14.7
+  },
+  "baseline | EV hub motor (motor + wheel + arm share) | ISO B": {
+   "rms_accel_ms2": 1.293,
+   "dyn_load_ratio": 0.154,
+   "wheel_hop_Hz": 17.3
+  },
+  "baseline | EV hub motor (motor + wheel + arm share) | ISO C": {
+   "rms_accel_ms2": 2.585,
+   "dyn_load_ratio": 0.309,
+   "wheel_hop_Hz": 17.3
+  },
+  "baseline | EV mid-drive (light wheel) | ISO B": {
+   "rms_accel_ms2": 1.2,
+   "dyn_load_ratio": 0.132,
+   "wheel_hop_Hz": 23.0
+  },
+  "baseline | EV mid-drive (light wheel) | ISO C": {
+   "rms_accel_ms2": 2.401,
+   "dyn_load_ratio": 0.264,
+   "wheel_hop_Hz": 23.0
+  },
+  "spine | ICE scooter (engine-swingarm unit) | ISO B": {
+   "rms_accel_ms2": 1.509,
+   "dyn_load_ratio": 0.206,
+   "wheel_hop_Hz": 16.4
+  },
+  "spine | ICE scooter (engine-swingarm unit) | ISO C": {
+   "rms_accel_ms2": 3.018,
+   "dyn_load_ratio": 0.411,
+   "wheel_hop_Hz": 16.4
+  },
+  "spine | EV hub motor (motor + wheel + arm share) | ISO B": {
+   "rms_accel_ms2": 1.419,
+   "dyn_load_ratio": 0.182,
+   "wheel_hop_Hz": 19.2
+  },
+  "spine | EV hub motor (motor + wheel + arm share) | ISO C": {
+   "rms_accel_ms2": 2.839,
+   "dyn_load_ratio": 0.365,
+   "wheel_hop_Hz": 19.2
+  },
+  "spine | EV mid-drive (light wheel) | ISO B": {
+   "rms_accel_ms2": 1.311,
+   "dyn_load_ratio": 0.15,
+   "wheel_hop_Hz": 25.6
+  },
+  "spine | EV mid-drive (light wheel) | ISO C": {
+   "rms_accel_ms2": 2.621,
+   "dyn_load_ratio": 0.3,
+   "wheel_hop_Hz": 25.6
+  }
+ },
+ "C2_braking": {
+  "baseline (directional tread) | dry": {
+   "rear_only_stop_m": 25.2,
+   "rear_only_mfdd_ms2": 3.83,
+   "combined_stop_m": 10.9,
+   "regen_0.15g_slip_pct": 2.75,
+   "regen_over_drive_stiffness": 0.915
+  },
+  "baseline (directional tread) | wet painted line": {
+   "rear_only_stop_m": 43.3,
+   "rear_only_mfdd_ms2": 2.23,
+   "combined_stop_m": 21.8,
+   "regen_0.15g_slip_pct": 3.18,
+   "regen_over_drive_stiffness": 0.915
+  },
+  "spine (balance tread) | dry": {
+   "rear_only_stop_m": 25.1,
+   "rear_only_mfdd_ms2": 3.84,
+   "combined_stop_m": 10.9,
+   "regen_0.15g_slip_pct": 2.1,
+   "regen_over_drive_stiffness": 1.0
+  },
+  "spine (balance tread) | wet painted line": {
+   "rear_only_stop_m": 43.3,
+   "rear_only_mfdd_ms2": 2.23,
+   "combined_stop_m": 21.8,
+   "regen_0.15g_slip_pct": 2.43,
+   "regen_over_drive_stiffness": 1.0
+  }
+ }
+}

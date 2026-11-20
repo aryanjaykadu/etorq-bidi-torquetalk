@@ -1,0 +1,131 @@
+stretch 0.0% sigma 0.0 mm: read 1.00  margin 0.304
+stretch 0.0% sigma 0.25 mm: read 1.00  margin 0.311
+stretch 0.0% sigma 0.5 mm: read 1.00  margin 0.308
+stretch 0.0% sigma 1.0 mm: read 1.00  margin 0.304
+stretch 0.0% sigma 1.5 mm: read 1.00  margin 0.278
+stretch 0.0% sigma 2.0 mm: read 1.00  margin 0.256
+stretch 0.0% sigma 3.0 mm: read 1.00  margin 0.194
+stretch 1.0% sigma 0.0 mm: read 1.00  margin 0.258
+stretch 1.0% sigma 0.25 mm: read 1.00  margin 0.273
+stretch 1.0% sigma 0.5 mm: read 1.00  margin 0.271
+stretch 1.0% sigma 1.0 mm: read 1.00  margin 0.249
+stretch 1.0% sigma 1.5 mm: read 1.00  margin 0.246
+stretch 1.0% sigma 2.0 mm: read 1.00  margin 0.227
+stretch 1.0% sigma 3.0 mm: read 1.00  margin 0.210
+stretch 2.0% sigma 0.0 mm: read 1.00  margin 0.164
+stretch 2.0% sigma 0.25 mm: read 1.00  margin 0.174
+stretch 2.0% sigma 0.5 mm: read 1.00  margin 0.169
+stretch 2.0% sigma 1.0 mm: read 1.00  margin 0.144
+stretch 2.0% sigma 1.5 mm: read 1.00  margin 0.155
+stretch 2.0% sigma 2.0 mm: read 0.88  margin 0.136
+stretch 2.0% sigma 3.0 mm: read 0.75  margin 0.116
+stretch 4.0% sigma 0.0 mm: read 0.00  margin 0.014
+stretch 4.0% sigma 0.25 mm: read 0.00  margin 0.023
+stretch 4.0% sigma 0.5 mm: read 0.00  margin 0.030
+stretch 4.0% sigma 1.0 mm: read 0.00  margin 0.028
+stretch 4.0% sigma 1.5 mm: read 0.00  margin 0.038
+stretch 4.0% sigma 2.0 mm: read 0.00  margin 0.032
+stretch 4.0% sigma 3.0 mm: read 0.00  margin 0.026
+{
+ "read_rate": [
+  [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.875,
+   0.75
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "mean_margin": [
+  [
+   0.304,
+   0.311,
+   0.308,
+   0.304,
+   0.278,
+   0.256,
+   0.194
+  ],
+  [
+   0.258,
+   0.273,
+   0.271,
+   0.249,
+   0.246,
+   0.227,
+   0.21
+  ],
+  [
+   0.164,
+   0.174,
+   0.169,
+   0.144,
+   0.155,
+   0.136,
+   0.116
+  ],
+  [
+   0.014,
+   0.023,
+   0.03,
+   0.028,
+   0.038,
+   0.032,
+   0.026
+  ]
+ ],
+ "sigmas_mm": [
+  0.0,
+  0.25,
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  3.0
+ ],
+ "stretch_pct": [
+  0.0,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "wrong_reads_accepted": 3,
+ "max_sigma_mm_with_100pct": {
+  "0.0%": 3.0,
+  "1.0%": 3.0,
+  "2.0%": 1.5,
+  "4.0%": null
+ },
+ "uniform_shrinkage": "no effect (angle domain)",
+ "trials": 8,
+ "read_time_s": 16
+}

@@ -34,9 +34,13 @@ Where the project really stands, and everything left to turn a validated design 
 
 ## Phase 3: engineering depth
 
-9. **Rolling-tyre FEA** (Abaqus Standard/Explicit or ANSYS with a steady-state rolling setup) to get the full-tyre launch vs regen footprint, not just one block.
-10. **Thermal-mechanical FEA** for the CoolCore crown: hub-motor heat plus hysteresis.
-11. **Compound lab**: Mooney, RPA and DMA (tan δ at 0 °C and 60 °C) on the rice-husk silica blend; abrasion (DIN 53516).
+9. **Full-tyre FEA** (built: `tyre_fea/`, [ENGINEERING.md](torquetalk_prototype/ENGINEERING.md)). Inflation, footprint, rolling resistance, thermal, force–slip and wear are done for baseline and Equa. **Next:**
+   - a **pressure sweep** to win back ride comfort (Equa has spare load capacity);
+   - a mesh-convergence study on slip stiffness (10–15 across meshes);
+   - true steady-state rolling (Abaqus *STEADY STATE TRANSPORT).
+10. **Thermal FEA** (built): crown 61 → 51 °C on a hub-motor rim. **Next:** validate with a thermocouple tyre on Equa Drum.
+10b. **Multibody weave/wobble** model of the scooter with the FEA tyre (lateral and camber stiffness still to compute).
+11. **Compound lab**: Mooney, RPA and DMA (tan δ at 0 °C and 60 °C) on the rice-husk silica blend; abrasion (DIN 53516). These replace the literature data in `tyre_fea/materials.py`, and the rheometer t90 replaces the values in `manufacturing/cure.py`. The cure needs a package or mold-temperature trial, because the surface reaches 3.7× t90.
 12. **Signature robustness**: codebook size vs speed range, retreads, stones in grooves, mixed-tyre fleets.
 
 ## Phase 4: product and business
@@ -61,6 +65,7 @@ Where the project really stands, and everything left to turn a validated design 
 | **Equa Lab** (designed, ready) | Signature and Feel on real rubber | ₹12–15k |
 | **Instrumented wheel**: a scooter wheel with a strain-gauge hub and IMU, logging to SD | Real road data for Signature and Feel | ₹8–10k |
 | **Mini force & moment rig**: a load cell + slip-angle stage on the Equa Lab drum | Measures the slip curve directly, to calibrate Feel | ₹6–8k |
+| **Equa Drum** (designed: `machine/`): Ø1.7 m endurance drum, 130 km/h, 3 kN | ECE R75-style endurance, plus the thermal FEA check | ₹6–9 lakh (fabricated) |
 | **Tread-block shear tester**: a linear actuator + load cell on cast blocks | Checks the ANSYS 0.80 → 1.00 result physically | ₹5–7k |
 | **Signature Clip** (designed, firmware compiles): XIAO ESP32-S3 + ADXL345 + rim magnet, BLE to the Equa app | A demo any judge can hold: clip it on, read the tyre | ₹1.4k |
 | **Wet-regen demo track**: a short treadmill belt with a "painted line" wet section | Live side-by-side: locked wheel vs Feel-protected wheel | ₹10k+ |

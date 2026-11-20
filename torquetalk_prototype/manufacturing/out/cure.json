@@ -1,0 +1,59 @@
+{
+ "cases": {
+  "ICE baseline (CB tread, no breaker)": {
+   "press_min": 7.18,
+   "teq_core": 8.25,
+   "teq_surface": 25.2,
+   "overcure_ratio_surface": 3.36,
+   "need": 8.25,
+   "thickness_mm": 12.2,
+   "compound": "CB tread (ICE baseline)"
+  },
+  "Equa (CoolCore + Spine breaker)": {
+   "press_min": 9.22,
+   "teq_core": 9.9,
+   "teq_surface": 32.77,
+   "overcure_ratio_surface": 3.64,
+   "need": 9.9,
+   "thickness_mm": 13.8,
+   "compound": "CoolCore silica tread (silica slows sulfur cure; DPG-boosted)"
+  },
+  "bead, baseline compound": {
+   "press_min": 8.26,
+   "teq_core": 8.25,
+   "teq_surface": 28.6,
+   "overcure_ratio_surface": 3.81,
+   "need": 8.25,
+   "thickness_mm": 14.0,
+   "compound": "CB tread (ICE baseline)"
+  },
+  "bead, CoolCore line": {
+   "press_min": 9.35,
+   "teq_core": 9.9,
+   "teq_surface": 33.2,
+   "overcure_ratio_surface": 3.69,
+   "need": 9.9,
+   "thickness_mm": 14.0,
+   "compound": "CoolCore silica tread (silica slows sulfur cure; DPG-boosted)"
+  }
+ },
+ "governing_press_min": {
+  "baseline": 8.26,
+  "equa": 9.35
+ },
+ "tyres_per_press_day": {
+  "baseline": 295,
+  "equa": 265
+ },
+ "capacity_change_pct": -10.0,
+ "curing_cost_note": "curing ~8-10 % of conversion cost; a capacity loss x that share = cost per tyre",
+ "assumptions": {
+  "mold_C": 165.0,
+  "bladder_C": 180.0,
+  "start_C": 40.0,
+  "alpha_m2s": 1.2077294685990338e-07,
+  "post_cure_cooling_min": 25,
+  "two_cavity_press": true,
+  "load_unload_min": 1.5
+ }
+}

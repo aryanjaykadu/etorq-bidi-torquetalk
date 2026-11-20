@@ -29,7 +29,7 @@ EV scooters brake through the **rear tyre** with regen, in **both directions** o
 | 🟣 | **Signature** <sub>(TreadCode)</sub> | The tread's noise-cancelling pitch sequence **is a barcode**. The motor reads the tyre's **identity and wear stage** from groove impacts, averaged by wheel angle. Hidden grooves open at 50% wear and **change the code**. | **0 wrong IDs** · 16/16 counterfeits rejected · 100% read in 8 s |
 | 🩷 | **Feel** <sub>(GripPing)</sub> | While cruising, the motor fires an **imperceptible torque ping** and measures how the tyre slips, so it **knows the grip before you brake**. | μ ±0.04 on wet · wet-regen slip **7.7% → 2.0%** |
 | 🍑 | **CoolCore** compound | Silica / f-SSBR, half the silica from Indian rice husk | −18% rolling resistance |
-| 🌿 | **Balance Tread** <sub>(BiDi Block)</sub> | **Symmetric 12.5° block walls** | **ANSYS: regen/drive 0.80 → 1.00** |
+| 🌿 | **Balance Tread** <sub>(BiDi Block)</sub> | **Symmetric 12.5° block walls** | **ANSYS: regen/drive 0.80 → 1.00** (block); full tyre 0.92 → 1.00 |
 | 🩵 | **Spine** <sub>(LoadLock carcass)</sub> | Nylon 6,6 + aramid-hybrid breaker | LI 54 → 58 |
 | 🛠️ | **Equa Lab** <sub>(TyreLab)</sub> | Desktop rig: a cast Signature wheel on a motorised drum, run by an ESP32 (FOC + Signature + Feel) | Firmware compiles · CAD + molds ready |
 
@@ -141,6 +141,30 @@ The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sens
 
 ---
 
+## ⚙️ Mechanical engineering: full-tyre FEA, plant, vehicle, test machine
+
+A full 3D 90/90-12 model in **ANSYS MAPDL**: rubber solids, embedded bias cord plies with the pantograph angle, road contact, and the load sequence inflate → load → shear → rated load. It runs for the ICE baseline and for Equa, then feeds rolling resistance, an axisymmetric thermal model, the force–slip curves and wear. It also checks every earlier claim. → [ENGINEERING.md](torquetalk_prototype/ENGINEERING.md)
+
+| Claim | Full-tyre result | Verdict |
+|---|---|---|
+| Rolling resistance −18 % | −43 % hysteresis (tread + base) | ✅ conservative |
+| Crown −10 °C on a hub motor | 61 → 51 °C | ✅ confirmed |
+| Load index 54 → 58 | 14.0 mm at 2315 N vs 15.4 mm at 2080 N | ✅ supported |
+| Regen ÷ drive 0.80 → 1.00 | full tyre **0.92** → 1.00 | ✏️ corrected |
+| Tread life +20 % | **+14 %** | ✏️ corrected |
+| Ride (new) | stiffer carcass, +18 % dynamic tyre load on rough roads | ⚠️ trade-off to tune |
+
+<div align="center"><img src="torquetalk_prototype/tyre_fea/out/A_full_tyre.png" alt="Full-tyre FEA" width="760"><br>
+<img src="torquetalk_prototype/tyre_fea/out/A_thermal.png" alt="Thermal" width="760"></div>
+
+**Also built:**
+- **Mold spec for Signature:** pitch ±0.5 mm, shrink non-uniformity ≤ 1 %.
+- **Press-cure simulation:** Equa costs 10 % press capacity.
+- **Quarter-car and braking studies:** wet-regen slip −24 %.
+- **Equa Drum:** an endurance tester design (Ø1.7 m drum, 130 km/h, 3 kN, 11 kW) with calculations, STEP and a render.
+
+---
+
 ## 🖼️ Gallery
 
 <table>
@@ -166,6 +190,7 @@ The rig is a GBM5208 BLDC on SimpleFOC current control with an AS5600 angle sens
 |---|---|
 | [`Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md`](Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md) | Full package: brainstorm, flagship (Section 0B), engineering, cost (₹920, +12%), compliance, ANSYS evidence, judge Q&A |
 | `Eurogrip_Equa_Slide.pptx` · `Video_Script_Equa.txt` | One slide (140 words, pastel liquid glass) and the 2-min script (268 words) |
+| [`torquetalk_prototype/ENGINEERING.md`](torquetalk_prototype/ENGINEERING.md) · `tyre_fea/` · `manufacturing/` · `vehicle/` · `machine/` | **Full-tyre ANSYS FEA**, mold tolerance + cure simulation, ride/braking dynamics, Equa Drum tester design |
 | [`BRAND.md`](BRAND.md) · [`ROADMAP.md`](ROADMAP.md) | Naming system and palette · everything left for the ultimate version, incl. new hardware |
 | [`torquetalk_prototype/torquetalk/`](torquetalk_prototype/torquetalk) | Python reference: physics, TorqueTalk core, **treadcode.py**, **gripping.py** |
 | `torquetalk_prototype/validate_*.py`, `run_validation.py` | Validation suites → `results/` |
@@ -212,7 +237,7 @@ cl /O2 /EHsc /std:c++17 replay_flagship.cpp && replay_flagship
 |---|---|
 | Signature + Feel: designed, simulated, on-device C++ verified | **Building Equa Lab** and measuring on real rubber |
 | Equa Lab firmware compiles; CAD, molds and build guide ready | Calibrating the ping table on the rig, then per SKU |
-| ANSYS study (46 solves) and redesign from it | Rolling-tyre FEA; Feel rider-perception tuning |
+| ANSYS tread-block study (46 solves) + **full-tyre FEA chain** (inflation, footprint, RR, thermal, force–slip, wear) | Real compound data (DMA, rheometer); steady-state rolling FEA; Feel rider-perception tuning |
 | Sensorless Signature (sim + C++), Signature Clip (firmware compiles, CAD), Equa app | Measuring the real v_q signal-to-noise on Equa Lab |
 | Tyre CAD, renders, animations, Round 1 slide + script | Prior-art search + trademark clearance → full plan in [ROADMAP.md](ROADMAP.md) |
 

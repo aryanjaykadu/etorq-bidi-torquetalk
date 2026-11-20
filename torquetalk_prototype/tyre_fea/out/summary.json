@@ -1,0 +1,259 @@
+{
+ "structures": {
+  "baseline": {
+   "label": "ICE baseline 54J",
+   "max_load_reached_N": 2613.11,
+   "rated_extrapolated_pct": 0.0,
+   "deflection_work_mm": 10.801304722116871,
+   "deflection_rated_mm": 15.401736729725712,
+   "deflection_ratio_rated": 0.1901448978978483,
+   "vertical_stiffness_N_per_mm": 162.57044543328317,
+   "inflation": {
+    "crown_growth_mm": 1.817392,
+    "section_width_growth_mm": 0.8219604
+   },
+   "footprint": {
+    "length_mm": 116.19422,
+    "width_mm": 46.81602,
+    "area_mm2": 4867.75182094012,
+    "p_mean_MPa": 0.26097475572062223,
+    "p_max_MPa": 0.4531089,
+    "fz_from_pressure_N": 1270.3603423784618,
+    "fz_snap_N": 1247.3592
+   },
+   "cords": {
+    "inflated": {
+     "carcass": {
+      "max_stress_MPa_smeared": 9.632079,
+      "max_tension_N_per_cord": 8.756435454545453
+     }
+    },
+    "working": {
+     "carcass": {
+      "max_stress_MPa_smeared": 11.575426207520565,
+      "max_tension_N_per_cord": 10.523114734109605
+     }
+    },
+    "rated": {
+     "carcass": {
+      "max_stress_MPa_smeared": 14.906131728856712,
+      "max_tension_N_per_cord": 13.551028844415193
+     }
+    },
+    "safety_factor_rated": {
+     "carcass": 17.0
+    }
+   },
+   "longitudinal": {
+    "Kx_FE_N_per_mm": 259.567,
+    "Fz_during_shear_N": 1522.8174,
+    "half_length_mm": 58.09711,
+    "contact_area_mm2": 4867.75182094012,
+    "K_carcass_N_per_mm": 378.01070718875326,
+    "K_tread_smeared_FE_N_per_mm": 828.4028553454457,
+    "directional_drive": {
+     "K_N_per_mm": 235.4949425392541,
+     "C_kappa_N": 13681.575581146726,
+     "C_kappa_over_Fz": 10.483965962564541
+    },
+    "directional_regen": {
+     "K_N_per_mm": 215.5385205380661,
+     "C_kappa_N": 12522.165136937287,
+     "C_kappa_over_Fz": 9.59552884056497
+    },
+    "directional_regen_over_drive": 0.9152575346799157,
+    "balance_drive": {
+     "K_N_per_mm": 225.65739912809357,
+     "C_kappa_N": 13110.042739458757,
+     "C_kappa_over_Fz": 10.046009762037361
+    },
+    "balance_regen": {
+     "K_N_per_mm": 225.65739912809357,
+     "C_kappa_N": 13110.042739458757,
+     "C_kappa_over_Fz": 10.046009762037361
+    },
+    "balance_regen_over_drive": 1.0
+   }
+  },
+  "spine": {
+   "label": "Equa 58J (Spine)",
+   "max_load_reached_N": 2297.962,
+   "rated_extrapolated_pct": 0.7414395886441882,
+   "deflection_work_mm": 8.77899876168954,
+   "deflection_rated_mm": 14.001932366785761,
+   "deflection_ratio_rated": 0.17286336255291063,
+   "vertical_stiffness_N_per_mm": 207.16087839084187,
+   "inflation": {
+    "crown_growth_mm": -0.2382911,
+    "section_width_growth_mm": 1.8178438
+   },
+   "footprint": {
+    "length_mm": 100.9677,
+    "width_mm": 46.81602,
+    "area_mm2": 4864.65711725845,
+    "p_mean_MPa": 0.27494107543231716,
+    "p_max_MPa": 0.4720906,
+    "fz_from_pressure_N": 1337.494059428514,
+    "fz_snap_N": 1294.0426
+   },
+   "cords": {
+    "inflated": {
+     "carcass": {
+      "max_stress_MPa_smeared": 6.677939,
+      "max_tension_N_per_cord": 6.070853636363636
+     },
+     "breaker": {
+      "max_stress_MPa_smeared": 8.00349,
+      "max_tension_N_per_cord": 10.0043625
+     }
+    },
+    "working": {
+     "carcass": {
+      "max_stress_MPa_smeared": 11.959981193714745,
+      "max_tension_N_per_cord": 10.872710176104315
+     },
+     "breaker": {
+      "max_stress_MPa_smeared": 10.366919542676257,
+      "max_tension_N_per_cord": 12.95864942834532
+     }
+    },
+    "rated": {
+     "carcass": {
+      "max_stress_MPa_smeared": 17.025948919330318,
+      "max_tension_N_per_cord": 15.478135381209398
+     },
+     "breaker": {
+      "max_stress_MPa_smeared": 7.993808378995439,
+      "max_tension_N_per_cord": 9.992260473744267
+     }
+    },
+    "safety_factor_rated": {
+     "carcass": 14.9,
+     "breaker": 56.0
+    }
+   },
+   "longitudinal": {
+    "Kx_FE_N_per_mm": 396.7033,
+    "Fz_during_shear_N": 1603.693,
+    "half_length_mm": 50.48385,
+    "contact_area_mm2": 4864.65711725845,
+    "K_carcass_N_per_mm": 761.6926366882881,
+    "K_tread_smeared_FE_N_per_mm": 827.8761930461652,
+    "directional_drive": {
+     "K_N_per_mm": 343.0729498796627,
+     "C_kappa_N": 17319.643340782408,
+     "C_kappa_over_Fz": 13.27175734925855
+    },
+    "directional_regen": {
+     "K_N_per_mm": 302.27477184129907,
+     "C_kappa_N": 15259.994240420365,
+     "C_kappa_over_Fz": 11.69348217656733
+    },
+    "directional_regen_over_drive": 0.8810801666156597,
+    "balance_drive": {
+     "K_N_per_mm": 322.57329368066627,
+     "C_kappa_N": 16284.741772180703,
+     "C_kappa_over_Fz": 12.478729327341535
+    },
+    "balance_regen": {
+     "K_N_per_mm": 322.57329368066627,
+     "C_kappa_N": 16284.741772180703,
+     "C_kappa_over_Fz": 12.478729327341535
+    },
+    "balance_regen_over_drive": 1.0
+   }
+  }
+ },
+ "rolling_resistance": {
+  "ICE baseline (CB compound, 2-ply)": {
+   "RRC": 0.003912308627033917,
+   "F_rr_N": 5.1055627582792615,
+   "share": {
+    "liner": 0.18907038071249974,
+    "base": 0.3376875758579726,
+    "tread": 0.4409412566956246,
+    "sidewall": 0.014816597540735705,
+    "apex": 0.017484189193167663
+   },
+   "vs_baseline_pct": 0.0
+  },
+  "Spine structure, CB compound": {
+   "RRC": 0.00344633446253154,
+   "F_rr_N": 4.49746647360366,
+   "share": {
+    "liner": 0.14843003296887355,
+    "base": 0.38207611521576,
+    "tread": 0.44128745957507903,
+    "sidewall": 0.014686874616754478,
+    "apex": 0.013519517623532575
+   },
+   "vs_baseline_pct": -11.910465377974312
+  },
+  "Equa (CoolCore + Spine)": {
+   "RRC": 0.0022474809087669385,
+   "F_rr_N": 2.932962585940855,
+   "share": {
+    "liner": 0.227605732222203,
+    "base": 0.31957284297726163,
+    "tread": 0.4095691501039205,
+    "sidewall": 0.02252116222262847,
+    "apex": 0.020731112473985618
+   },
+   "vs_baseline_pct": -42.553588609116275
+  }
+ },
+ "thermal": {
+  "ICE tyre on ICE wheel (rim 45 C)": {
+   "crown_max_C": 57.9934175,
+   "belt_edge_max_C": 59.22962,
+   "max_C": 59.49452,
+   "cavity_C": 45.879904993634355,
+   "heat_W": 78.0608444017287,
+   "iterations": 5,
+   "RRC_hot": 0.004306805208371239
+  },
+  "ICE tyre on EV hub motor (rim 75 C)": {
+   "crown_max_C": 61.048747500000005,
+   "belt_edge_max_C": 63.0829325,
+   "max_C": 75.0,
+   "cavity_C": 58.1005461539875,
+   "heat_W": 75.31895974965647,
+   "iterations": 6,
+   "RRC_hot": 0.00415552881377415
+  },
+  "Equa on EV hub motor (rim 75 C)": {
+   "crown_max_C": 51.43456749999999,
+   "belt_edge_max_C": 52.8175875,
+   "max_C": 75.0,
+   "cavity_C": 55.6011676083301,
+   "heat_W": 45.43447596072565,
+   "iterations": 6,
+   "RRC_hot": 0.002506729708177967
+  }
+ },
+ "wear": {
+  "friction_energy_ratio_base_over_equa": 1.2453706702639078,
+  "rib_peak_base": 1.257715456864785,
+  "rib_peak_equa": 1.3779144692997511,
+  "life_ratio_equa_over_base": 1.1367337932905015,
+  "ev_penalty_on_baseline": 1.0462943281585333,
+  "regen_share": 0.5,
+  "note": "abrasion resistance of CoolCore vs CB tread assumed equal (needs DIN 53516 / LAT100 test)"
+ },
+ "inputs": {
+  "working_load_N": 1305.0,
+  "rated_load_N": {
+   "baseline": 2080.0,
+   "spine": 2315.0
+  },
+  "pressure_bar": 2.25,
+  "speed_kmh": 50.0,
+  "materials": "literature-typical (see materials.json)",
+  "mesh": {
+   "n_s": 22,
+   "n_fine": 26,
+   "n_coarse": 26,
+   "substeps": 40
+  }
+ }
+}

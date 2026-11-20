@@ -34,3 +34,8 @@ torquetalk_prototype/hardware/tyrelab/out/_render_*.stl
 torquetalk_prototype/hardware/tyrelab/out/_render_colors.json
 torquetalk_prototype/hardware/firmware_esp32/TyreLab/build/
 torquetalk_prototype/results/flagship_check/
+
+# full-tyre FEA scratch (ANSYS files, per-substep snapshots) — results live in tyre_fea/out/
+torquetalk_prototype/tyre_fea/runs/
+torquetalk_prototype/machine/out/_render_*
+torquetalk_prototype/vehicle/out_test/

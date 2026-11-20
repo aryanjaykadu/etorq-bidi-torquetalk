@@ -118,7 +118,7 @@ Cap and base are co-extruded, split 65% cap / 35% base by tread volume.
 | DIN abrasion (ISO 4649) | ≤ 110 mm³ |
 | Rolling resistance coefficient | **−18%** (11.5 → 9.4 kg/t) |
 | Wet braking distance | **−8%** |
-| Tread life under EV duty | **+20%** |
+| Tread life under EV duty | **+14%** (full-tyre FEA, Section 4C; was estimated +20%) |
 
 **Range math:** at 200 kg gross weight and 35 km/h, rolling resistance is about 23 N against about 31 N of aero drag, so tyres account for roughly 30–40% of urban tractive energy. An 18% RRC reduction therefore gives about **+5–6% range** (modelled on the IDC cycle).
 
@@ -148,7 +148,7 @@ Cap and base are co-extruded, split 65% cap / 35% base by tread volume.
 | Dry grip | NR/f-SSBR hysteresis; full shoulder contact at lean | ≥ baseline |
 | High-speed stability | Crown angle 37° → 34°; breaker raises standing-wave onset speed | ECE R75 J (100 km/h); validated to L (120 km/h) for e-motorcycle SKUs |
 | Puncture / cut resistance | Aramid-hybrid breaker; 35 phr NR in the cap | Plunger breaking energy **+35%** |
-| Tread life | Nd-BR/silica network; even BiDi wear | **+20%** |
+| Tread life | Nd-BR/silica network; even BiDi wear | **+14%** (FEA) |
 | **Wet-regen stability (new EV need)** | TorqueTalk Grip-Aware Regen (Area 6) | Rear slip held below 8% during wet regen |
 
 ### Area 4: Load rating → ③ LoadLock Carcass
@@ -318,6 +318,24 @@ It is engineered to ECE R75, FMVSS 119 and IS 15627. Eurogrip Equa: a tyre with 
 **What changed because of this:** pillar ② now relies on symmetric walls, not tie-bars or chamfers. TorqueTalk reads a continuous signature with Stage 1 / Stage 2 thresholds instead of designed steps. Re-validated in simulation: **wear error 1.6–5.0%**, stages read at 50–54% and 75–79% wear, 0 false stages, and the wet-regen and puncture results are unchanged.
 
 **CAD:** a parametric 90/90-12 E-TORQ BiDi model (`cad/out/ETORQ_BiDi_90-90-12.step`), estimated rubber mass 3.46 kg, consistent with the ~3.2 kg BOM; photoreal renders in `cad/out/`.
+
+---
+
+## SECTION 4C: Full-tyre FEA, manufacturing, vehicle dynamics (claims audit)
+
+A full 3D tyre model (ANSYS MAPDL: rubber solids, embedded bias cord plies, contact) was solved for the ICE baseline and for Equa. Details are in [ENGINEERING.md](torquetalk_prototype/ENGINEERING.md).
+
+| Claim | FEA result | Verdict |
+|---|---|---|
+| Rolling resistance −18% | −43% hysteresis (tread and base dominated) | supported, conservative |
+| Crown −10 °C | 61 → 51 °C on a 75 °C hub-motor rim, 50 km/h | confirmed |
+| LI 54 → 58 | 14.0 mm deflection at 2315 N vs 15.4 mm at 2080 N; cord static SF ≥ 15 | supported |
+| Regen/drive 0.80 → 1.00 | full tyre 0.92 → 1.00 (carcass in series dilutes the block effect) | corrected |
+| Tread life +20% | +14% | corrected |
+| ₹920 ex-factory | silica cure slows the press 10% → about +₹8–10 | to add |
+| Ride (new) | stiffer carcass: +18% dynamic tyre load on rough roads | trade-off; lower pressure to study |
+
+Signature mold spec: pitch ±0.5 mm, shrink non-uniformity ≤ 1%. Endurance tester (Equa Drum) designed: Ø1.7 m drum, 130 km/h, 3 kN, 11 kW.
 
 ---
 

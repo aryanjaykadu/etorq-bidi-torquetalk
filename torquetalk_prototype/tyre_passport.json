@@ -1,191 +1,205 @@
 {
-  "schema": "torquetalk.tyre_parameter_file/1",
-  "sku": "EUROGRIP E-TORQ BiDi 90/90-12 58J REINF TL (rear)",
-  "load_index": 58,
-  "speed_symbol": "J",
-  "rolling_radius_m": 0.2335,
-  "tread_depth_mm": 5.5,
-  "slip_stiffness_norm_new": 14.0,
-  "gradual_stiffening_per_life": 0.12,
-  "wear_code_steps": [
-    {
-      "code": 1,
-      "wear": 0.5,
-      "step": 0.0,
-      "cause": "stage threshold on the continuous wear signature"
-    },
-    {
-      "code": 2,
-      "wear": 0.75,
-      "step": 0.0,
-      "cause": "stage threshold: replace soon"
-    }
+ "schema": "torquetalk.tyre_parameter_file/1",
+ "sku": "EUROGRIP E-TORQ BiDi 90/90-12 58J REINF TL (rear)",
+ "load_index": 58,
+ "speed_symbol": "J",
+ "rolling_radius_m": 0.2335,
+ "tread_depth_mm": 5.5,
+ "slip_stiffness_norm_new": 14.0,
+ "gradual_stiffening_per_life": 0.12,
+ "wear_code_steps": [
+  {
+   "code": 1,
+   "wear": 0.5,
+   "step": 0.0,
+   "cause": "stage threshold on the continuous wear signature"
+  },
+  {
+   "code": 2,
+   "wear": 0.75,
+   "step": 0.0,
+   "cause": "stage threshold: replace soon"
+  }
+ ],
+ "temperature_coefficient_per_degC": -0.006,
+ "reference_temperature_degC": 25.0,
+ "radius_loss_per_unit_pressure_loss": 0.02,
+ "grip_envelope": {
+  "slip_excess_ratio_alarm": 1.8,
+  "absolute_slip_alarm": 0.08,
+  "min_force_ratio_for_check": 0.08
+ },
+ "regen_limiter": {
+  "target_slip": 0.05,
+  "initial_cut_scale": 0.5,
+  "release_rate_per_s": 0.6,
+  "hold_time_s": 1.0
+ },
+ "stiffness_curve": [
+  [
+   0.0,
+   1.0
   ],
-  "temperature_coefficient_per_degC": -0.006,
-  "reference_temperature_degC": 25.0,
-  "radius_loss_per_unit_pressure_loss": 0.02,
-  "grip_envelope": {
-    "slip_excess_ratio_alarm": 1.8,
-    "absolute_slip_alarm": 0.08,
-    "min_force_ratio_for_check": 0.08
-  },
-  "regen_limiter": {
-    "target_slip": 0.05,
-    "initial_cut_scale": 0.5,
-    "release_rate_per_s": 0.6,
-    "hold_time_s": 1.0
-  },
-  "stiffness_curve": [
-    [
-      0.0,
-      1.0
-    ],
-    [
-      0.182,
-      1.0798
-    ],
-    [
-      0.364,
-      1.1631
-    ],
-    [
-      0.455,
-      1.2097
-    ],
-    [
-      0.545,
-      1.2599
-    ],
-    [
-      0.636,
-      1.3128
-    ],
-    [
-      0.682,
-      1.3419
-    ],
-    [
-      0.773,
-      1.3952
-    ],
-    [
-      0.864,
-      1.4413
-    ],
-    [
-      1.0,
-      1.5102
-    ]
+  [
+   0.182,
+   1.0798
   ],
-  "stiffness_curve_source": "ANSYS MAPDL 2026 R1 tread-block FEA (fea/), tread share of compliance 0.5; last point extrapolated",
-  "ping_table": {
-    "speeds_kmh": [
-      30,
-      35,
-      40,
-      45,
-      50,
-      55,
-      60
-    ],
-    "mu": [
-      0.18,
-      0.22,
-      0.26,
-      0.3,
-      0.35,
-      0.45,
-      0.55,
-      0.7,
-      0.9,
-      1.1
-    ],
-    "R": [
-      [
-        1.5947,
-        1.2666,
-        1.1461,
-        1.0813,
-        1.031,
-        0.9709,
-        0.932,
-        0.8886,
-        0.8431,
-        0.8398
-      ],
-      [
-        1.7294,
-        1.3216,
-        1.1761,
-        1.1005,
-        1.0433,
-        0.9771,
-        0.9355,
-        0.8903,
-        0.8437,
-        0.8399
-      ],
-      [
-        1.8934,
-        1.392,
-        1.2141,
-        1.1243,
-        1.0584,
-        0.9845,
-        0.9396,
-        0.8921,
-        0.8441,
-        0.8398
-      ],
-      [
-        2.0865,
-        1.4805,
-        1.2615,
-        1.1538,
-        1.0768,
-        0.9932,
-        0.9443,
-        0.894,
-        0.8445,
-        0.8394
-      ],
-      [
-        2.3075,
-        1.5906,
-        1.3205,
-        1.1901,
-        1.099,
-        1.0036,
-        0.9498,
-        0.8962,
-        0.8448,
-        0.8389
-      ],
-      [
-        2.5541,
-        1.7258,
-        1.3935,
-        1.2344,
-        1.1259,
-        1.0159,
-        0.9562,
-        0.8986,
-        0.845,
-        0.8381
-      ],
-      [
-        2.824,
-        1.8895,
-        1.4834,
-        1.2887,
-        1.1585,
-        1.0305,
-        0.9636,
-        0.9014,
-        0.8452,
-        0.8371
-      ]
-    ]
-  },
-  "ping_table_source": "simulated characterisation (validate_gripping.py) \u2014 replace with TyreLab rig measurements per SKU"
+  [
+   0.364,
+   1.1631
+  ],
+  [
+   0.455,
+   1.2097
+  ],
+  [
+   0.545,
+   1.2599
+  ],
+  [
+   0.636,
+   1.3128
+  ],
+  [
+   0.682,
+   1.3419
+  ],
+  [
+   0.773,
+   1.3952
+  ],
+  [
+   0.864,
+   1.4413
+  ],
+  [
+   1.0,
+   1.5102
+  ]
+ ],
+ "stiffness_curve_source": "ANSYS MAPDL 2026 R1 tread-block FEA (fea/), tread share of compliance 0.5; last point extrapolated",
+ "ping_table": {
+  "speeds_kmh": [
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60
+  ],
+  "mu": [
+   0.18,
+   0.22,
+   0.26,
+   0.3,
+   0.35,
+   0.45,
+   0.55,
+   0.7,
+   0.9,
+   1.1
+  ],
+  "R": [
+   [
+    1.5947,
+    1.2666,
+    1.1461,
+    1.0813,
+    1.031,
+    0.9709,
+    0.932,
+    0.8886,
+    0.8431,
+    0.8398
+   ],
+   [
+    1.7294,
+    1.3216,
+    1.1761,
+    1.1005,
+    1.0433,
+    0.9771,
+    0.9355,
+    0.8903,
+    0.8437,
+    0.8399
+   ],
+   [
+    1.8934,
+    1.392,
+    1.2141,
+    1.1243,
+    1.0584,
+    0.9845,
+    0.9396,
+    0.8921,
+    0.8441,
+    0.8398
+   ],
+   [
+    2.0865,
+    1.4805,
+    1.2615,
+    1.1538,
+    1.0768,
+    0.9932,
+    0.9443,
+    0.894,
+    0.8445,
+    0.8394
+   ],
+   [
+    2.3075,
+    1.5906,
+    1.3205,
+    1.1901,
+    1.099,
+    1.0036,
+    0.9498,
+    0.8962,
+    0.8448,
+    0.8389
+   ],
+   [
+    2.5541,
+    1.7258,
+    1.3935,
+    1.2344,
+    1.1259,
+    1.0159,
+    0.9562,
+    0.8986,
+    0.845,
+    0.8381
+   ],
+   [
+    2.824,
+    1.8895,
+    1.4834,
+    1.2887,
+    1.1585,
+    1.0305,
+    0.9636,
+    0.9014,
+    0.8452,
+    0.8371
+   ]
+  ]
+ },
+ "ping_table_source": "simulated characterisation (validate_gripping.py) \u2014 replace with TyreLab rig measurements per SKU",
+ "fea": {
+  "source": "tyre_fea full-tyre ANSYS model (literature rubber data)",
+  "vertical_stiffness_N_per_mm": 207.2,
+  "slip_stiffness_norm_drive": 12.48,
+  "slip_stiffness_norm_range_across_meshes": [
+   10.0,
+   15.0
+  ],
+  "footprint_mm": [
+   101,
+   47
+  ],
+  "note": "slip_stiffness_norm_new (14.0) stays the software default until Equa Lab measures it"
+ }
 }
