@@ -39,14 +39,14 @@ Every competitor will optimise compound, tread and carcass. Those are necessary 
 
 ---
 
-## SECTION 0B: The Flagship Upgrade: TreadCode™ + GripPing™ + TyreLab
+## SECTION 0B: The Flagship Upgrade: TreadCode + GripPing + TyreLab
 
 **Why:** the first version was a good tyre plus clever software. The flagship turns it into a **mechanical idea you can see working on a desk**, with every algorithm running **on the device**.
 
 | | What it is | How it works | Evidence (simulation, cross-checked on-device) |
 |---|---|---|---|
-| **TreadCode™** | The tread's low-noise pitch sequence (34 pitches of 0.85 / 1.00 / 1.15) **is also a barcode** | Each groove edge gives the wheel a tiny impact. The motor already knows the wheel angle, so the firmware averages vibration **by angle** over many revolutions (synchronous averaging: road noise cancels, the tread pattern adds up), notches out motor cogging, and matches 16 codes at every rotation. **Emerging grooves molded 2.75 mm deep open at 50% wear and change the barcode**, so wear becomes a discrete, readable event. | **100%** correct ID + wear stage after 8 s at normal road noise; rougher roads just take longer; **0 wrong IDs ever accepted**; **16/16 counterfeit treads rejected**; every code keeps a 4–7 dB tonal-noise reduction |
-| **GripPing™** | The motor "knocks" on the road to measure grip **before** you brake | While cruising, a ±0.15·Fz torque doublet (60 ms + 60 ms, every 0.5 s; 0.09 g, 0.19 km/h ripple) probes slip. On low grip the slip response is disproportionate. A per-SKU **ping table (grip × speed)** in the tyre passport converts it to μ, and regen then starts inside the measured grip. | μ estimated to **±0.04 on wet surfaces** at unseen speeds; wet-marking stop: peak slip **2.0%** vs 7.7% reactive only vs **wheel lock** with no protection; 94% of the braking force kept; no cost on dry roads |
+| **TreadCode** | The tread's low-noise pitch sequence (34 pitches of 0.85 / 1.00 / 1.15) **is also a barcode** | Each groove edge gives the wheel a tiny impact. The motor already knows the wheel angle, so the firmware averages vibration **by angle** over many revolutions (synchronous averaging: road noise cancels, the tread pattern adds up), notches out motor cogging, and matches 16 codes at every rotation. **Emerging grooves molded 2.75 mm deep open at 50% wear and change the barcode**, so wear becomes a discrete, readable event. | **100%** correct ID + wear stage after 8 s at normal road noise; rougher roads just take longer; **0 wrong IDs ever accepted**; **16/16 counterfeit treads rejected**; every code keeps a 4–7 dB tonal-noise reduction |
+| **GripPing** | The motor "knocks" on the road to measure grip **before** you brake | While cruising, a ±0.15·Fz torque doublet (60 ms + 60 ms, every 0.5 s; 0.09 g, 0.19 km/h ripple) probes slip. On low grip the slip response is disproportionate. A per-SKU **ping table (grip × speed)** in the tyre passport converts it to μ, and regen then starts inside the measured grip. | μ estimated to **±0.04 on wet surfaces** at unseen speeds; wet-marking stop: peak slip **2.0%** vs 7.7% reactive only vs **wheel lock** with no protection; 94% of the braking force kept; no cost on dry roads |
 | **TyreLab** | A desktop rig that proves both on real rubber | A GBM5208 BLDC (SimpleFOC current control, AS5600 angle) drives a **cast TreadCode wheel** on a motor-driven drum with swappable dry / wet / PTFE surfaces. An ADXL345 reads vibration at 3.2 kHz. An ESP32 runs FOC + TreadCode + GripPing + regen and serves a phone dashboard | Firmware **compiles** (78% flash); TreadCode / GripPing C++ reproduce the Python reference (scores within 0.0004, torque within 5×10⁻⁶ N·m); CAD, split casting molds for three demo wheels, and a build guide are ready. **Not yet built.** |
 
 **Why this is credible:**
@@ -167,7 +167,7 @@ Cap and base are co-extruded, split 65% cap / 35% base by tread volume.
 
 **Targets:** Goodrich heat build-up (ASTM D623) **−25%**; crown temperature **−7 to −10 °C** (full-tyre FEA on a 75 °C hub-motor rim: −10 °C at 2.25 bar, −7 °C at the recommended 2.0 bar); bead hardness drift < 3 Shore A after 168 h ageing at 100 °C.
 
-### Area 6 (the breakthrough): ④ TorqueTalk™ — the tyre the motor can read
+### Area 6 (the breakthrough): ④ TorqueTalk — the tyre the motor can read
 
 #### How it works
 1. **The physics we exploit.** At small slip κ, longitudinal force follows Fx ≈ Cx·κ, where **Cx is the tyre's slip stiffness**.
@@ -239,7 +239,7 @@ Cap and base are co-extruded, split 65% cap / 35% base by tread volume.
 | **Raw material subtotal** | **₹565** | **₹648** | **+₹83** |
 | Conversion (incl. +₹10 for the slower silica cure: −10 % press capacity, Section 4C) | ₹165 | ₹187 | +₹22 |
 | Overheads (incl. amortised TorqueTalk R&D and mold engraving, ~₹3) | ₹90 | ₹95 | +₹5 |
-| **Ex-factory cost** | **₹820** | **₹930** | **+₹110 (+13.4%)** ✅ under the 15% guardrail |
+| **Ex-factory cost** | **₹820** | **₹930** | **+₹110 (+13.4%)** under the 15% guardrail |
 
 - **Price build-up:** ₹930 ex-factory → margin/SG&A (~25%) → dealer margin (~18%) → GST 18% → **MRP ≈ ₹1,670–1,870** (inside the ₹1,500–2,400 band); OE supply price about ₹1,150.
 - **TorqueTalk hardware cost per tyre: ₹0.** By comparison, an aftermarket 2W TPMS kit sells for roughly ₹1,500–3,000 retail.
@@ -268,36 +268,35 @@ Cap and base are co-extruded, split 65% cap / 35% base by tread volume.
 ---
 
 ## SECTION 3: Deliverable A — 1-Slide Executive Summary
-The 16:9 slide is built as `Eurogrip_Equa_Slide.pptx` (generator `build_slide_equa.js`, glass assets from `slide_glass_assets.py`), with the video script in its speaker notes. The earlier graphite version, `Eurogrip_ETORQ_BiDi_TorqueTalk_Slide.pptx`, is kept for reference.
+The 16:9 slide is `Eurogrip_Equa_Slide.pptx` (generator `build_slide.js`; the technical figure is drawn from the FEA geometry by `tools/slide_figure.py`), with the video script in its speaker notes.
 
-**Design:** pastel liquid glass. A soft mesh-gradient background, three frosted-glass cards (baked backdrop blur, white rim, soft shadow), a transparent product render, and one colour per feature (CoolCore peach, Balance Tread mint, Spine sky, Signature indigo, Feel pink).
+**Design:** an engineering one-pager on a white page, with one navy, one orange accent and thin rules. It is organised as four numbered parts, read left to right then along the bottom. The figure shows the real tyre cross-section and the unrolled tread with tyre #3's Signature code. Every result names its evidence.
 
-**Exact copy (159 words; under 180):**
+**Exact copy (179 words; under 180):**
 
-- **Header:** EUROGRIP TORQ CHALLENGE · CASE STUDY 2 / **Eurogrip Equa** / Equal both ways. Feel the road before you brake. / pill: Zero electronics in the tyre
-- **Card 1, WHY EV TYRES NEED MORE:** EV-vs-petrol torque chart; Two-way torque: launch + regen · Wet paint + regen locks the rear · Hub motor heats the bead · Battery mass needs LI 58
-- **Card 2, MEET EQUA:** product render + five chips: CoolCore (silica tread, ½ rice-husk) · Balance Tread (equal grip both ways) · Spine (aramid breaker: LI 58) · Signature (tread barcode: ID + wear) · Feel (grip read before braking)
-- **Card 3, PROVEN AT 2.0 BAR** (every number tagged with its evidence): **−18%** rolling resistance (FEA: up to −33%) · **−7 °C** crown on a hub motor (ANSYS thermal) · **LI 58**, 54 → 58 same size (ANSYS load) · **2.0%** wet regen slip, was 7.7% (Feel) · **0** wrong tyre IDs (Signature) · **₹930** ex-factory, +13% (existing plant)
-- **Strip:** Built & verified: full-tyre ANSYS FEA · ESP32 + Rust firmware · Equa Lab rig · Signature Clip · Equa app · ECE R75 · FMVSS 119 · IS 15627
-- **Footer:** Every tyre has a Signature.
+- **Header:** TORQ CHALLENGE 4.0, CASE STUDY 2 / **Eurogrip Equa** / An EV tyre the scooter's own motor can read: identity, wear, grip. No electronics inside. / 90/90-12 58J tubeless, rear tyre, 2.0 bar
+- **01 The problem:** Two-way torque (launch and regen) · Wet-paint regen (locks the rear) · Hub-motor heat (rim near 75 °C) · Battery mass (needs LI 58)
+- **02 What we designed:** figure (a) cross-section, (b) unrolled tread and barcode; ① CoolCore (silica, half rice husk) · ② Balance Tread (equal grip both ways) · ③ Spine (aramid breaker) · ④ Signature (tread code: ID and wear). Equa Sense, software on the motor controller: Signature reads tyre ID, wear and fakes; Feel measures grip before braking, then caps regen
+- **03 Results:** rolling resistance −18 % (FEA, up to −33 %) · crown temperature −7 °C (ANSYS thermal) · load index 54 → 58 (ANSYS load case) · wet-regen slip 7.7 → 2.0 % (vehicle simulation) · wrong tyre IDs 0 (decoder test) · ex-factory cost ₹930 (+13 %, existing plant)
+- **04 Delivered:** full-tyre ANSYS FEA, verified firmware, rig and Signature Clip designs, Equa app · **Plant and standards:** existing lines, new molds only; ECE R75, FMVSS 119, IS 15627 · **Next:** build Equa Lab, test compounds, pilot mold
 
 ---
 
 ## SECTION 4: Deliverable B — 2-Minute Video Pitch Script (268 spoken words, ≈ 2:00)
 
-**[0:00–0:20]** *[Visual Cue: full slide, then card 1, point at "Wet paint + regen"]*
+**[0:00–0:20]** *[Visual Cue: full slide, then 01 The problem, point at "Wet-paint regen"]*
 Electric scooters brake through the rear tyre with regen, and on a wet painted line that tyre can lock without warning. Yet every scooter already carries a precision instrument: its motor, which knows torque and wheel angle a thousand times a second. So we made the tyre talk to it.
 
-**[0:20–0:45]** *[Visual Cue: card 2, the product render, then CoolCore → Spine → Balance Tread chips]*
+**[0:20–0:45]** *[Visual Cue: 02, the cross-section figure: ① CoolCore → ③ Spine → ② Balance Tread]*
 Meet Eurogrip Equa. Its CoolCore silica compound cuts rolling resistance eighteen percent and runs seven degrees cooler; its Spine carcass lifts the load index from fifty-four to fifty-eight. Its Balance Tread, proven in ANSYS, stays equally stiff under launch and regen, where normal blocks lose twenty percent.
 
 **[0:45–1:22]** *[Visual Cue: Signature chip, then the barcode animation; Feel chip, then the wet-regen animation]*
 Then Equa Sense, software on the scooter's own motor controller. First, Signature: the tread's noise-cancelling pitch sequence is also a barcode. The motor feels every groove, averages them by wheel angle, and reads the tyre's identity, with zero wrong reads and every counterfeit rejected. At half wear, hidden grooves open and the Signature changes. Second, Feel: while cruising, the motor sends an imperceptible torque pulse and measures how the tyre slips. On a wet line it knows the grip before you brake, cutting peak slip from seven point seven percent to two.
 
-**[1:22–1:47]** *[Visual Cue: card 3 ₹930, then cut to the Equa Lab render]*
+**[1:22–1:47]** *[Visual Cue: 03 ₹930, then cut to the Equa Lab render]*
 All of this is geometry and code: existing mixers, extruders and presses, only the molds change, and ex-factory cost rises just thirteen percent, to about nine hundred thirty rupees. We also engineered the proof: Equa Lab, a desktop rig where an ESP32 runs motor control, Signature and Feel on cast rubber, firmware compiled.
 
-**[1:47–2:00]** *[Visual Cue: evidence strip, big numbers, then the tagline]*
+**[1:47–2:00]** *[Visual Cue: 04 delivered band, then 03 results]*
 It is engineered to ECE R75, FMVSS 119 and IS 15627. Eurogrip Equa: a tyre with a Signature, and a scooter that can Feel the road.
 
 *Pacing:* the section counts are 50 / 47 / 92 / 53 / 26 words (268 total). At 135 WPM that is about 2:00; keep the opening at a calm 125 WPM and the Equa Sense section brisk.
@@ -342,7 +341,7 @@ Signature mold spec: pitch ±0.5 mm, shrink non-uniformity ≤ 1%. Endurance tes
 
 ## SECTION 5: Self-Verification & Constraint Audit
 
-**1. All 5 technical areas covered: ✅ Yes**
+**1. All 5 technical areas covered: Yes**
 - Construct: Area 1 / ①
 - Tread NVH + regen wear: Area 2 / ②
 - Vital needs: Area 3
@@ -350,14 +349,14 @@ Signature mold spec: pitch ±0.5 mm, shrink non-uniformity ≤ 1%. Endurance tes
 - Thermal: Area 5
 - Plus a sixth, EV-only area: wet-regen stability and readability (Area 6 / ④)
 
-**2. All 3 constraints met: ✅ Yes, without contradiction**
+**2. All 3 constraints met: Yes, without contradiction**
 - **Global:** every tyre standard is mapped with its scope stated; TorqueTalk functions map to UN R78 / ISO 26262-12 on the OEM side.
 - **Cost:** ₹930 ex-factory (+13.4%, under the 15% guardrail, including the slower cure); MRP ₹1,670–1,870; Equa Sense adds ₹0 hardware.
 - **Plant:** recipe, die, cutter-angle and mold changes only. TorqueTalk is mold geometry plus a molded code. Eight capital-heavy ideas were rejected with drop-in replacements.
 
-**3. Script word count: ✅ 268 spoken words**, checked with a word counter (hyphenated words count as one; timestamps and cues excluded).
+**3. Script word count: 268 spoken words**, checked with a word counter (hyphenated words count as one; timestamps and cues excluded).
 
-**4. Slide word count: ✅ 159 words** (counted with python-pptx over every text box and chart legend), so under 180.
+**4. Slide word count: 179 words** (counted with python-pptx over every text box, numbers included), so under 180.
 
 **5. Questions a Round 2 judge is likely to ask, with defences**
 

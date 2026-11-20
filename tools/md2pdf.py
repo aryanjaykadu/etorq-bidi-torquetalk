@@ -18,33 +18,36 @@ CSS = """
 @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
 * { box-sizing: border-box; }
 body { font: 10.4pt/1.5 "Segoe UI", -apple-system, Roboto, sans-serif; color: #1D1D1F; margin: 0; }
-.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; padding: 0 6mm;
-         background: radial-gradient(60% 50% at 0% 0%, #DCD0FF 0%, transparent 70%), radial-gradient(55% 45% at 100% 10%, #FFD3E6 0%, transparent 70%),
-                     radial-gradient(60% 50% at 100% 100%, #CFF5E7 0%, transparent 70%), #FAF8FF; border-radius: 8mm; page-break-after: always; }
-.cover .eyebrow { color: #6C5CE7; font-weight: 700; letter-spacing: .18em; font-size: 9pt; text-transform: uppercase; }
-.cover h1 { font-size: 40pt; margin: 6mm 0 2mm; letter-spacing: -.02em; border: 0; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; padding: 0 4mm 0 10mm;
+         border-left: 3mm solid #12355B; page-break-after: always; }
+.cover .eyebrow { color: #6B7280; font-weight: 700; letter-spacing: .16em; font-size: 9pt; text-transform: uppercase; }
+.cover h1 { font-size: 38pt; margin: 5mm 0 3mm; letter-spacing: -.01em; border: 0; color: #12355B; padding: 0; }
+.cover .sub { font-size: 13pt; color: #1F2328; max-width: 150mm; }
+.cover .chips { margin-top: 12mm; padding-top: 4mm; border-top: 0.4mm solid #E5E7EB; color: #6B7280; font-size: 9.5pt; }
+.cover .chip { margin-right: 6mm; font-weight: 600; color: #1F2328; }
+h1 { font-size: 40pt; margin: 6mm 0 2mm; letter-spacing: -.02em; border: 0; }
 .cover .sub { font-size: 14pt; color: #6E6E73; }
 .cover .chips { margin-top: 10mm; display: flex; gap: 3mm; flex-wrap: wrap; }
 .cover .chip { padding: 2mm 4mm; border-radius: 99px; background: rgba(255,255,255,.7); border: 1px solid #fff; font-weight: 600; font-size: 9.5pt; }
-h1 { font-size: 20pt; letter-spacing: -.01em; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid #E9E4FF; }
-h2 { font-size: 14.5pt; color: #1D1D1F; margin: 7mm 0 2.5mm; padding-left: 3mm; border-left: 4px solid #6C5CE7; page-break-after: avoid; }
-h3 { font-size: 12pt; margin: 5mm 0 2mm; color: #4B3CC4; page-break-after: avoid; }
+h1 { font-size: 20pt; letter-spacing: -.01em; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid #12355B; }
+h2 { font-size: 14.5pt; color: #1D1D1F; margin: 7mm 0 2.5mm; padding-left: 3mm; border-left: 4px solid #D9480F; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; color: #12355B; page-break-after: avoid; }
 h4 { font-size: 10.8pt; margin: 4mm 0 1.5mm; page-break-after: avoid; }
 p { margin: 1.6mm 0; }
-a { color: #6C5CE7; text-decoration: none; }
-code { font: 9pt Consolas, monospace; background: #F3F0FF; padding: .2mm 1mm; border-radius: 1mm; }
-pre { background: #F7F5FF; border: 1px solid #ECE7FF; border-radius: 2mm; padding: 2.5mm 3mm; overflow: hidden; white-space: pre-wrap; }
+a { color: #12355B; text-decoration: none; }
+code { font: 9pt Consolas, monospace; background: #F3F4F6; padding: .2mm 1mm; border-radius: 1mm; }
+pre { background: #F7F8FA; border: 1px solid #E5E7EB; border-radius: 2mm; padding: 2.5mm 3mm; overflow: hidden; white-space: pre-wrap; }
 pre code { background: none; padding: 0; }
 table { border-collapse: collapse; width: 100%; margin: 2.5mm 0 3.5mm; font-size: 9.2pt; }
 tr { page-break-inside: avoid; } thead { display: table-header-group; } h2 + table, h3 + table, p + table { page-break-before: avoid; }
-th { background: #F1EDFF; text-align: left; font-weight: 700; }
-th, td { border: 1px solid #E4DFF7; padding: 1.4mm 2mm; vertical-align: top; }
-tr:nth-child(even) td { background: #FBFAFF; }
-blockquote { margin: 3mm 0; padding: 2.5mm 4mm; background: #F6F3FF; border-left: 4px solid #B9A6FF; border-radius: 0 2mm 2mm 0; color: #3a3a40; }
+th { background: #EEF2F6; text-align: left; font-weight: 700; }
+th, td { border: 1px solid #E5E7EB; padding: 1.4mm 2mm; vertical-align: top; }
+tr:nth-child(even) td { background: #FAFBFC; }
+blockquote { margin: 3mm 0; padding: 2.5mm 4mm; background: #F7F8FA; border-left: 4px solid #12355B; border-radius: 0 2mm 2mm 0; color: #3a3a40; }
 ul, ol { margin: 1.5mm 0 2mm 5.5mm; padding: 0; }
 li { margin: .6mm 0; }
 img { max-width: 100%; height: auto; display: block; margin: 3mm auto; border-radius: 2mm; page-break-inside: avoid; }
-hr { border: 0; border-top: 1px solid #ECE7FF; margin: 5mm 0; }
+hr { border: 0; border-top: 1px solid #E5E7EB; margin: 5mm 0; }
 div[align=center] { text-align: center; }
 """
 
@@ -118,7 +121,8 @@ def convert(md: str) -> str:
             out.append("\n".join(buf)); continue
         if not ln.strip():
             i += 1; continue
-        buf = []
+        buf = [ln.strip()]                          # always consume at least one line (no infinite loop on stray rows)
+        i += 1
         while i < len(lines) and lines[i].strip() and not re.match(r"^(#|\||>|```|\s*([-*]|\d+\.) )", lines[i]):
             buf.append(lines[i].strip()); i += 1
         out.append("<p>" + inline(" ".join(buf)) + "</p>")
@@ -135,8 +139,7 @@ def main():
     if cover:
         cov = (f'<section class="cover"><div class="eyebrow">Eurogrip TORQ Challenge 4.0 · Case Study 2</div><h1>{html.escape(title)}</h1>'
                f'<div class="sub">{html.escape(cover)}</div><div class="chips">'
-               + "".join(f'<span class="chip" style="color:{c}">{n}</span>' for n, c in
-                         (("CoolCore", "#E07B2E"), ("Balance Tread", "#1E9E80"), ("Spine", "#2A8AE0"), ("Signature", "#6C5CE7"), ("Feel", "#E0447F")))
+               + "".join(f'<span class="chip">{n}</span>' for n in ("CoolCore", "Balance Tread", "Spine", "Signature", "Feel"))
                + "</div></section>")
     doc = f'<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(title)}</title><style>{CSS}</style></head><body>{cov}{body}</body></html>'
     tmp = src.parent / f"_{src.stem}_print.html"

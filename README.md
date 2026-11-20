@@ -186,7 +186,7 @@ A full 3D 90/90-12 model in **ANSYS MAPDL**: rubber solids, embedded bias cord p
 
 <table>
 <tr>
-<td><img src="Eurogrip_Equa_Slide.png" alt="Round 1 slide"><br><sub><b>Round 1 one-slide summary</b>: pastel liquid glass (PowerPoint, 140 words)</sub></td>
+<td><img src="Eurogrip_Equa_Slide.png" alt="Round 1 slide"><br><sub><b>Round 1 one-slide summary</b>: engineering one-pager, figure drawn from the FEA geometry (179 words)</sub></td>
 <td><img src="torquetalk_prototype/results/4_treadcode.png" alt="TreadCode validation"><br><sub><b>Signature</b>: barcode, accuracy vs noise and read time, counterfeit rejection</sub></td>
 </tr>
 <tr>
@@ -206,7 +206,7 @@ A full 3D 90/90-12 model in **ANSYS MAPDL**: rubber solids, embedded bias cord p
 | Path | Contents |
 |---|---|
 | [`Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md`](Eurogrip_ETORQ_BiDi_TorqueTalk_Round1_Package.md) | Full package: brainstorm, flagship (Section 0B), engineering, cost (₹930, +13.4%), compliance, ANSYS evidence, judge Q&A |
-| `Eurogrip_Equa_Slide.pptx` · `Video_Script_Equa.txt` | One slide (140 words, pastel liquid glass) and the 2-min script (268 words) |
+| `Eurogrip_Equa_Slide.pptx` · `Video_Script_Equa.txt` | One slide (179 words, engineering one-pager) and the 2-min script (268 words) |
 | [`torquetalk_prototype/ENGINEERING.md`](torquetalk_prototype/ENGINEERING.md) · `tyre_fea/` · `manufacturing/` · `vehicle/` · `machine/` | **Full-tyre ANSYS FEA**, mold tolerance + cure simulation, ride/braking dynamics, Equa Drum tester design |
 | [`BRAND.md`](BRAND.md) · [`ROADMAP.md`](ROADMAP.md) | Naming system and palette · everything left for the ultimate version, incl. new hardware |
 | [`torquetalk_prototype/torquetalk/`](torquetalk_prototype/torquetalk) | Python reference: physics, TorqueTalk core, **treadcode.py**, **gripping.py** |
