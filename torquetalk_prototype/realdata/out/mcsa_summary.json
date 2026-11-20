@@ -1,0 +1,77 @@
+{
+ "dataset": "Paderborn Bearing DataCenter (Lessmeier et al. 2016), Zenodo 15845309, CC BY 4.0: K001 healthy vs KA04 outer-ring damage",
+ "files": 160,
+ "train_files": 80,
+ "test_files": 80,
+ "bpfo_ratio": 3.054290718038529,
+ "current_feature_train_auc": {
+  "HF envelope (400, 2000) Hz": 0.70875,
+  "HF envelope (1000, 4000) Hz": 0.7725,
+  "HF envelope (2000, 6000) Hz": 0.828125,
+  "HF envelope (3000, 8000) Hz": 0.844375,
+  "Park vector |i| (torque ripple)": 0.6625,
+  "Park vector frequency (speed ripple)": 0.664375
+ },
+ "chosen_current_feature": "HF envelope (3000, 8000) Hz",
+ "vibration": {
+  "threshold_dB": 18.377027984640574,
+  "train_accuracy": 1.0,
+  "test_accuracy": 0.9875,
+  "test_auc": 0.975,
+  "test_accuracy_by_condition": {
+   "N15_M07_F10": 1.0,
+   "N09_M07_F10": 0.95,
+   "N15_M01_F10": 1.0,
+   "N15_M07_F04": 1.0
+  },
+  "median_index_dB": {
+   "healthy": 13.661438573661165,
+   "damaged": 29.082761475387976
+  }
+ },
+ "motor_current": {
+  "threshold_dB": 10.045355784587318,
+  "train_accuracy": 0.7875,
+  "test_accuracy": 0.7625,
+  "test_auc": 0.796875,
+  "test_accuracy_by_condition": {
+   "N15_M07_F10": 0.85,
+   "N09_M07_F10": 0.9,
+   "N15_M01_F10": 0.65,
+   "N15_M07_F04": 0.65
+  },
+  "median_index_dB": {
+   "healthy": 9.264364228307238,
+   "damaged": 11.230271066634687
+  }
+ },
+ "periodic_snr_dB": {
+  "vibration": {
+   "healthy": -102.45880483303111,
+   "damaged": -2.8345103917618757
+  },
+  "motor_current": {
+   "healthy": -86.43473496992809,
+   "damaged": -89.63185173469503
+  },
+  "cycles_per_file": 305.3126048782248
+ },
+ "motor_current_logistic_model": {
+  "features": [
+   "HF envelope (400, 2000) Hz",
+   "HF envelope (1000, 4000) Hz",
+   "HF envelope (2000, 6000) Hz",
+   "HF envelope (3000, 8000) Hz",
+   "Park vector |i| (torque ripple)",
+   "Park vector frequency (speed ripple)"
+  ],
+  "test_accuracy": 0.75,
+  "test_auc": 0.8112499999999999,
+  "test_accuracy_by_condition": {
+   "N15_M07_F10": 0.9,
+   "N09_M07_F10": 0.85,
+   "N15_M01_F10": 0.55,
+   "N15_M07_F04": 0.7
+  }
+ }
+}
