@@ -1,22 +1,18 @@
 // Eurogrip Equa: Round 1 one-slide summary, engineering style.
 // White page, one navy, one orange accent, thin rules; the figure is generated from our FEA geometry (tools/slide_figure.py).
+// Run: npm install pptxgenjs ; node build_slide.js Eurogrip_Equa_Slide.pptx
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
 const path = require("path");
 const A = (p) => path.join(__dirname, p);
 const OUTFILE = process.argv[2] || "Eurogrip_Equa_Slide.pptx";
 
-const THEME = {
-  name: "Equa Engineering", headFontFace: "Segoe UI Semibold", bodyFontFace: "Segoe UI",
-  colors: { dk1: "1F2328", lt1: "FFFFFF", dk2: "6B7280", lt2: "F3F4F6", accent1: "12355B", accent2: "D9480F",
-            accent3: "3B3F45", accent4: "9CA3AF", accent5: "E5E7EB", accent6: "F7F8FA", hlink: "12355B", folHlink: "6B7280" },
-};
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
-pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+pres.theme = { headFontFace: "Segoe UI Semibold", bodyFontFace: "Segoe UI" };
 pres.title = "Eurogrip Equa: Round 1 summary";
-const C = pres.SchemeColor;
-const INK = C.text1, GREY = C.text2, NAVY = C.accent1, ORANGE = C.accent2, RULE = C.accent5, PANEL = C.accent6;
+// palette: ink, grey, navy, orange accent, rule, panel
+const INK = "1F2328", GREY = "6B7280", NAVY = "12355B", ORANGE = "D9480F", RULE = "E5E7EB", PANEL = "F7F8FA";
 const img = (p) => "image/png;base64," + fs.readFileSync(A(p)).toString("base64");
 
 pres.defineSlideMaster({

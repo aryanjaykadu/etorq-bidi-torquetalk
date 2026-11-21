@@ -8,7 +8,7 @@
 
 *An EV two-wheeler tyre whose tread is a molded barcode the scooter's motor reads, and whose grip the motor measures with an imperceptible torque ping before the rider brakes. Zero electronics in the tyre.*
 
-*Eurogrip TORQ Challenge 4.0 · Case Study 2* · **[📦 Submission pack](SUBMISSION/README.md)** · naming: [BRAND.md](BRAND.md) · what's next: [ROADMAP.md](ROADMAP.md)
+*Eurogrip TORQ Challenge 4.0 · Case Study 2* · naming: [BRAND.md](BRAND.md) · what's next: [ROADMAP.md](ROADMAP.md)
 
 ![License](https://img.shields.io/badge/license-MIT-FFC20E?style=flat-square&labelColor=0E1013)
 ![ANSYS](https://img.shields.io/badge/FEA-ANSYS%20MAPDL%202026%20R1-22C7E8?style=flat-square&labelColor=0E1013)

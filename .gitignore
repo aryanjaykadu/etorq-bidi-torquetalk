@@ -43,6 +43,6 @@ torquetalk_prototype/vehicle/out_test/
 # third-party datasets (download separately, see torquetalk_prototype/realdata/README.md)
 torquetalk_prototype/datasets/
 
-# video build scratch
-tools/_video_work/
-tools/_video_bg.png
+
+# local submission working folder (final files are uploaded to the competition portal, not kept in git)
+SUBMISSION/
